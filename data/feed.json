@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T17:31:51.927Z",
+  "generatedAt": "2026-11-28T23:40:24.617Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -731,7 +731,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21438,
+        "repoStars": 21436,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -742,7 +742,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7725,
+        "repoStars": 7724,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -918,7 +918,7 @@
         "number": 454,
         "at": "2026-09-06T19:14:59Z",
         "state": "closed",
-        "repoStars": 153,
+        "repoStars": 154,
         "repoDescription": "Conformance Tests for MCP"
       },
       {
@@ -929,7 +929,7 @@
         "number": 455,
         "at": "2026-09-06T17:59:05Z",
         "state": "closed",
-        "repoStars": 153,
+        "repoStars": 154,
         "repoDescription": "Conformance Tests for MCP"
       },
       {
@@ -973,7 +973,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4574,
+        "repoStars": 4575,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -1050,7 +1050,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32268,
+        "repoStars": 32277,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -1061,7 +1061,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16511,
+        "repoStars": 16510,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -1069,7 +1069,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59346
+      "reach": 59345
     },
     "totals": {
       "repos": 42,
