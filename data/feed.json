@@ -1,7 +1,6 @@
 {
-  "generatedAt": "2026-11-30T00:13:34.558Z",
+  "generatedAt": "2026-11-30T08:24:35.208Z",
   "warnings": [
-    "no pypistats data for portalkit yet — a newly published package takes a day or two to appear",
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
   "github": {
@@ -697,30 +696,6 @@
         "at": "2026-10-31T08:11:02Z",
         "url": "https://github.com/aviseth/gainpath",
         "kind": "pr-opened"
-      },
-      {
-        "repo": "gainpath",
-        "at": "2026-10-31T00:15:35Z",
-        "url": "https://github.com/aviseth/gainpath",
-        "kind": "pr-merged"
-      },
-      {
-        "repo": "gainpath",
-        "at": "2026-10-31T00:08:12Z",
-        "url": "https://github.com/aviseth/gainpath",
-        "kind": "pr-opened"
-      },
-      {
-        "repo": "gainpath",
-        "at": "2026-10-30T23:36:08Z",
-        "url": "https://github.com/aviseth/gainpath",
-        "kind": "pr-merged"
-      },
-      {
-        "repo": "gainpath",
-        "at": "2026-10-30T23:25:49Z",
-        "url": "https://github.com/aviseth/gainpath",
-        "kind": "pr-opened"
       }
     ],
     "contributions": [
@@ -732,7 +707,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21453,
+        "repoStars": 21460,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -897,7 +872,7 @@
         "number": 1939,
         "at": "2026-09-09T06:40:47Z",
         "state": "closed",
-        "repoStars": 927,
+        "repoStars": 928,
         "repoDescription": "Python Social Auth - Core"
       },
       {
@@ -908,7 +883,7 @@
         "number": 1923,
         "at": "2026-08-25T14:48:52Z",
         "state": "closed",
-        "repoStars": 927,
+        "repoStars": 928,
         "repoDescription": "Python Social Auth - Core"
       },
       {
@@ -985,7 +960,7 @@
         "number": 1198,
         "at": "2026-08-10T13:25:35Z",
         "state": "open",
-        "repoStars": 4384,
+        "repoStars": 4383,
         "repoDescription": "Prometheus instrumentation library for Python applications"
       },
       {
@@ -996,7 +971,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4206,
+        "repoStars": 4207,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -1007,7 +982,7 @@
         "number": 20461,
         "at": "2026-08-28T15:59:17Z",
         "state": "open",
-        "repoStars": 4206,
+        "repoStars": 4207,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -1018,7 +993,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4206,
+        "repoStars": 4207,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -1062,7 +1037,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16516,
+        "repoStars": 16517,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -1070,7 +1045,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59364
+      "reach": 59373
     },
     "totals": {
       "repos": 42,
@@ -1091,9 +1066,9 @@
       "releasedAt": "2026-08-24T09:08:03.721291Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 6,
-        "week": 105,
-        "month": 582
+        "day": 19,
+        "week": 121,
+        "month": 587
       }
     },
     {
@@ -1105,7 +1080,11 @@
       "registryUrl": "https://pypi.org/project/portalkit/",
       "releasedAt": "2026-08-24T09:08:02.370000Z",
       "releaseCount": 2,
-      "downloads": null
+      "downloads": {
+        "day": 1,
+        "week": 12,
+        "month": 29
+      }
     },
     {
       "registry": "pypi",
@@ -1118,7 +1097,7 @@
       "releaseCount": 1,
       "downloads": {
         "day": 0,
-        "week": 7,
+        "week": 5,
         "month": 22
       }
     }
