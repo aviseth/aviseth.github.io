@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:24:35.208Z",
+  "generatedAt": "2026-11-30T22:33:42.320Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -684,18 +684,6 @@
         "at": "2026-11-01T13:11:15Z",
         "url": "https://github.com/aviseth/gainpath",
         "kind": "pr-opened"
-      },
-      {
-        "repo": "gainpath",
-        "at": "2026-10-31T08:20:39Z",
-        "url": "https://github.com/aviseth/gainpath",
-        "kind": "pr-merged"
-      },
-      {
-        "repo": "gainpath",
-        "at": "2026-10-31T08:11:02Z",
-        "url": "https://github.com/aviseth/gainpath",
-        "kind": "pr-opened"
       }
     ],
     "contributions": [
@@ -707,7 +695,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21460,
+        "repoStars": 21473,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -729,7 +717,7 @@
         "number": 1808,
         "at": "2026-10-01T14:03:17Z",
         "state": "closed",
-        "repoStars": 3348,
+        "repoStars": 3349,
         "repoDescription": "OAuth2 goodies for the Djangonauts!"
       },
       {
@@ -740,7 +728,7 @@
         "number": 1842,
         "at": "2026-10-01T13:20:24Z",
         "state": "closed",
-        "repoStars": 3348,
+        "repoStars": 3349,
         "repoDescription": "OAuth2 goodies for the Djangonauts!"
       },
       {
@@ -960,7 +948,7 @@
         "number": 1198,
         "at": "2026-08-10T13:25:35Z",
         "state": "open",
-        "repoStars": 4383,
+        "repoStars": 4382,
         "repoDescription": "Prometheus instrumentation library for Python applications"
       },
       {
@@ -1026,7 +1014,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32284,
+        "repoStars": 32286,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -1037,7 +1025,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16517,
+        "repoStars": 16518,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -1045,7 +1033,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59373
+      "reach": 59388
     },
     "totals": {
       "repos": 42,
