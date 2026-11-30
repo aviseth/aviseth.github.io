@@ -1,6 +1,7 @@
 {
-  "generatedAt": "2026-11-29T17:50:22.050Z",
+  "generatedAt": "2026-11-30T00:13:34.558Z",
   "warnings": [
+    "no pypistats data for portalkit yet — a newly published package takes a day or two to appear",
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
   "github": {
@@ -731,7 +732,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21449,
+        "repoStars": 21453,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -995,7 +996,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4205,
+        "repoStars": 4206,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -1006,7 +1007,7 @@
         "number": 20461,
         "at": "2026-08-28T15:59:17Z",
         "state": "open",
-        "repoStars": 4205,
+        "repoStars": 4206,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -1017,7 +1018,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4205,
+        "repoStars": 4206,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -1050,7 +1051,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32281,
+        "repoStars": 32284,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -1061,7 +1062,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16514,
+        "repoStars": 16516,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -1069,7 +1070,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59360
+      "reach": 59364
     },
     "totals": {
       "repos": 42,
@@ -1104,11 +1105,7 @@
       "registryUrl": "https://pypi.org/project/portalkit/",
       "releasedAt": "2026-08-24T09:08:02.370000Z",
       "releaseCount": 2,
-      "downloads": {
-        "day": 2,
-        "week": 14,
-        "month": 28
-      }
+      "downloads": null
     },
     {
       "registry": "pypi",
