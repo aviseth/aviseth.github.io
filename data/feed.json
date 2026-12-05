@@ -1,6 +1,8 @@
 {
-  "generatedAt": "2026-12-05T02:54:25.408Z",
-  "warnings": [],
+  "generatedAt": "2026-12-05T11:56:25.813Z",
+  "warnings": [
+    "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
+  ],
   "github": {
     "profile": {
       "login": "aviseth",
@@ -657,7 +659,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21545,
+        "repoStars": 21549,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -921,7 +923,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4207,
+        "repoStars": 4208,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -932,7 +934,7 @@
         "number": 20461,
         "at": "2026-08-28T15:59:17Z",
         "state": "open",
-        "repoStars": 4207,
+        "repoStars": 4208,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -943,7 +945,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4207,
+        "repoStars": 4208,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -976,7 +978,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32309,
+        "repoStars": 32314,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -995,7 +997,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59472
+      "reach": 59476
     },
     "totals": {
       "repos": 42,
@@ -1075,7 +1077,7 @@
     "citations": 53,
     "hIndex": 2,
     "i10Index": 2,
-    "capturedAt": "2026-12-05",
-    "live": true
+    "capturedAt": "2026-08-24",
+    "live": false
   }
 }
