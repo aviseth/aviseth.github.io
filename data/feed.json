@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T02:20:59.062Z",
+  "generatedAt": "2026-12-06T11:53:24.420Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -659,7 +659,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21550,
+        "repoStars": 21552,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -901,7 +901,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4578,
+        "repoStars": 4579,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -923,7 +923,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4209,
+        "repoStars": 4210,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -934,7 +934,7 @@
         "number": 20461,
         "at": "2026-08-28T15:59:17Z",
         "state": "open",
-        "repoStars": 4209,
+        "repoStars": 4210,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -945,7 +945,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4209,
+        "repoStars": 4210,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -989,7 +989,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16545,
+        "repoStars": 16548,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -997,7 +997,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59477
+      "reach": 59479
     },
     "totals": {
       "repos": 42,
