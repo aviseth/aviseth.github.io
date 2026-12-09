@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:23:51.521Z",
+  "generatedAt": "2026-12-09T05:44:03.118Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -659,7 +659,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21603,
+        "repoStars": 21607,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -670,7 +670,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7733,
+        "repoStars": 7734,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -813,7 +813,7 @@
         "number": 1489,
         "at": "2026-08-29T13:02:57Z",
         "state": "closed",
-        "repoStars": 1710,
+        "repoStars": 1711,
         "repoDescription": "Keep track of failed login attempts in Django-powered sites."
       },
       {
@@ -923,7 +923,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4217,
+        "repoStars": 4218,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -934,7 +934,7 @@
         "number": 20461,
         "at": "2026-08-28T15:59:17Z",
         "state": "open",
-        "repoStars": 4217,
+        "repoStars": 4218,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -945,7 +945,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4217,
+        "repoStars": 4218,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -978,7 +978,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32325,
+        "repoStars": 32334,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -989,7 +989,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16559,
+        "repoStars": 16560,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -997,7 +997,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59532
+      "reach": 59538
     },
     "totals": {
       "repos": 42,
@@ -1018,9 +1018,9 @@
       "releasedAt": "2026-08-24T09:08:03.721291Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 27,
-        "week": 129,
-        "month": 652
+        "day": 20,
+        "week": 142,
+        "month": 672
       }
     },
     {
@@ -1033,9 +1033,9 @@
       "releasedAt": "2026-08-24T09:08:02.370000Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 1,
-        "week": 7,
-        "month": 27
+        "day": 0,
+        "week": 6,
+        "month": 26
       }
     },
     {
@@ -1049,7 +1049,7 @@
       "releaseCount": 1,
       "downloads": {
         "day": 0,
-        "week": 4,
+        "week": 3,
         "month": 18
       }
     }
