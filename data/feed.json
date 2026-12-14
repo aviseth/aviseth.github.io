@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T21:33:44.012Z",
+  "generatedAt": "2026-12-14T14:02:26.693Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -659,7 +659,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21680,
+        "repoStars": 21692,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -670,7 +670,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7764,
+        "repoStars": 7765,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -901,7 +901,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4593,
+        "repoStars": 4595,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -978,7 +978,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32362,
+        "repoStars": 32369,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -989,7 +989,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16581,
+        "repoStars": 16584,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -997,7 +997,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59641
+      "reach": 59654
     },
     "totals": {
       "repos": 42,
@@ -1018,9 +1018,9 @@
       "releasedAt": "2026-08-24T09:08:03.721291Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 90,
-        "week": 237,
-        "month": 735
+        "day": 151,
+        "week": 380,
+        "month": 843
       }
     },
     {
@@ -1034,8 +1034,8 @@
       "releaseCount": 2,
       "downloads": {
         "day": 0,
-        "week": 2,
-        "month": 26
+        "week": 1,
+        "month": 25
       }
     },
     {
@@ -1048,7 +1048,7 @@
       "releasedAt": "2026-08-24T10:53:31.889507Z",
       "releaseCount": 1,
       "downloads": {
-        "day": 0,
+        "day": 1,
         "week": 1,
         "month": 18
       }
