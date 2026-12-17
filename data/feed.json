@@ -1,6 +1,8 @@
 {
-  "generatedAt": "2026-12-17T05:51:12.660Z",
-  "warnings": [],
+  "generatedAt": "2026-12-17T13:02:03.725Z",
+  "warnings": [
+    "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
+  ],
   "github": {
     "profile": {
       "login": "aviseth",
@@ -657,7 +659,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21737,
+        "repoStars": 21749,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -899,7 +901,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4601,
+        "repoStars": 4602,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -921,7 +923,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4232,
+        "repoStars": 4233,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -932,7 +934,7 @@
         "number": 20461,
         "at": "2026-08-28T15:59:17Z",
         "state": "open",
-        "repoStars": 4232,
+        "repoStars": 4233,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -943,7 +945,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4232,
+        "repoStars": 4233,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -976,7 +978,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32394,
+        "repoStars": 32396,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -987,7 +989,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16594,
+        "repoStars": 16596,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -995,7 +997,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59700
+      "reach": 59712
     },
     "totals": {
       "repos": 42,
@@ -1072,10 +1074,10 @@
   ],
   "scholar": {
     "id": "7vtdRCQAAAAJ",
-    "citations": 54,
+    "citations": 53,
     "hIndex": 2,
     "i10Index": 2,
-    "capturedAt": "2026-12-17",
-    "live": true
+    "capturedAt": "2026-08-24",
+    "live": false
   }
 }
