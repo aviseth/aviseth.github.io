@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:35:17.892Z",
+  "generatedAt": "2026-12-18T17:43:00.747Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -659,7 +659,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21760,
+        "repoStars": 21778,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -670,7 +670,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7777,
+        "repoStars": 7778,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -846,7 +846,7 @@
         "number": 454,
         "at": "2026-09-06T19:14:59Z",
         "state": "closed",
-        "repoStars": 158,
+        "repoStars": 159,
         "repoDescription": "Conformance Tests for MCP"
       },
       {
@@ -857,7 +857,7 @@
         "number": 455,
         "at": "2026-09-06T17:59:05Z",
         "state": "closed",
-        "repoStars": 158,
+        "repoStars": 159,
         "repoDescription": "Conformance Tests for MCP"
       },
       {
@@ -912,7 +912,7 @@
         "number": 1198,
         "at": "2026-08-10T13:25:35Z",
         "state": "open",
-        "repoStars": 4394,
+        "repoStars": 4395,
         "repoDescription": "Prometheus instrumentation library for Python applications"
       },
       {
@@ -978,7 +978,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32405,
+        "repoStars": 32408,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -989,7 +989,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16596,
+        "repoStars": 16598,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -997,7 +997,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59731
+      "reach": 59752
     },
     "totals": {
       "repos": 42,
