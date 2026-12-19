@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T21:17:11.120Z",
+  "generatedAt": "2026-12-19T23:55:16.330Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -659,7 +659,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21801,
+        "repoStars": 21804,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -670,7 +670,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7784,
+        "repoStars": 7786,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -703,7 +703,7 @@
         "number": 2188,
         "at": "2026-09-24T15:36:41Z",
         "state": "closed",
-        "repoStars": 3339,
+        "repoStars": 3340,
         "repoDescription": "Django application and library for importing and exporting data with admin integration."
       },
       {
@@ -956,7 +956,7 @@
         "number": 2184,
         "at": "2026-08-24T08:56:20Z",
         "state": "open",
-        "repoStars": 3339,
+        "repoStars": 3340,
         "repoDescription": "Django application and library for importing and exporting data with admin integration."
       },
       {
@@ -978,7 +978,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32416,
+        "repoStars": 32420,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -997,7 +997,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59786
+      "reach": 59792
     },
     "totals": {
       "repos": 42,
