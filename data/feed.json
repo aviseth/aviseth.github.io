@@ -1,6 +1,8 @@
 {
-  "generatedAt": "2026-12-18T21:58:46.594Z",
-  "warnings": [],
+  "generatedAt": "2026-12-19T05:11:00.820Z",
+  "warnings": [
+    "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
+  ],
   "github": {
     "profile": {
       "login": "aviseth",
@@ -657,7 +659,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21785,
+        "repoStars": 21787,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -668,7 +670,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7778,
+        "repoStars": 7783,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -899,7 +901,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4603,
+        "repoStars": 4604,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -921,7 +923,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4233,
+        "repoStars": 4234,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -932,7 +934,7 @@
         "number": 20461,
         "at": "2026-08-28T15:59:17Z",
         "state": "open",
-        "repoStars": 4233,
+        "repoStars": 4234,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -943,7 +945,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4233,
+        "repoStars": 4234,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -976,7 +978,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32408,
+        "repoStars": 32409,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -987,7 +989,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16598,
+        "repoStars": 16599,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -995,7 +997,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59761
+      "reach": 59768
     },
     "totals": {
       "repos": 42,
@@ -1016,9 +1018,9 @@
       "releasedAt": "2026-08-24T09:08:03.721291Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 18,
-        "week": 484,
-        "month": 930
+        "day": 3,
+        "week": 445,
+        "month": 899
       }
     },
     {
@@ -1031,9 +1033,9 @@
       "releasedAt": "2026-08-24T09:08:02.370000Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 0,
-        "week": 2,
-        "month": 24
+        "day": 1,
+        "week": 3,
+        "month": 25
       }
     },
     {
@@ -1046,9 +1048,9 @@
       "releasedAt": "2026-08-24T10:53:31.889507Z",
       "releaseCount": 1,
       "downloads": {
-        "day": 0,
-        "week": 1,
-        "month": 15
+        "day": 1,
+        "week": 2,
+        "month": 14
       }
     }
   ],
@@ -1072,10 +1074,10 @@
   ],
   "scholar": {
     "id": "7vtdRCQAAAAJ",
-    "citations": 54,
+    "citations": 53,
     "hIndex": 2,
     "i10Index": 2,
-    "capturedAt": "2026-12-18",
-    "live": true
+    "capturedAt": "2026-08-24",
+    "live": false
   }
 }
