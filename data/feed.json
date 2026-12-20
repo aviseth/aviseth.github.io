@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T23:55:16.330Z",
+  "generatedAt": "2026-12-20T04:58:46.176Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -659,7 +659,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21804,
+        "repoStars": 21805,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -670,7 +670,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7786,
+        "repoStars": 7790,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -901,7 +901,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4604,
+        "repoStars": 4605,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -923,7 +923,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4236,
+        "repoStars": 4237,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -934,7 +934,7 @@
         "number": 20461,
         "at": "2026-08-28T15:59:17Z",
         "state": "open",
-        "repoStars": 4236,
+        "repoStars": 4237,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -945,7 +945,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4236,
+        "repoStars": 4237,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -997,7 +997,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59792
+      "reach": 59797
     },
     "totals": {
       "repos": 42,
@@ -1018,9 +1018,9 @@
       "releasedAt": "2026-08-24T09:08:03.721291Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 3,
-        "week": 445,
-        "month": 899
+        "day": 1,
+        "week": 356,
+        "month": 887
       }
     },
     {
@@ -1033,9 +1033,9 @@
       "releasedAt": "2026-08-24T09:08:02.370000Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 1,
-        "week": 3,
-        "month": 25
+        "day": 2,
+        "week": 5,
+        "month": 27
       }
     },
     {
@@ -1049,8 +1049,8 @@
       "releaseCount": 1,
       "downloads": {
         "day": 1,
-        "week": 2,
-        "month": 14
+        "week": 3,
+        "month": 15
       }
     }
   ],
