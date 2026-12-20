@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-20T17:21:26.533Z",
+  "generatedAt": "2026-12-20T21:36:11.285Z",
   "warnings": [
-    "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
+    "Scholar scrape failed (unexpected markup) — using committed snapshot from 2026-08-24"
   ],
   "github": {
     "profile": {
@@ -659,7 +659,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21817,
+        "repoStars": 21825,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -670,7 +670,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7789,
+        "repoStars": 7791,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -978,7 +978,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32421,
+        "repoStars": 32423,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -997,7 +997,7 @@
       "total": 31,
       "merged": 22,
       "projects": 10,
-      "reach": 59810
+      "reach": 59820
     },
     "totals": {
       "repos": 42,
