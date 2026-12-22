@@ -1,8 +1,6 @@
 {
-  "generatedAt": "2026-12-22T10:12:17.104Z",
-  "warnings": [
-    "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
-  ],
+  "generatedAt": "2026-12-22T19:19:04.071Z",
+  "warnings": [],
   "github": {
     "profile": {
       "login": "aviseth",
@@ -659,7 +657,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21865,
+        "repoStars": 21871,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -923,18 +921,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4240,
-        "repoDescription": "The Python Package Index"
-      },
-      {
-        "kind": "open-pr",
-        "title": "Drain the orphaned release descriptions",
-        "url": "https://github.com/pypi/warehouse/pull/20461",
-        "repo": "pypi/warehouse",
-        "number": 20461,
-        "at": "2026-08-28T15:59:17Z",
-        "state": "open",
-        "repoStars": 4240,
+        "repoStars": 4241,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -945,7 +932,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4240,
+        "repoStars": 4241,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -978,7 +965,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32455,
+        "repoStars": 32458,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -994,10 +981,10 @@
       }
     ],
     "contributionSummary": {
-      "total": 31,
+      "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 59865
+      "reach": 59871
     },
     "totals": {
       "repos": 42,
@@ -1074,10 +1061,10 @@
   ],
   "scholar": {
     "id": "7vtdRCQAAAAJ",
-    "citations": 53,
+    "citations": 54,
     "hIndex": 2,
     "i10Index": 2,
-    "capturedAt": "2026-08-24",
-    "live": false
+    "capturedAt": "2026-12-22",
+    "live": true
   }
 }
