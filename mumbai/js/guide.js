@@ -27,6 +27,7 @@ const LIST = [
     ['metro', 'Aqua Line', 'Take the escalator down and ride under the city.', () => { const d = Aq.doors[0]; at(d.x + Math.sin(d.r) * 5, d.z + Math.cos(d.r) * 5, d.r + Math.PI); }],
     ['bus', 'Red bus', 'Wait at a stop, buy a ticket from the conductor, ring the bell to get off.', tip('Press E at the stop to wait for the bus.', () => { const s = W.busStops.slice().sort((a, b) => Math.hypot(a[0] + 98, a[1] - 357) - Math.hypot(b[0] + 98, b[1] - 357))[0]; at(s[0], s[1], s[2]); })],
     ['taxi', 'Kaali-peeli', 'Hail one, name a place, and listen to the driver.', tip('Stand by the road and press E when a taxi comes past.', go('eros'))],
+    ['airport', 'The international airport', 'Last stop on the Aqua Line. Weigh a bag, spot planes, pay ₹180 for chai.', tip('Go down and take the Aqua Line towards Airport T2, the last stop.', () => { const d = Aq.doors[0]; at(d.x + Math.sin(d.r) * 5, d.z + Math.cos(d.r) * 5, d.r + Math.PI); })],
     ['ferry', 'Harbour ferry', 'Upper deck, sea breeze, the Gateway from the water.', tip('The ticket booth is to the right of the Gateway, by the sea wall.', go('gateway'))],
     ['buggy', 'Horse buggy', 'Along the tide line at Juhu.', tip('The buggy goes up and down the wet sand. Press E when it is close.', go('juhu'))],
     ['sealink', 'Bandra-Worli Sea Link', 'Pay the toll and drive over the sea. Best at sunset.', tip('Take any car up the ramp. The toll booth is at the start.', go('sealink'))],
