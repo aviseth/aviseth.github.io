@@ -77,7 +77,7 @@ function put(k, n) { // one kite and its string into the buffers
   const o = n * SEG * 6, sag = k.cut ? 0 : Math.max(0, k.L - d) * .45 + d * .012; let px = k.A.x, py = k.A.y, pz = k.A.z; for (let i = 1; i <= SEG; i++) { const u = i / SEG, x = k.A.x + dx * u, y = k.A.y + dy * u - sag * 4 * u * (1 - u), z = k.A.z + dz * u, j = o + (i - 1) * 6; if (k.cut) { LP[j] = LP[j + 3] = k.x; LP[j + 1] = k.y; LP[j + 4] = k.y - (i === 1 ? 5 : 0); LP[j + 2] = LP[j + 5] = k.z; continue; } LP[j] = px; LP[j + 1] = py; LP[j + 2] = pz; LP[j + 3] = x; LP[j + 4] = y; LP[j + 5] = z; px = x; py = y; pz = z; }
 }
 export function draw(dt, t, pl, cam) {
-  if (!kites) return; let n = 0; if (mine) put(mine, n++); for (const k of rivals) if (n < NK) put(k, n++); for (const k of others) if (n < NK) put(k, n++);
+  if (!kites) return; let n = 0; if (mine) put(mine, n++); if (X.night < .5 || mine) for (const k of rivals) if (n < NK) put(k, n++); for (const k of others) if (n < NK) put(k, n++);
   kites.count = n; kites.visible = lines.visible = n > 0; if (n) { kites.instanceMatrix.needsUpdate = true; kites.geometry.attributes.iC.needsUpdate = true; lines.geometry.setDrawRange(0, n * SEG * 2); const a = lines.geometry.attributes.position; a.clearUpdateRanges(); a.addUpdateRange(0, n * SEG * 6); a.needsUpdate = true; }
   if (seller) { if (hy(pl.x - seller.x, pl.z - seller.z) < 6) X.face(seller, pl.x, pl.z, dt, 3); X.show(seller, cam, dt, t); if ((hintT -= dt) < 0 && X.near(seller, 9) && !mine) { hintT = 25; X.say('Patang-wala', X.pick(['Patang lo, patang! Tees rupaye, manja free!', 'Aaj hawa first class hai. Ek patang ho jaye?']), 3.2); } }
 }
