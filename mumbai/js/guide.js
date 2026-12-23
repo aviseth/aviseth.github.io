@@ -8,6 +8,7 @@ const $ = i => document.getElementById(i), KEY = 'mumbai-guide', V = '2'; let X,
 const at = (x, z, yaw, y) => X.api.put(x, y ?? W.height(x, z, 2), z, yaw), go = id => () => X.api.go(id), play = k => () => { X.api.go(k === 'derby' || k === 'baraat' ? 'azadm' : k === 'hang' ? 'dadar' : 'oval'); setTimeout(() => Net.open(k), 900); };
 const fest = i => () => { const q = F.Fest.go(i); at(q[0], q[1], q[2]); }, tip = (s, f) => () => { f(); setTimeout(() => X.toast(s, 7000), 1400); };
 const door = id => () => { const d = F.Places.door(id); d ? at(d.x + Math.sin(d.r) * 2.1, d.z + Math.cos(d.r) * 2.1, d.r + Math.PI) : F.Places.shots.find(s => s.id === id)?.go(); };
+const small = k => () => { const q = F.Do.spot(k); if (q) at(q[0], q[1], q[2]); };
 // id (also the picture), title, one line, what the button does
 const LIST = [
   ['Eat and drink', 'Walk in, pick from the menu, and it arrives.',
@@ -44,6 +45,12 @@ const LIST = [
   ['Festivals', 'Start one from here, or from Things to do.',
     ['ganpati', 'Ganpati visarjan', 'The procession reaches the sea at Juhu.', fest(1)], ['holi', 'Holi', 'Colour on the Oval Maidan. Wear something old.', fest(2)], ['diwali', 'Diwali night', 'Crackers and rockets on Marine Drive.', fest(3)], ['handi', 'Dahi handi', 'Climb the pyramid at Azad Maidan.', fest(4)], ['baraat', 'Baraat', 'Dance in front of somebody else’s wedding.', play('baraat')]],
   ['City life', 'Things that just happen while you walk.',
+    ['pani', 'Pani puri, against an uncle', 'Twenty-five seconds. He has been doing this since 1987.', small('pani')],
+    ['dunk', 'Cutting chai, one biscuit', 'Dunk it. Pull it out in time. That is all there is to it.', small('chai')],
+    ['ganna', 'Sugarcane juice', 'Turn the wheel yourself. Not too fast.', small('ganna')],
+    ['shoe', 'Shoe-shine', 'Two knocks on the box mean: other foot.', small('shine')],
+    ['weigh', 'Weight and fortune', 'The old machine at the station prints both on one ticket.', small('weigh')],
+    ['wave', 'Selfie with a wave', 'Marine Drive, your back to the sea. Listen, then click.', small('wave')],
     ['chawl', 'Shanti Niwas chawl', 'Go in, climb the stairs, take chai from aunty, play carrom.', () => { const q = [19, 176]; at(q[0], q[1] + 1.9, Math.PI); }],
     ['kala', 'Kala Ghoda', 'The black horse, the art gallery, second-hand books to bargain for, and your portrait sketched.', go('kala')],
     ['star', 'Spot a star', 'A golden glow, bodyguards, and everyone filming. Ask for a selfie.', tip('Stars turn up every few minutes. Look for the glow and the crowd.', go('regal'))],

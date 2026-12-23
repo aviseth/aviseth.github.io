@@ -1,6 +1,7 @@
 // Monsoon, floods, potholes and the vada pav stalls.
 import { THREE, Geo, U, std, holeTex, LM } from './core.js';
 import * as M from './map.js';
+import { vadaPav } from './food.js';
 import { scene, city, chunk, mats, strip, stalls, near as wnear, decks as wdecks } from './world.js';
 import { crowd } from './sim.js';
 const { clamp, lerp, coast, coastE, holes, rng } = M, hy = Math.hypot;
@@ -107,4 +108,4 @@ export function weather(dt, pl, inside, out) {
 // ---- vada pav
 export const nearStall = pl => { let b = null, bd = 2.5; for (const s of stalls) { const d = hy(s.x - pl.x, s.z - pl.z); if (d < bd) { bd = d; b = s; } } return b; };
 export const VP = { ask: ['Bolo boss, kya loge? Ek dum garam vada pav!', 'Haan bhai, vada pav? Abhi abhi tala hai!', 'Aao aao! Mumbai ka burger, bees rupaya!'], give: { teekha: ['Yeh lo, teekha! Mirchi alag se.', 'Lasun chutney full! Paani ready rakhna.'], medium: ['Medium teekha, bilkul balanced.', 'Lo boss, na zyada na kam.'], meetha: ['Meetha chutney zyada, bachchon wala!', 'Imli wali meethi chutney. Lo!'] }, wet: ['Baarish mein vada pav aur chai. Aur kya chahiye?'] };
-let pav; export function pavMesh() { const g = new Geo(); g.T(); const el = (y, a) => Array.from({ length: 14 }, (_, i) => { const t = i / 14 * 6.2832; return [Math.sign(Math.sin(t)) * Math.abs(Math.sin(t)) ** .75 * a, y, Math.sign(Math.cos(t)) * Math.abs(Math.cos(t)) ** .75 * a]; }), L = (h, c, r) => g.col(c).mat(r).loft(h.map(([y, a]) => el(y, a)), true, true); L([[-.034, .03], [-.03, .046], [-.012, .05], [-.006, .049]], '#e2b777', .75); L([[-.008, .03], [-.002, .05], [.014, .054], [.026, .046], [.03, .03]], '#c98a22', .6); L([[-.009, .05], [-.004, .052]], '#4f8a2e', .6); L([[.024, .048], [.03, .051], [.044, .046], [.056, .032], [.06, .015]], '#b8691f', .5); g.col('#f0ead8').mat(.9).box(0, -.05, 0, .13, .014, .13, ''); pav = new THREE.Mesh(g.build(), mats.solid); pav.visible = false; pav.layers.set(1); pav.castShadow = true; scene.add(pav); return pav; }
+let pav; export function pavMesh() { const g = new Geo(); g.T(); vadaPav(g); pav = new THREE.Mesh(g.build(), mats.solid); pav.visible = false; pav.layers.set(1); pav.castShadow = true; scene.add(pav); return pav; }

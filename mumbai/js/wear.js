@@ -11,7 +11,7 @@ const qr = (q, x, y, z, o) => { const tx = 2 * (q[1] * z - q[2] * y), ty = 2 * (
 export function bone(p, b, m) { const D = S.crowd.data, o = p.row * TW * 4, i = o + (3 + b * 2) * 4; for (let k = 0; k < 4; k++) { Q[k] = D[i + k]; Rq[k] = D[o + 4 + k]; } const sx = D[o + 8], sy = D[o + 9], sz = D[o + 10], col = (x, y, z, out) => { qr(Q, x, y, z, tv); return qr(Rq, tv[0] * sx, tv[1] * sy, tv[2] * sz, out); }; col(1, 0, 0, cX); col(0, 1, 0, cY); col(0, 0, 1, cZ); qr(Rq, D[i + 4] * sx, D[i + 5] * sy, D[i + 6] * sz, cT); return m.set(cX[0], cY[0], cZ[0], cT[0] + D[o], cX[1], cY[1], cZ[1], cT[1] + D[o + 1], cX[2], cY[2], cZ[2], cT[2] + D[o + 2], 0, 0, 0, 1); }
 const hm = new THREE.Matrix4(); export function hand(p, v, side = 1) { const h = S.crowd.H[p.look][side]; bone(p, side ? 16 : 9, hm); return v.set(h[0], h[1], h[2]).applyMatrix4(hm); }
 // cloth colours live in six cells after the bones: skin, top, bottom, two more, each with a strength
-const COL = 63; export function dye(p, k, r, g, b, a = 1) { S.crowd.data.set([r, g, b, a], (p.row * TW + COL + k) * 4); }
+const COL = 67; export function dye(p, k, r, g, b, a = 1) { S.crowd.data.set([r, g, b, a], (p.row * TW + COL + k) * 4); }
 export const dyes = p => S.crowd.data.slice((p.row * TW + COL) * 4, (p.row * TW + COL + 3) * 4), redye = (p, d) => S.crowd.data.set(d, (p.row * TW + COL) * 4);
 // shapes are modelled round a standing body 1.76 tall facing +z; k scales them to the baked player
 const ring = (g, x, y, z, r, t, n = 14) => { let p = null; for (let i = 0; i <= n; i++) { const a = i / n * PI * 2, q = [x + Math.cos(a) * r, y + Math.sin(a) * r, z]; if (p) g.rod(p, q, t, 5); p = q; } };
