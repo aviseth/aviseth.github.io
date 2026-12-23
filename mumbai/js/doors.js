@@ -1,6 +1,7 @@
 // Doors on real buildings, for whoever needs an address: a point on the pavement in front of a wall, facing the street.
 import * as M from './map.js';
 import * as W from './world.js';
+import { spots } from './landmarks.js';
 const hy = Math.hypot, taken = [];
 export function at(l) { // the wall that is really there, and the side of it that gives on to a pavement
   let o = null; W.near(l.x, l.z, 2, q => { if (!q.rad && q.hw > 2.4 && q.y1 > 4 && hy(q.x - l.x, q.z - l.z) < 5 && (!o || q.hw * q.hd > o.hw * o.hd)) o = q; }); if (!o) return null; const P = (u, v) => [o.x + u * o.c + v * o.s, o.z - u * o.s + v * o.c];
@@ -12,3 +13,5 @@ export function near(x, z, n = 1, o = {}) {
   for (const [, l] of L) { const d = at(l); if (!d) continue; const D = hy(d.x - x, d.z - z); if (D < r0 || D > r1 || taken.some(q => hy(q.x - d.x, q.z - d.z) < 6) || out.some(q => hy(q.x - d.x, q.z - d.z) < gap)) continue; out.push(d); if (keep) taken.push(d); if (out.length >= n) break; } return out;
 }
 export const take = d => { taken.push(d); return d; };
+// a clear place to stand near one of the sights, looking at it
+export const spot = (id, r = 3) => { const q = spots[id]; for (let i = 0; i < 40; i++) { const a = i * 2.4, d = r + (i / 8 | 0) * .8, x = q[0] + Math.sin(a) * d, z = q[1] + Math.cos(a) * d, c = { x, z }; if (M.road(x, z) < .7) continue; W.collide(c, .5, .3); if (hy(c.x - x, c.z - z) < .01) return [x, z, Math.atan2(q[0] - x, q[1] - z)]; } return [q[0], q[1], 0]; };

@@ -30,7 +30,7 @@ export function init(x) {
   const hud = $('purse')?.parentNode; note = document.createElement('button'); note.id = 'ph-h'; note.hidden = true; note.onclick = () => { note.hidden = true; show(true, ...(noteTo || [''])); }; hud?.append?.(note); tale = document.createElement('div'); tale.id = 'tale'; tale.hidden = true; hud?.append?.(tale);
   el.addEventListener('click', click); el.addEventListener('keydown', e => { if (e.code === 'Escape') { show(false); e.stopPropagation(); } else if (e.code === 'Tab' || e.code === 'Space' || e.code === 'Enter') e.stopPropagation(); });
   addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.target?.tagName === 'INPUT' || $('hud').hidden || !$('pass').hidden) return; if (e.code === 'KeyO') toggle(); else if (e.code === 'Escape' && up) show(false); });
-  X.phone = { msg, call, post, note: heads, close: () => up && show(false), open: (a, i) => show(true, a, i), compose, pics: () => pics, apps, fol: () => fol, gain: n => { fol += n; dirty = 1; }, isOpen: () => up, refresh: () => up && draw() };
+  X.phone = { msg, call, drop: () => { if (ring?.act && X.pl.act === 'phone') X.pl.act = ''; ring = null; if (up) draw(); }, post, note: heads, close: () => up && show(false), open: (a, i) => show(true, a, i), compose, pics: () => pics, apps, fol: () => fol, gain: n => { fol += n; dirty = 1; }, isOpen: () => up, refresh: () => up && draw() };
   X.pins = {}; X.pin = (k, p) => { if (p) X.pins[k] = p; else delete X.pins[k]; route.at = -9; }; X.goal = () => X.pins.job || X.pins.mine || X.pins.story || null; X.on('*', react); seed(); mark();
 }
 // ---- messages. what: words, or a list to take one from; o.r: replies [[what you say, f]]
@@ -76,7 +76,7 @@ let acc = 0; export function step(dt, t, pl, inside) {
   quiet -= dt; if (quiet < 0 && queue.length) { const i = queue.findIndex(q => q.at < t); if (i >= 0) { const q = queue.splice(i, 1)[0]; quiet = 7; if (q.feed) post(q.feed); else msg(q.id, q.s, q.o); } }
   if (!ring && !queue.length) { if ((amb -= dt) < 0) { amb = rn(110, 190); const id = pk(['maa', 'maa', 'gang', 'gang', 'otp', 'otp', 'spam', 'spam', 'broker', 'bank']); if (id !== 'broker' || !X.story?.broker?.()) { const L = AMBIENT[id]; if (id === 'maa' && Math.random() < .4) { const q = pk(TALK); msg('maa', q[0], { r: q[1] }); } else if (L) msg(id, L); } } if ((post0 -= dt) < 0) { post0 = rn(70, 130); post({ t: fresh('amb', AMBIENT.feed), goal: rn(30, 1800), where: pk(['Dadar', 'Andheri', 'Fort', 'Kurla', 'Bandra', 'Virar', 'Colaba', 'Churchgate']) }); } }
 }
-export function find() { return ring?.st === 'ring' && !X.api.busy() ? { t: `Pick up: ${WHO[ring.id]?.n || ring.id}`, f: pickUp } : null; }
+export function find() { return ring?.st === 'ring' && !X.api.busy() && (ring.t < 13 || ring.loud && !X.pl.car && ring.t % 6 < 3) ? { t: `Pick up: ${WHO[ring.id]?.n || ring.id}`, f: pickUp } : null; }
 // ---- pins: where you are going, on both maps, as a line along the roads and as a mark over the place itself
 const route = { at: -9, p: null, g: null, x: 0, z: 0 }; let dist = 0;
 function guide(pl, inside) {
