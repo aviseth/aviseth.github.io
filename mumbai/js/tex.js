@@ -1,7 +1,7 @@
 // Every texture is painted here on a canvas at load time.
 import { THREE, U } from './core.js';
 import * as Br from './brands.js';
-import { rng } from './map.js';
+import { rng } from './map.js'; import { press, seat, lay, squeeze, recall, remember } from './stream.js';
 let K = 1, KF = 1, KS = 1, KH = 1; // atlas scales: cut-outs and shops, facades, lettering, facade relief. Phones and light mode get half-size sheets.
 const R = rng(5), cv = (w, h = w, k = 1) => { const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const x = c.getContext('2d', { willReadFrequently: k === 1 }); x.scale(k, k); return x; };
 const pick = a => a[R() * a.length | 0], rr = (a, b) => a + R() * (b - a);
@@ -157,3 +157,17 @@ export function plates(names) { const H = 64 * Math.ceil(names.length / 2), c = 
 export function letters(list) { const c = cv(1024, 80 * list.length, KS), H = 80 * list.length; cell.T = {}; list.forEach(([k, s, f, col, bg], i) => { const y = i * 80; if (bg) { c.fillStyle = bg; c.fillRect(0, y + 2, 1024, 76); } c.fillStyle = col; c.font = f; c.textAlign = 'center'; c.textBaseline = 'middle'; const w = Math.min(1000, c.measureText(s).width + 24); c.fillText(s, 512, y + 42, 1000); const a = (512 - w / 2) / 1024, b = (512 + w / 2) / 1024; cell.T[k] = [a, 1 - (y + 78) / H, b, 1 - (y + 2) / H]; cell.T[k].w = w / 76; }); cell.decoN = Array.from({ length: 10 }, (_, i) => cell.T['d' + i]); tex.text = T(c, true, false); }
 // where everything sits on the painted sheets: the widths depend on the fonts that came, so a kept sheet is only good for the same layout
 letters.stamp = () => { const s = JSON.stringify(cell); let a = 7, b = 11; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b + c, 1597334677) ^ b >>> 13; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+// ---- the painted sheets of the last visit: with the same build of the game nothing has to be painted again. What is remembered is where everything sits (cell) and how each sheet is set up
+const SHEETS = ['fac', 'facN', 'shop', 'sign', 'alpha', 'leaf', 'text', 'name'];
+const flat = v => Array.isArray(v) ? v.w === undefined ? v.map(flat) : { w: v.w, a: v.map(flat) } : v && typeof v === 'object' ? { o: Object.entries(v).map(([k, q]) => [k, flat(q)]) } : v, full = v => Array.isArray(v) ? v.map(full) : v && typeof v === 'object' ? v.a ? Object.assign(v.a.map(full), { w: v.w }) : Object.fromEntries(v.o.map(([k, q]) => [k, full(q)])) : v; // the lettering's places are lists that also carry a width
+/** Everything paint(), plates() and letters() make, from the device, or null. Gives back what plates() gives. */
+export async function repaint(q, sure) {
+  const N = await recall('painted'); if (!N) return null; const gone = () => { throw new Error('a painted sheet is no longer kept'); }; const L = await Promise.all(N.S.map(s => press([gone], [{ f: 'c', w: s.w, h: s.h, srgb: s.srgb }], s.id))); if (L.some(l => !l)) return null;
+  N.S.forEach((s, i) => { const t = new THREE.Texture(); t.colorSpace = s.srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = s.x; t.wrapT = s.y; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = s.l ? s.l : q; seat(t, L[i][0]); lay(t, L[i][0]); tex[s.k] = t; });
+  Object.assign(cell, full(N.cell)); cell.decoN = Array.from({ length: 10 }, (_, i) => cell.T['d' + i]); aniso = q; tex.noise = noiseTex(); U.uNoise.value = tex.noise; return full(N.names);
+}
+/** Press the sheets just painted, and remember them if the right fonts were there. */
+export async function pressSheets(names, sure) {
+  const look = letters.stamp(), c = flat(cell), S = []; for (const k of SHEETS) { const t = tex[k], im = t.image, w = im.width, h = im.height, srgb = t.colorSpace === THREE.SRGBColorSpace, id = `${k} ${look}`; if (await squeeze(t, 'c', id)) S.push({ k, id: `${id} ${w}x${h}`, w, h, srgb, x: t.wrapS, y: t.wrapT, l: t.anisotropy === aniso ? 0 : t.anisotropy }); }
+  if (S.length === SHEETS.length && sure) remember('painted', { S, cell: c, names: flat(names) });
+}

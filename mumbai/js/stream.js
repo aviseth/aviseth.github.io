@@ -7,6 +7,8 @@ let w, n = 0, dead = false; const wait = new Map();
 function hire() { if (w || dead) return w; try { w = new Worker(window.__H ? new URL(window.__u('js/decoder.js'), document.baseURI) : new URL('./decoder.js', import.meta.url)); w.onmessage = ({ data: m }) => { const p = wait.get(m.id); wait.delete(m.id); m.err ? p?.[1](new Error(m.err)) : p?.[0](Object.assign(m.out, { ms: m.ms })); }; w.onerror = () => { dead = true; for (const p of wait.values()) p[1](new Error('no decoder')); wait.clear(); }; } catch { dead = true; } return w; }
 /** Bytes of a picture, or of parts of it (cuts: [x, y, w, h] as fractions). Null when this browser cannot do it beside the page. */
 export async function pixels(u, o = {}) { if (!hire() || dead) return null; try { return await new Promise((a, b) => { const id = ++n; wait.set(id, [a, b]); w.postMessage({ id, u: new URL(window.__u?.(u) ?? u, document.baseURI).href, ...o }); }); } catch { return null; } }
+/** The heights of the light grid, from its two pictures. */
+export async function unfold(src, m) { if (!hire() || dead) throw new Error('no decoder'); return new Promise((a, b) => { const id = ++n; wait.set(id, [a, b]); w.postMessage({ id, grid: { src, m } }); }); }
 const frame = () => new Promise(r => { let done = 0; const f = () => { if (!done) { done = 1; r(); } }; requestAnimationFrame(f); setTimeout(f, 120); });
 const BYTES = 1.5e6;
 /** Fill a texture strip by strip. `set` runs first, for its filters and colour space. */
@@ -43,6 +45,9 @@ function keyOf(src, outs, id) { const H = window.__H, P = H['js/packer.js']; if 
 async function take(S, { k }) { const e = S.ix[k]; if (!e) return null; try { const r = await S.c.match(at(k)), b = r && await r.arrayBuffer(); if (!b || b.byteLength !== e.b) { delete S.ix[k]; return null; } let o = 0; const L = e.o.map(([w, h, n, F, len]) => { const q = { w, h, n, F, d: new Uint8Array(b, o, len) }; o += len; return q; }); L.ms = 0; used.add(k); return L; } catch { return null; } }
 function hold({ k, m }, L) { if (full) return; const b = L.reduce((s, q) => s + q.d.length, 0); queue.push({ k, m, b, l: walking ? 0 : 1, o: L.map(q => [q.w, q.h, q.n, q.F, q.d.length]), blob: new Blob(L.map(q => q.d)) }); if (walking) pump(); } // a Blob lives outside the page's own memory and may be paged out
 const nap = ms => new Promise(r => setTimeout(r, ms));
+/** A small note kept with the sheets, good for this build of the game only: remember('x', anything JSON can hold), later await recall('x'). */
+export async function recall(name) { await known; if (!PF || !window.__B) return null; const e = (await shelved())?.ix['@' + name]; return e && e.v === window.__B + PF.c[0] ? e.j : null; }
+export function remember(name, j) { if (!PF || !window.__B || full) return; queue.push({ note: '@' + name, j }); if (walking) pump(); }
 /** The player is walking: what was pressed may now be written down, a piece at a time. */
 export function stow(ms = 8000) { if (walking) return; walking = true; setTimeout(pump, ms); }
 async function pump() {
@@ -52,8 +57,8 @@ async function pump() {
     const save = () => S.c.put(at(INDEX), new Response(JSON.stringify(S.ix))), drop = async k => { delete S.ix[k]; await S.c.delete(at(k)); };
     if (!queue.length) await save();
     while (queue.length) {
-      await nap(250); const q = queue.shift(); for (const k in S.ix) if (S.ix[k].m === q.m && k !== q.k) await drop(k); // an older version of the same sheet
-      const sum = () => Object.values(S.ix).reduce((s, e) => s + e.b, 0); while (sum() + q.b > CAP) { const old = Object.keys(S.ix).filter(k => !S.ix[k].l || !used.has(k) && q.l).sort((a, b) => S.ix[a].l - S.ix[b].l || S.ix[a].t - S.ix[b].t)[0]; if (!old) break; await drop(old); } if (sum() + q.b > CAP) continue; // what loading needs stays; near detail comes and goes
+      await nap(250); const q = queue.shift(); if (q.note) { S.ix[q.note] = { b: 0, m: q.note, l: 1, t: Date.now(), v: window.__B + PF.c[0], j: q.j }; await save(); continue; } for (const k in S.ix) if (S.ix[k].m === q.m && k !== q.k) await drop(k); // an older version of the same sheet
+      const sum = () => Object.values(S.ix).reduce((s, e) => s + e.b, 0); while (sum() + q.b > CAP) { const old = Object.keys(S.ix).filter(k => k[0] !== '@' && (!S.ix[k].l || !used.has(k) && q.l)).sort((a, b) => S.ix[a].l - S.ix[b].l || S.ix[a].t - S.ix[b].t)[0]; if (!old) break; await drop(old); } if (sum() + q.b > CAP) continue; // what loading needs stays; near detail comes and goes
       const est = await navigator.storage?.estimate?.().catch(() => null); if (est?.quota && est.quota - est.usage < q.b + 5e7) throw new Error('no room');
       await S.c.put(at(q.k), new Response(q.blob)); S.ix[q.k] = { b: q.b, m: q.m, l: q.l, o: q.o, t: Date.now() }; used.add(q.k); await save(); squeezed.stowed++;
     }

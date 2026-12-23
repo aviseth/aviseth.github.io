@@ -43,13 +43,14 @@ import * as Photo from './photo.js';
 import * as Phone from './phone.js';
 import * as Room from './room.js';
 import * as Story from './story.js';
+import * as Face from './face.js';
 import * as Jobs from './jobs.js';
 export const ROWS = 440; const $ = i => document.getElementById(i), hy = Math.hypot;
 // what every activity gets: the player, the host's small api, people to cast, and ways to speak up
 export const X = { api: null, pl: null, low: false, t: 0, inside: false, used: 0, input: () => ({ x: 0, z: 0 }),
   // a person from the spare rows at the end of the crowd; they are drawn only by whoever asked for them
   cast(look, cols) { if (X.used >= ROWS) return null; const p = person(S.crowd, S.crowd.max - EXTRA - ROWS + X.used++, look); Object.assign(p, { y: .15, act: '', vis: 1, mine: 1, _cast: 1 }); if (cols) S.crowd.dress(p, cols); return p; },
-  dress(p, look, cols) { costume(S.crowd, p, look, cols); },
+  dress(p, look, cols, o) { costume(S.crowd, p, look, cols, o); },
   show(p, cam, dt, t) { const D = hy(p.x - cam.position.x, p.z - cam.position.z); if (D > 150) return D; posed(p, t); animate(S.crowd, p, dt, t); S.crowd.draw(p, D * cam.fov / 60); return D; },
   toast(s, ms = 4200) { const e = $('toast'); if (!e) return; e.textContent = s; e.style.opacity = 1; clearTimeout(X.tT); X.tT = setTimeout(() => e.style.opacity = 0, ms); },
   shout(s, ms = 2600) { const e = $('shout'); if (!e) return; e.textContent = s; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); e.hidden = false; clearTimeout(X.sT); X.sT = setTimeout(() => e.hidden = true, ms); },
@@ -61,7 +62,7 @@ export const X = { api: null, pl: null, low: false, t: 0, inside: false, used: 0
   // who wants to know, and what just happened: X.on('hole', f), X.emit('hole', {...})
   ears: {}, on(k, f) { (X.ears[k] ||= []).push(f); }, emit(k, d = {}) { for (const f of X.ears[k] || []) { try { f(d, k); } catch (e) { console.error(e); } } for (const f of X.ears['*'] || []) f(d, k); },
   Purse, Wear, Fx, Sec, pick: a => a[Math.random() * a.length | 0] };
-const mods = [Photo, Phone, Jobs, Story, Room, Lane, Life, Apt, Do, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Chawl, Harbour, Plaza, Ghoda, Shops, Juhu, Talk, Star, Police, Desi, Bridge, Rage, Radio, Vig, Wear, Pass, Places, Brat, Folk, Rides]; export const Mods = { Folk, Lane, Life, Ghoda, Apt, Brat, Vig, Talk, Star, Pass, Places, Chawl, Rides, Harbour, Juhu, Shops, Plaza, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Wear, Purse, Fx, Police, Desi, Radio, Rage, Bridge, Do, Photo, Phone, Room, Story, Jobs };
+const mods = [Photo, Phone, Jobs, Story, Room, Lane, Life, Apt, Do, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Chawl, Harbour, Plaza, Ghoda, Shops, Juhu, Talk, Star, Police, Desi, Bridge, Rage, Radio, Vig, Wear, Pass, Places, Brat, Folk, Rides, Face]; export const Mods = { Face, Folk, Lane, Life, Ghoda, Apt, Brat, Vig, Talk, Star, Pass, Places, Chawl, Rides, Harbour, Juhu, Shops, Plaza, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Wear, Purse, Fx, Police, Desi, Radio, Rage, Bridge, Do, Photo, Phone, Room, Story, Jobs };
 export function init(api, low, input) {
   X.api = api; X.pl = api.pl; X.Fun_id = h32; X.low = low; X.input = input; X.actors = Vig.actors; Fx.init(low); for (const m of mods) m.init(X); X.causeway = Hag.spot?.(); X.Fest = Fest;
   S.extras.push((dt, t, pl, cam) => { for (const m of mods) m.draw?.(dt, t, pl, cam); });
@@ -69,7 +70,7 @@ export function init(api, low, input) {
 }
 export function find(pl) { if (pl.dead || pl.down > 0) return null; if (Do.busy()) return Do.find(pl); for (const m of mods) { const r = m.find?.(pl); if (r) return r; } return null; }
 let rh = 0; export function step(dt, t, pl, inside) { X.t = t; X.inside = inside; if (--rh < 0) { rh = 20; S.rhythm(X.api.time(), pl.x, pl.z); } X.night = U.uNight.value; for (const m of mods) m.step?.(dt, t, pl, inside); Chawl.tick(dt, t, pl, inside); posed(pl, t); Fx.step(dt); }
-export const map = x => { Sec.map(x); Police.map(x); Phone.map(x); }, mini = x => { Police.mini(x); Phone.mini(x); }, still = dt => Photo.still(dt), camera = (c, y, p) => Photo.camera(c, y, p), after = cv => Photo.after(cv), riding = pl => Jobs.riding(pl), moves = () => Desi.menu(), hear = (e, pl) => Talk.hear(e, pl);
+export const map = x => { Sec.map(x); Police.map(x); Phone.map(x); }, mini = x => { Police.mini(x); Phone.mini(x); }, still = dt => Photo.still(dt), camera = (c, y, p) => Photo.camera(c, y, p), after = cv => Photo.after(cv), blend = (c, f) => Face.blend(c, f), riding = pl => Jobs.riding(pl), moves = () => Desi.menu(), hear = (e, pl) => Talk.hear(e, pl);
 // the little menu behind the Things to do button
 export function menu() {
   if (X.api.busy()) return; const f = Fest.now(); X.api.ask('Things to do', ['What can I do here?', `Passport, ${Pass.count()} of ${Pass.TOTAL} stamps`, 'Festivals' + (f ? ': ' + f : ''), 'Wardrobe', `Secrets, ${Sec.count()} of ${Sec.TOTAL}`, 'Where is everything?', X.api.flow() ? 'Time flows. Hold it still' : 'Time stands still. Let it flow', Story.label(), 'Never mind'], i => {

@@ -103,6 +103,7 @@ function police(dt, t, pl) { const s = st, p = cop, c = pl.car, sp = c ? Math.ab
 export function step(dt, t, pl, inside) {
   cool -= dt; heat = Math.max(0, heat - dt * .012); const c = pl.car, b = Ph.bump; if (!d || !cop) return;
   if (b.n !== kick) { kick = b.n; const o = b.o; if (b.v > 1.5) heat += .1; if (!st && cool < 0 && c && !inside && b.v > 1.9 && o && o.on && !o.mine && !o.net && o.k !== 'cow' && o.k !== 'cart' && o.K.w > .5 && S.movers.includes(o) && !Law.busy() && !D.isTwo(o) && R() < .3 + b.v * .14) start(o, b.v); }
+  if (st && !st.cop && !st.locked && st.o && hy(st.o.x - pl.x, st.o.z - pl.z) > 90) end(20); // left far behind
   if (st) st.cop ? police(dt, t, pl) : rage(dt, t, pl); else { for (const p of folk) if (p.vis && p.off) { folks(dt, pl.x, pl.z, []); break; } }
   if (cop.off && cop.vis) { cop.off += dt; const e = Math.sin(cop.yaw), k = Math.cos(cop.yaw); if (cop.off > 2 && cop.off < 9) { const inf = M.road(cop.x, cop.z); go(cop, cop.x + e * 2 + (inf < 1 ? k : 0), cop.z + k * 2 - (inf < 1 ? e : 0), 1.3, dt, []); } else { cop.sp *= .8; cop.act = 'hips'; } if (hy(cop.x - pl.x, cop.z - pl.z) > 45) { cop.vis = 0; cop.off = 0; } }
   if (!st && c && !inside && Math.abs(c.v) > 3 && !c.net) { fast = Math.abs(c.v) > 15 ? fast + dt : Math.max(0, fast - dt); if (fast > 5) { heat += .25; fast = 0; } copT -= dt * (1 + heat * 2.2); if (copT < 0 && cool < 0 && !Law.busy() && !M.onSea(c.x, c.z) && !cop.vis) stop(pl); }

@@ -14,11 +14,12 @@ export const sun = new THREE.DirectionalLight(0xffffff, 4); scene.add(sun, sun.t
 let RT, pm, envRT;
 export function shadows(size, R) { sun.shadow.mapSize.set(size, size); sun.shadow.map?.dispose(); sun.shadow.map = null; U.uNear.value.w = R; sun.shadow.normalBias = Math.max(.05, 3.6 * R / size); /* two texels, or a low sun draws stripes */ Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R }); sun.shadow.camera.updateProjectionMatrix(); }
 const OURS = white.clone(); OURS.needsUpdate = true; // the city's own, against a hall's flat light. It holds the plain sky map below only while that is needed
+export const fetchGrid = small => { Gi.fetchGrid(small).catch(() => 0); };
 export const info = { low: false, grid: null };
 /** game.Gi.on = false shows the light as it was before the grid, for comparing looks and frame times. */
-export const ctl = { get on() { return Gi.st.on; }, set on(v) { if (!v) plainSky(); Gi.st.on = !!v; }, info };
-/** The slow part of the light. Waits for it at most `most` milliseconds (0: until done); past that the rest is made in slices between frames, under the plain light, and faded in. */
-export const grid = (r, o, tick, most) => { let done = false; const p = Gi.bake(r, o, tick).then(i => { info.grid = i; done = true; }).catch(e => { done = true; console.warn('no light grid', e); plainSky(); }); return most ? Promise.race([p, new Promise(q => setTimeout(q, most)).then(() => { if (!done) { Gi.later(); plainSky(); } })]) : p; };
+export const ctl = { get on() { return Gi.st.on; }, set on(v) { if (!v) plainSky(); Gi.st.on = !!v; }, info, stamp: Gi.stamp };
+/** The light grid, for a phone or a computer. Waits for it at most `most` milliseconds (0: until done); past that it is handed over a height a frame, under the plain light, and faded in. how: 'bake' or 'calc' works it out here, for making and comparing the stored one. */
+export const grid = (r, { small, how }, tick, most) => { let done = false; const p = (how ? import('./gibake.js').then(m => m.bake(r, how === 'bake' ? { rays: 96 } : {}, tick)) : Gi.load(r, small, tick)).then(i => { info.grid = i; done = true; }).catch(e => { done = true; console.warn('no light grid:', e.message || e); plainSky(); }); return most && !how ? Promise.race([p, new Promise(q => setTimeout(q, most)).then(() => { if (!done) { Gi.later(); plainSky(); } })]) : p; };
 // how much open sky each spot sees, roughly, from the height of everything around it
 let plain = false; function plainSky() { if (plain) return; plain = true;
   const s = 5, w = Math.ceil((LM[2] - LM[0]) / s), h = Math.ceil((LM[3] - LM[1]) / s), H = new Float32Array(w * h), box = (b, y, k) => { const c = Math.cos(b.r), n = Math.sin(b.r), R = Math.hypot(b.hw, b.hd); for (let j = Math.max(0, (b.z - R - LM[1]) / s | 0); j < h && j <= (b.z + R - LM[1]) / s; j++) for (let i = Math.max(0, (b.x - R - LM[0]) / s | 0); i < w && i <= (b.x + R - LM[0]) / s; i++) { const dx = LM[0] + (i + .5) * s - b.x, dz = LM[1] + (j + .5) * s - b.z; if (Math.abs(dx * c - dz * n) < b.hw * k + 1 && Math.abs(dx * n + dz * c) < b.hd * k + 1) H[j * w + i] = Math.max(H[j * w + i], y); } };

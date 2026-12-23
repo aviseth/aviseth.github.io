@@ -52,7 +52,7 @@ const LIST = [
   ['City life', 'Things that just happen while you walk.',
     ['phone', 'Your phone', 'Press O. Messages from Maa, city gossip, a camera that stops time, and map pins.', () => F.Phone.show(true)],
     ['hill', 'Gilbert Hill', 'A rock older than the city, up a lane in Andheri. Climb to the garden on top.', go('hill')],
-    ['talk', 'Talk to anyone', 'Walk up and press E. Some people will remember you next time.', go('kala')],
+    ['talk', 'Talk to anyone', 'Walk up and press E. Some people will remember you next time.', () => { const L = F.Folk.debug().regs, q = L.filter(q => !q.reg.shut?.includes(X.api.time())).sort((a, b) => Math.hypot(a.x - X.pl.x, a.z - X.pl.z) - Math.hypot(b.x - X.pl.x, b.z - X.pl.z))[0] || L[0]; at(q.x + Math.sin(q.y0) * 2.2, q.z + Math.cos(q.y0) * 2.2, q.y0 + Math.PI); }],
     ['pani', 'Pani puri, against an uncle', 'Twenty-five seconds. He has been doing this since 1987.', small('pani')],
     ['dunk', 'Cutting chai, one biscuit', 'Dunk it. Pull it out in time. That is all there is to it.', small('chai')],
     ['ganna', 'Sugarcane juice', 'Turn the wheel yourself. Not too fast.', small('ganna')],
@@ -70,7 +70,7 @@ const LIST = [
     ['pass', 'Mumbai passport', 'Forty stamps to collect. Press J to open it.', () => F.Pass.show(true)],
     ['friends', 'Play together', 'Press P. No account needed, just a strange name.', () => Net.panel()]]];
 export const cards = LIST.flatMap(g => g.slice(2));
-export function init(x, mods) { X = x; F = mods; $('g-x').onclick = () => show(false); $('g-open').onclick = () => show(true); const h = $('g-hud'); if (h) h.onclick = () => show(true); addEventListener('keydown', e => { if (e.code === 'Escape' && open) { show(false); e.stopPropagation(); } }); }
+export function init(x, mods) { X = x; F = mods; $('g-x').onclick = () => show(false); $('g-open').onclick = () => show(true, $('start').hidden ? null : () => $('play').click()); const h = $('g-hud'); if (h) h.onclick = () => show(true); addEventListener('keydown', e => { if (e.code === 'Escape' && open) { show(false); e.stopPropagation(); } }); }
 export const seen = () => { try { return localStorage.getItem(KEY) === V; } catch { return false; } };
 /** Opens the guide; f runs when it closes. */
 export function show(v, f) {
