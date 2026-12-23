@@ -156,4 +156,4 @@ export function draw(dt, t, pl, c) {
 }
 export const amb = pl => { const v = pl.ride ? pl.ride.T.v : Math.max(...TR.map(t => t.st === 'run' ? t.v * clamp(1.4 - Math.abs(t.z) / 120, 0, 1) : 0)); return { city: -.42, sea: 0, crowd: pl.ride ? .25 : .7, train: v / VM * (pl.ride ? .5 : .8), high: 0, rain: 0, drive: v / VM * .5 }; };
 
-export const me = { step, draw, leave, amb: p => amb(p) };
+export const me = { lit: () => ({ amb: .5, rows: { g: [10, 3.1, .17, 1.35], o: [HX, HY + 4.2, HZ] } }), step, draw, leave, amb: p => amb(p) };

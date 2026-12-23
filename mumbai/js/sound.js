@@ -43,6 +43,8 @@ function more(e, t, v, o, r) {
   else if (k === 'pop') { noise(t, .3, v * 1.1, 620, o); for (let i = 0; i < 7; i++) noise(t + .05 + r() * .4, .04, v * .4, 2400 + r() * 1500, o, 'bandpass'); }
   else if (k === 'conch') { tone(233, t, 2.2, v * .09, 'triangle', o, 311); tone(466, t + .1, 2, v * .035, 'sine', o, 622); tone(699, t + .3, 1.7, v * .012, 'sine', o, 933); }
   else if (k === 'bells') for (let i = 0; i < 5; i++) { tone(1180, t + i * .32, .5, v * .05, 'sine', o, 1165); tone(2380, t + i * .32, .3, v * .022, 'sine', o); }
+  else if (k === 'gull') for (let i = 0; i < 3; i++) tone(1500 - i * 90, t + i * .28, .2, v * .035, 'sawtooth', o, 950);
+  else if (k === 'putt') { tone(62, t, .12, v * .3, 'square', o, 48); noise(t, .08, v * .25, 300, o); }
   else if (k === 'paper') for (let i = 0; i < 4; i++) noise(t + i * .07, .06, v * .25, 2600, o, 'bandpass');
   else return false; return true;
 }

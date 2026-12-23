@@ -1,0 +1,56 @@
+// The Gateway waterfront: railings on the sea wall, a jetty with steps and a ticket booth, more visitors in groups, peanut and chai sellers,
+// an instant photo you can keep on screen, and a ferry round the harbour that looks back at the Gateway and the Taj.
+import { THREE, Geo } from './core.js';
+import * as M from './map.js';
+import * as W from './world.js';
+import { spots } from './landmarks.js';
+import { board, face, signMat } from './paint.js';
+const hy = Math.hypot, PI = Math.PI, { clamp, lerp, smooth } = M, rn = (a, b) => a + Math.random() * (b - a), TRIP = 84;
+let X, H = null, ferry, folk = [], pax = [], F = { on: 0, t: 0, x: 0, z: 0, yaw: PI / 2, y: 0 }, putt = 0, gull = 3, pic = null; const m4 = new THREE.Matrix4(), v3 = new THREE.Vector3(), q4 = new THREE.Quaternion(), e3 = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1);
+const sph = (g, x, y, z, r, n = 7) => g.lathe(x, z, [[0, y - r], [r * .72, y - r * .7], [r, y], [r * .72, y + r * .7], [0, y + r]], n);
+export function init(x) {
+  X = x; X.photo = photo; const s = spots.gateway; if (!s) return; const g = new Geo(), n = new Geo(); n.T(); let jz = s[1] + 34; for (let t = 0; t < 30; t++) { if (X.clear(M.coastE(jz) - 2.2, jz, 1.2)) break; jz += 3; } const jx = M.coastE(jz); H = { jx, jz, c: [jx - 2, jz] };
+  board('ferry', 384, 200, (c, w, h) => { c.fillStyle = '#0f4d92'; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.lineWidth = 6; c.strokeRect(6, 6, w - 12, h - 12); c.fillStyle = '#ffe04a'; c.font = '800 54px "Baloo 2", sans-serif'; c.fillText('फेरी · FERRY', w / 2, 52, w - 30); c.fillStyle = '#fff'; c.font = '700 30px "Mukta", sans-serif'; c.fillText('Harbour Round · बंदर फेरी', w / 2, 110, w - 30); c.fillText('₹60 · every few minutes', w / 2, 158, w - 30); });
+  // railings along the wall, with a gap at the jetty
+  for (let z = s[1] - 70; z < s[1] + 80; z += 2.5) { if (Math.abs(z + 1.25 - jz) < 2.6) continue; const xa = M.coastE(z) - .75, xb = M.coastE(z + 2.5) - .75; if (!X.clear(xa - .6, z, .3)) continue; g.col('#2b3a4a').mat(.5, .6).rod([xa, .15, z], [xa, 1.2, z], .03, 5); for (const y of [.65, 1.15]) g.rod([xa, y, z], [xb, y, z + 2.5], .022, 4); g.col('#c9a24a'); sph(g, xa, 1.25, z, .05, 6); }
+  // jetty: a concrete finger with steps down to the water, bollards, and the booth
+  g.T(jx, 0, jz, PI / 2); g.col('#a59d90').mat(.9).box(0, -2.6, 6, 4.2, 2.75, 12, 'd'); for (let i = 0; i < 6; i++) g.box(-3.1, -2.6, 9.4 - i * .0, 2, 2.75 - (i + 1) * .26, 1.1 * (6 - i) / 6 * 2 + .4, 'd'); for (const [a, b] of [[-1.8, 2], [1.8, 2], [-1.8, 11], [1.8, 11], [1.8, 6.5]]) g.col('#2b2f36').mat(.5, .5).lathe(a, b, [[.13, .15], [.1, .5], [.17, .55], [.17, .62], [0, .64]], 8); g.col('#17181a').mat(.7); for (let i = 0; i < 4; i++) g.lathe(2.25, 3 + i * 2.6, [[.3, -.9], [.38, -.6], [.3, -.3]], 8);
+  { const bx = jx - 3.4, bz = jz - 3.6; g.T(bx, .15, bz, -PI / 2); g.col('#f1ece0').mat(.8).box(0, 0, 0, 1.8, 2.3, 1.5, 'd'); g.col('#1f5fae').box(0, 2.3, 0, 2.1, .14, 1.8, ''); g.col('#2b3a4a').mat(.2, .3).box(0, 1.1, .76, 1.1, .7, .02, ''); face(n, 'ferry', bx - .78, 1.45, bz, -PI / 2, 1.3, .68, .1); W.solidBox(bx, bz, .8, .95, 0, 2.4); H.booth = [bx - 1.6, bz]; }
+  g.T(); H.props = new THREE.Mesh(g.build(), W.mats.solid); H.props.castShadow = H.props.receiveShadow = true; W.scene.add(H.props); H.sg = new THREE.Mesh(n.build(), signMat()); W.scene.add(H.sg);
+  // the ferry: a painted two-deck launch
+  { const f = new Geo(); f.T(); f.col('#f1ece0').mat(.5).loft([[-7, .9, .3], [-6, 1.5, 2.0], [0, 1.5, 2.4], [5, 1.5, 2.0], [8, 1.9, .2]].map(([z, y, w]) => [[-w, y, z], [-w * .8, -.7, z], [w * .8, -.7, z], [w, y, z]]), false, false); f.col('#c8281e').mat(.6).box(0, .55, .3, 4.86, .3, 13.6, 'dt'); f.col('#8a6238').mat(.8).box(0, 1.5, 0, 4.5, .06, 13, 'd'); f.col('#1f5fae').mat(.6).box(0, 3.6, -.5, 4.7, .1, 10.5, ''); f.col('#f1ece0'); for (const a of [-2.25, 2.25]) for (let z = -5.5; z <= 4.5; z += 2.5) f.box(a, 1.5, z, .08, 2.1, .08, ''); for (const a of [-2.25, 2.25]) { f.col('#2b3a4a').mat(.5, .5).box(a, 2.35, -.5, .04, .05, 10.5, ''); f.col('#f1ece0').mat(.6).box(a, 1.5, -.5, .05, .55, 10.5, 'd'); } f.col('#f1ece0').box(0, 1.5, 5.4, 2.2, 2.1, 1.6, 'd'); f.col('#2b3a4a').mat(.2, .3).box(0, 2.7, 6.21, 1.8, .6, .02, ''); for (let r = 0; r < 4; r++) for (const a of [-1.3, 1.3]) f.col('#2f6e34').mat(.7).box(a, 1.56, -4.6 + r * 2.2, 1.5, .42, .5, 'd'); f.col('#c8281e').lathe(0, -5.6, [[.3, 3.7], [.26, 5], [0, 5]], 8); f.col('#f08a1c').mat(.7); for (let i = 0; i < 6; i++) f.lathe(i % 2 ? 2.45 : -2.45, -5 + i * 1.8, [[.2, 1.6], [.3, 1.85], [.2, 2.1]], 8); ferry = new THREE.Mesh(f.build(), W.mats.solid); ferry.castShadow = true; ferry.frustumCulled = false; ferry.layers.set(1); W.scene.add(ferry); }
+  for (let i = 0; i < 7; i++) { const p = X.cast([8, 2, 5, 3, 16, 1, 24][i]); if (!p) break; p.keep = 1; p.act = 'sit'; p.seat = [(i % 2 ? 1.3 : -1.3) + (i % 3 - 1) * .3, -4.6 + (i >> 1) * 2.2 + .35]; pax.push(p); }
+  // peanut and chai sellers, and visitors standing in groups
+  const mk = (look, x, z, yaw, act) => { const p = X.cast(look); if (!p) return null; Object.assign(p, { x, z, y: W.ground(x, z), yaw, act, keep: 1 }); folk.push(p); return p; };
+  for (const [job, dx, dz, look] of [['peanut', 12, 6, 3], ['chai', 16, -12, 4]]) { let x = s[0] + dx, z = s[1] + dz; for (let t = 0; t < 20 && !(M.road(x, z) > .4 && X.clear(x, z, .9)); t++) { x += rn(-3, 3); z += rn(-3, 3); } const p = mk(look, x, z, -PI / 2, 'hips'); if (p) p.job = job; }
+  for (let k = 0; k < 4; k++) { let x = s[0] + 10 + k * 7, z = s[1] - 16 + k * 9; for (let t = 0; t < 20 && !(M.road(x, z) > .4 && X.clear(x, z, 1.6) && x < M.coastE(z) - 3); t++) { x = s[0] + rn(0, 40); z = s[1] + rn(-26, 30); } for (let i = 0; i < 3; i++) { const a = i * 2.1 + k; mk([[2, 8, 23], [1, 5, 17], [3, 9, 24], [12, 16, 2]][k][i], x + Math.sin(a) * .7, z + Math.cos(a) * .7, a + PI, ['talk', 'photo', 'hips', 'phone'][(i + k) % 4]); } }
+  dock();
+}
+const dock = () => { F.x = H.jx + 6.5; F.z = H.jz + 4.6; F.yaw = PI / 2; };
+// out past the anchored boats, a wide turn to look back at the Gateway and the Taj, and home
+function route(u) { const a = u * PI * 2, k = smooth(0, .22, u) * smooth(1, .8, u), cx = H.jx + 6.5 + 95 * k, x = cx + Math.sin(a) * 60 * k - 0, z = H.jz + 4.6 - Math.sin(a * .5) ** 2 * 150 * k + Math.sin(a) * 30 * k; return [x, z]; }
+function shot() { // the instant photo: what the camera saw, handed over as a print
+  try { const c = document.getElementById('view'), u = c.toDataURL('image/jpeg', .8), hud = document.getElementById('hud'); if (pic) pic.remove(); pic = document.createElement('div'); pic.style.cssText = 'position:absolute;right:26px;bottom:120px;width:min(300px,34vw);background:#f7f4ea;padding:10px 10px 34px;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:rotate(4deg);transition:opacity .6s,transform .5s;opacity:0;pointer-events:none;text-shadow:none;color:#3a3028;font:600 15px/1 "Mukta",sans-serif;text-align:center'; const i = document.createElement('img'); i.src = u; i.style.cssText = 'width:100%;display:block;filter:saturate(1.15) contrast(1.05) sepia(.12)'; const cap = document.createElement('div'); cap.textContent = 'Gateway of India · Mumbai'; cap.style.cssText = 'position:absolute;left:0;right:0;bottom:9px'; pic.append(i, cap); hud.append(pic); requestAnimationFrame(() => { pic.style.opacity = 1; pic.style.transform = 'rotate(-3deg)'; }); const p = pic; setTimeout(() => { p.style.opacity = 0; setTimeout(() => p.remove(), 700); }, 9000); } catch { }
+}
+export const photo = () => requestAnimationFrame(() => requestAnimationFrame(shot));
+export function find(pl) {
+  if (!H || X.inside || pl.car || pl.ride) return null; if (F.on) return F.t > 4 ? { t: 'Stay aboard (it comes back by itself)', f: () => X.toast('The launch is on its way round. Sit back.') } : null;
+  if (hy(pl.x - H.c[0], pl.z - H.c[1]) < 3.2 || hy(pl.x - H.booth[0], pl.z - H.booth[1]) < 2.4) return { t: 'Take the harbour ferry, ₹60', f: () => { if (!X.Purse.spend(60, 'ferry')) return X.say('Ticket clerk', 'Saath rupaye. Samundar discount nahi deta.'); X.api.dip(() => { F.on = 1; F.t = 0; pl.lock = 1; X.say('Deckhand', X.pick(['Chalo chalo, baith jao! Rassi kholo!', 'Sambhal ke, seedhi geeli hai. Baitho.']), 3); X.api.yaw(-PI / 2); X.api.pitch(.05); }); } };
+  for (const p of folk) if (p.job && hy(pl.x - p.x, pl.z - p.z) < 2.3) return p.job === 'peanut' ? { t: 'Buy peanuts, ₹10', f: () => { if (X.Purse.spend(10, 'peanuts')) { X.say('Sing-wala', X.pick(['Garam sing! Kagaz ki pudiya mein.', 'Time pass! Dus ka ek.'])); pl.boost = Math.max(pl.boost || 0, 15); } } } : { t: 'Cutting chai, ₹10', f: () => { if (X.Purse.spend(10, 'chai')) { X.say('Chai-wala', X.pick(['Gateway ki chai, samundar ki hawa. Lo.', 'Adrak zyada daala hai.'])); pl.boost = Math.max(pl.boost || 0, 20); } } };
+  return null;
+}
+export function step(dt, t, pl, inside) {
+  if (!H) return; const d = hy(pl.x - H.c[0], pl.z - H.c[1]); H.d = d; const on = d < 320 && !inside; H.props.visible = H.sg.visible = ferry.visible = on; if (!on) { if (F.on) { F.on = 0; pl.lock = 0; } return; }
+  if (F.on) { F.t += dt; const u = clamp(F.t / TRIP, 0, 1), [x, z] = route(u), [x2, z2] = route(Math.min(1, u + .004)); if (hy(x2 - x, z2 - z) > .01) { let a = Math.atan2(x2 - x, z2 - z) - F.yaw; F.yaw += Math.atan2(Math.sin(a), Math.cos(a)) * Math.min(1, dt * 1.5); } F.x = x; F.z = z;
+    pl.x = F.x + Math.cos(F.yaw) * .4 - Math.sin(F.yaw) * 1.6; pl.z = F.z - Math.sin(F.yaw) * .4 - Math.cos(F.yaw) * 1.6; pl.y = F.y + 1.52; pl.yaw = F.yaw; pl.vx = pl.vz = pl.vy = 0; pl.sp = 0; pl.lock = 1; pl.act = 'sit'; X.banner(`Harbour ferry   ${Math.max(0, TRIP - F.t | 0)} s to the jetty   look back for the Gateway and the Taj`);
+    if ((putt -= dt) < 0) { putt = .2; X.sfx({ t: 'putt' }, .5); } if ((gull -= dt) < 0) { gull = rn(3, 8); X.sfx({ t: 'gull' }, rn(.5, 1)); } if (Math.random() < dt * 30) X.Fx.dust.add(F.x - Math.sin(F.yaw) * 7 + rn(-1.2, 1.2), M.SEA + .1, F.z - Math.cos(F.yaw) * 7 + rn(-1.2, 1.2), rn(-.5, .5), rn(.2, 1), rn(-.5, .5), rn(1.2, 2.4), rn(.4, .9), .9, .93, .95, .5, .6, .5, .6);
+    if (F.t > 30 && F.t - dt <= 30) X.say('Deckhand', 'Peeche dekho! Gateway aur Taj, ek frame mein. Photo le lo.', 4); if (F.t > 56 && F.t - dt <= 56) X.say('Aunty on board', X.pick(['Kitna sundar dikhta hai paani se.', 'Beta, railing se door baitho.']), 3);
+    if (u >= 1) X.api.dip(() => { F.on = 0; pl.lock = 0; pl.act = ''; X.banner(''); dock(); X.api.put(H.c[0] - 1.5, .15, H.c[1], -PI / 2); X.toast('Back at the Gateway.'); }), F.t = TRIP - .01, F.on = 2; }
+  else if (F.on === 0) dock(); if (F.on === 2) { pl.lock = 1; }
+  F.y = M.SEA + .55 + Math.sin(t * .9) * .07;
+}
+export function draw(dt, t, pl, cam) {
+  if (!H || !ferry.visible) return; e3.set(Math.sin(t * .8) * .02, F.yaw, Math.sin(t * .6) * .03); ferry.position.set(F.x, F.y, F.z); ferry.rotation.copy(e3);
+  if (H.d < 220) { const s = Math.sin(F.yaw), c = Math.cos(F.yaw); for (const p of pax) { p.x = F.x + c * p.seat[0] + s * p.seat[1]; p.z = F.z - s * p.seat[0] + c * p.seat[1]; p.y = F.y + 1.52; p.yaw = F.yaw + (p.seat[0] > 0 ? -.5 : .5); X.show(p, cam, dt, t); } for (const p of folk) { if (p.job && hy(pl.x - p.x, pl.z - p.z) < 5) X.face(p, pl.x, pl.z, dt, 3); X.show(p, cam, dt, t); } }
+}
+export const debug = () => ({ H, F, folk, pax, route });

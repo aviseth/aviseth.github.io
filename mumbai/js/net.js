@@ -1,12 +1,13 @@
 // Playing together: everyone keeps a private city and shares only themselves and the vehicle they drive.
 // Three ways to reach each other, first one that works: the claude.ai room (people signed in and let in to the page),
 // browser to browser on an ordinary web address (no account, no server), and two tabs of one browser for testing.
+import * as Wr from './wreck.js';
 import { costume } from './people.js'; import * as M from './map.js';
 import * as D from './drive.js';
 import * as S from './sim.js';
 const { clamp, lerp } = M, hy = Math.hypot, rnd = a => a[Math.random() * a.length | 0], $ = i => document.getElementById(i);
 const A1 = ['Jhakaas', 'Bindaas', 'Rapchik', 'Mast', 'Filmy', 'Tapori', 'Kadak', 'Sleepy', 'Monsoon', 'Speedy', 'Local', 'Fast', 'Hungry', 'Royal', 'Sakht', 'Chatpata', 'Garam', 'Late', 'Lucky', 'Turbo'], A2 = ['Vada Pav', 'Cutting Chai', 'Pigeon', 'Auto', 'Dabbawala', 'Bhelpuri', 'Seagull', 'Misal', 'Bun Maska', 'Kulfi', 'Umbrella', 'Crow', 'Virar Fast', 'Kaali-Peeli', 'Sev Puri', 'Mango', 'Batsman', 'Googly', 'Pani Puri', 'Coconut'];
-export const EMOTES = [['Wave', 'signal', 2.6], ['Namaste', 'namaste', 2.4], ['Dance', 'dance', 9], ['Cheer', 'cheer', 3.5], ['Selfie', 'photo', 6], ['Sit down', 'sit', 0], ['On the phone', 'phone', 0], ['Stop', 'halt', 2]], LINES = ['Idhar aao!', 'Chalo, chai peete hain', 'Race lagate hain?', 'Baitho gaadi mein', 'Kya scene hai?', 'Arre wah!', 'Sorry yaar', 'Bye, milte hain'];
+export const EMOTES = [['Wave', 'signal', 2.6], ['Namaste', 'namaste', 2.4], ['Dance', 'dance', 9], ['Cheer', 'cheer', 3.5], ['Selfie', 'photo', 6], ['Sit down', 'sit', 0], ['On the phone', 'phone', 0], ['Stop', 'halt', 2], ['Umbrella', 'umb', 0]], LINES = ['Idhar aao!', 'Chalo, chai peete hain', 'Race lagate hain?', 'Baitho gaadi mein', 'Kya scene hai?', 'Arre wah!', 'Sorry yaar', 'Bye, milte hain'];
 import * as Gm from './games.js';
 const ACTS = ['', 'signal', 'namaste', 'dance', 'cheer', 'photo', 'sit', 'phone', 'halt', 'ride', 'drive', 'crouch', 'eat', 'hang', 'strap', 'pull', 'clap', 'hips'], KINDS = Object.keys(D.NAME);
 const mine = { n: '', l: 1, c: null }, state = { q: 0 }, peers = new Map(), via = new Map(), me = Math.random().toString(36).slice(2, 10); let tr = null, host = null, sendT = 0, tick = 0, status = 'off', roomName = '', game = null, tags, UI = false;
@@ -28,8 +29,8 @@ async function viaTabs(name, got, gone) { const id = Math.random().toString(36).
 const r2 = v => Math.round(v * 100) / 100;
 function pack(pl) {
   const c = pl.car, g = { i: me, q: ++state.q, n: mine.n, l: mine.l, c: mine.c, p: [r2(pl.x), r2(pl.y), r2(pl.z), r2(pl.yaw), r2(pl.sp)], a: Math.max(0, ACTS.indexOf(state.em || pl.act || '')) };
-  if (c) g.v = [KINDS.indexOf(c.K.id || c.k), c.col.map(v => r2(v)), r2(c.x), r2(c.y || 0), r2(c.z), r2(c.yaw), r2(c.v || 0), r2(c.lean || 0), c.nid || (c.nid = Math.random().toString(36).slice(2, 7))];
-  if (state.ride) { g.s = [state.ride.id, state.ride.seat]; if (state.dest) g.t = state.dest; } if (state.say) g.m = state.say; if (state.follow) g.f = state.follow; if (pl.down > 0) g.d = 1; if (pl.room) g.r = pl.room; if (game) { g.g = game; const s = Gm.kinds[game.k]?.share; if (s) g.u = s(); } if (state.done) g.w = state.done; if (host.extra) g.x = host.extra(); return g;
+  if (c) g.v = [KINDS.indexOf(c.K.id || c.k), c.col.map(v => r2(v)), r2(c.x), r2(c.y || 0), r2(c.z), r2(c.yaw), r2(c.v || 0), r2(c.lean || 0), c.nid || (c.nid = Math.random().toString(36).slice(2, 7)), ...(c.dm ? [Wr.pack(c)] : [])];
+  if (state.ride) { g.s = [state.ride.id, state.ride.seat]; if (state.dest) g.t = state.dest; } if (state.say) g.m = state.say; if (state.follow) g.f = state.follow; if (pl.down > 0) g.d = 1; if (pl.room) g.r = pl.room; if (game) { g.g = game; const s = Gm.kinds[game.k]?.share; if (s) g.u = s(); } if (pl.brolly) g.o = 1; if (state.done) g.w = state.done; if (host.extra) g.x = host.extra(); return g;
 }
 const num = (v, a, b, d = 0) => Number.isFinite(v) ? clamp(v, a, b) : d, txt = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').slice(0, n);
 function got(link, g) {
@@ -37,10 +38,10 @@ function got(link, g) {
   if (!p) { if (peers.size >= ROWS) return; const used = new Set(guests.map(q => q.row)); let row = S.crowd.max - (host.rows | 0) - ROWS; while (used.has(row) && row < S.crowd.max) row++; p = { id, row, look: 1, x: num(g.p[0], -9e3, 9e3), y: num(g.p[1], -99, 200), z: num(g.p[2], -9e3, 9e3), yaw: 0, sp: 0, vx: 0, vz: 0, size: 1, wd: 1, ht: 1, hit: 0, down: 0, act: '', vis: 1, buf: [], net: 1, n: '', seen: now }; peers.set(id, p); guests.push(p); fresh.push(p); }
   p.seen = now; if (g.q === p.q) return; p.q = g.q; if (g.n === mine.n && id < me) { mine.n = uniq(); draw(); } p.n = txt(g.n, 32) || 'Stranger'; const l = num(g.l, 0, 30) | 0; if (l !== p.l) { p.l = l; p.look = Math.min(l, S.crowd.J.length - 1); p.dress = 0; } if (!p.dress) { p.dress = 1; const c = Array.isArray(g.c) ? g.c.filter(s => /^#[0-9a-f]{6}$/i.test(s)).slice(0, 7) : []; if (c.length === 7) S.crowd.dress(p, c); else costume(S.crowd, p, p.look); }
   p.buf.push([now, num(g.p[0], -9e3, 9e3), num(g.p[1], -99, 200), num(g.p[2], -9e3, 9e3), num(g.p[3], -99, 99), num(g.p[4], 0, 9), g.v ? g.v.slice(2, 8).map(v => num(v, -9e3, 9e3)) : null]); if (p.buf.length > 14) p.buf.shift();
-  p.em = ACTS[num(g.a, 0, ACTS.length - 1) | 0] || ''; if (g.d && !p.dn) { p.downT = p.down = 3.2; p.hx = 0; p.hz = 1; } p.dn = g.d; p.follow = g.f; p.room = txt(g.r, 16); p.seat = Array.isArray(g.s) ? [String(g.s[0]), num(g.s[1], 0, 3) | 0] : null; p.done = g.w; p.ex = Array.isArray(g.x) ? g.x.slice(0, 16).map(v => num(v, -1e6, 1e6)) : null; p.to = M.place[g.t] ? g.t : null; p.gid = g.g?.id; p.u = Array.isArray(g.u) ? g.u.slice(0, 6).map(v => num(v, -1e5, 1e5)) : null;
+  p.em = ACTS[num(g.a, 0, ACTS.length - 1) | 0] || ''; if (g.d && !p.dn) { p.downT = p.down = 3.2; p.hx = 0; p.hz = 1; } p.dn = g.d; p.brolly = g.o === 1; p.follow = g.f; p.room = txt(g.r, 16); p.seat = Array.isArray(g.s) ? [String(g.s[0]), num(g.s[1], 0, 3) | 0] : null; p.done = g.w; p.ex = Array.isArray(g.x) ? g.x.slice(0, 16).map(v => num(v, -1e6, 1e6)) : null; p.to = M.place[g.t] ? g.t : null; p.gid = g.g?.id; p.u = Array.isArray(g.u) ? g.u.slice(0, 6).map(v => num(v, -1e5, 1e5)) : null;
   if (Array.isArray(g.m) && g.m[0] !== p.mq) { if (p.mq !== undefined || g.m[2] > Date.now() - 4000) { p.line = LINES[num(g.m[1], 0, LINES.length - 1) | 0]; p.lineT = 5; host.say({ who: p.n, s: p.line }); } p.mq = g.m[0]; }
   if (g.g && (!game || g.g.id !== game.id) && g.g.at > Date.now() - 9e4 && g.g.id !== state.skipped) invite(p, g.g); else if (g.g && game && g.g.id === game.id && game.k === 'tag' && num(g.g.n, 0, 1e6) > game.n) { game.n = g.g.n; game.it = String(g.g.it); }
-  const v = g.v; if (v) { const k = KINDS[num(v[0], 0, KINDS.length - 1) | 0], K = S.kindOf(k); if (!p.car || p.car.nid !== v[8]) { dropCar(p); p.car = { k: K.k || k, K, col: (Array.isArray(v[1]) ? v[1] : [1, 1, 1]).slice(0, 3).map(q => num(q, 0, 2, 1)), nid: v[8], net: p.id, on: 1, mine: 1, roll: 0, jit: 0, v: 0, x: num(v[2], -9e3, 9e3), y: 0, z: num(v[4], -9e3, 9e3), yaw: 0, lean: 0 }; S.cars.push(p.car); } } else dropCar(p);
+  const v = g.v; if (v) { const k = KINDS[num(v[0], 0, KINDS.length - 1) | 0], K = S.kindOf(k); if (!p.car || p.car.nid !== v[8]) { dropCar(p); p.car = { k: K.k || k, K, col: (Array.isArray(v[1]) ? v[1] : [1, 1, 1]).slice(0, 3).map(q => num(q, 0, 2, 1)), nid: v[8], net: p.id, on: 1, mine: 1, roll: 0, jit: 0, v: 0, x: num(v[2], -9e3, 9e3), y: 0, z: num(v[4], -9e3, 9e3), yaw: 0, lean: 0 }; S.cars.push(p.car); } Wr.unpack(p.car, v[9]); } else dropCar(p);
 }
 const fresh = []; function dropCar(p) { if (!p.car) return; const i = S.cars.indexOf(p.car); if (i >= 0) S.cars.splice(i, 1); if (state.ride?.id === p.id) alight(); p.car = null; }
 function lost(link) { const id = via.get(link); via.delete(link); if (id && ![...via.values()].includes(id)) gone(id); }
@@ -65,7 +66,7 @@ export function step(dt, time, animate) {
   while (fresh.length) { const p = fresh.pop(); toast(`${p.n} is in the city`); draw(); }
   for (const p of [...peers.values()]) {
     if (now - p.seen > 12) { gone(p.id); continue; } const B = p.buf; if (!B.length) continue; let i = B.length - 1; while (i > 0 && B[i][0] > T) i--; const a = B[i], b = B[i + 1] || a, u = b === a ? 0 : clamp((T - a[0]) / Math.max(.001, b[0] - a[0]), 0, 1), far = hy(b[1] - a[1], b[3] - a[3]) > 25, k = far ? 1 : u;
-    p.x = lerp(a[1], b[1], k); p.y = lerp(a[2], b[2], k); p.z = lerp(a[3], b[3], k); p.yaw = ang(a[4], b[4], k); p.sp = lerp(a[5], b[5], k); p.act = p.em; p.umb = false; if (p.down > 0) p.down -= dt; if (p.hit > 0) p.hit -= dt; if (p.lineT > 0) p.lineT -= dt;
+    p.x = lerp(a[1], b[1], k); p.y = lerp(a[2], b[2], k); p.z = lerp(a[3], b[3], k); p.yaw = ang(a[4], b[4], k); p.sp = lerp(a[5], b[5], k); p.act = p.em; p.umb = p.brolly && !p.car && !p.seat ? 1 : 0; if (p.down > 0) p.down -= dt; if (p.hit > 0) p.hit -= dt; if (p.lineT > 0) p.lineT -= dt;
     const c = p.car; if (c && a[6] && b[6]) { const A = a[6], C = b[6]; c.x = lerp(A[0], C[0], k); c.y = lerp(A[1], C[1], k); c.z = lerp(A[2], C[2], k); c.yaw = ang(A[3], C[3], k); c.v = lerp(A[4], C[4], k); c.lean = lerp(A[5], C[5], k); c.roll += c.v * dt; c.rider = c.K.grip ? p : null; }
     p.hide = !!c || p.room !== (pl.room || ''); if (p.seat) { const o = p.seat[0] === me ? pl.car : peers.get(p.seat[0])?.car; if (o) sit(p, o, p.seat[1], animate, dt, time); }
   }
@@ -84,7 +85,7 @@ export function follow(id) { state.follow = id; const p = peers.get(id); if (p) 
 export const following = () => state.follow && peers.get(state.follow);
 let stuck = 0, lx = 0, lz = 0; function chase(dt, pl) { const p = following(); if (!p) return; if (host.moving()) return follow(null); if (pl.car || state.ride) return; const o = p.car || p, dx = o.x - pl.x, dz = o.z - pl.z, d = hy(dx, dz); if (p.room !== (pl.room || '') || d > 130) return; stuck = hy(pl.x - lx, pl.z - lz) < dt * .6 && d > 4 ? stuck + dt : Math.max(0, stuck - dt * 2); lx = pl.x; lz = pl.z; const side = stuck > .5 ? (Math.floor(time0() / 2) % 2 ? 1 : -1) * 1.1 : 0; host.steer(d > 2.2 ? Math.atan2(dx, dz) + side : null, d > 7); if (stuck > 5) { stuck = 0; goTo(p.id); } }
 const time0 = () => performance.now() / 1000; export function goTo(id) { const p = peers.get(id); if (!p) return; if (p.room !== (host.pl.room || '')) return toast(`${p.n} is ${p.room ? 'inside ' + p.room : 'out in the city'}`); const o = p.car || p; host.jump(o.x - Math.sin(p.yaw) * 2, o.z - Math.cos(p.yaw) * 2, p.yaw); }
-export function emote(i) { const e = EMOTES[i], pl = host.pl; if (!e || pl.car || state.ride) return; state.em = pl.act = e[1]; state.emT = e[2] || 1e9; }
+export function emote(i) { const e = EMOTES[i], pl = host.pl; if (e?.[1] === 'umb') { pl.brolly = !pl.brolly; return; } if (!e || pl.car || state.ride) return; state.em = pl.act = e[1]; state.emT = e[2] || 1e9; }
 export const speak = i => { state.say = [(state.say?.[0] || 0) + 1, i, Date.now()]; host.say({ who: 'You', s: LINES[i] }); };
 
 // ---- games between players: a race to a landmark, and tag

@@ -55,7 +55,13 @@ function sea(dt, t, pl) {
       for (const c of S.cars) if (c.on && !c.park && inb(c)) { c.hold = 1.3; c.shake = .7; } for (let k = 0; k < 6; k++) Ph.splash(w.x + rn(1, 10), w.z + rn(-R, R), 1.4, Math.max(.16, wx.flood)); if (inb(pl) && pl.y < 2.5) { soak = 1; if (pl.car) { pl.car.shake = 1; X.say('You', 'Wiper! Wiper kahan hai!', 2.5); } else { pl.hit = pl.hitT = .6 + Math.random() * .01; pl.hitF = .32; pl.hx = 0; pl.hz = -1; X.say('You', X.pick(['Marine Drive ka free shower.', 'Uff! Samundar ne thappad maar diya.', 'Namak swaad anusaar.']), 3); } X.sfx({ t: 'splash' }, 1.6); } }
     if (w.t > 3) waves.splice(i, 1); }
 }
-export function step(dt, t, pl, inside) { if (!body) return; birds(dt, t, pl, X.night ?? 0); cattle(dt, t, pl); sea(dt, t, pl); }
+let fpD = 0, fpS = 1, fpx = 0, fpz = 0, slapT = 2;
+// footprints the player leaves on the sand, and the sea slapping the wall when it is calm
+function shore(dt, t, pl) {
+  const cz = M.coast(pl.z); if (M.isBeach(pl.z) && pl.x < cz - .4 && !pl.car && !pl.ride && !pl.air && pl.y > M.SEA + .05) { fpD += Math.hypot(pl.x - fpx, pl.z - fpz); if (fpD > (pl.sp > 4 ? 1.15 : .68)) { fpD = 0; fpS = -fpS; const F = W.footprints, c = Math.cos(pl.yaw), s = Math.sin(pl.yaw); F.value[F.i++ % 16].set(pl.x + c * .1 * fpS, pl.z - s * .1 * fpS, pl.yaw, t); } } fpx = pl.x; fpz = pl.z;
+  if (!X.low && !M.isBeach(pl.z) && pl.x - cz < 40 && pl.x > cz - 2 && (slapT -= dt) < 0) { slapT = rn(.5, 1.6); const z = pl.z + rn(-28, 28), x = M.coast(z) - rn(1.2, 4.5); for (let k = 0; k < 16; k++) X.Fx.dust.add(x + rn(-.6, .6), M.SEA + .2, z + rn(-1.2, 1.2), rn(-.4, 1.4), rn(1.5, 4.2), rn(-.7, .7), rn(.6, 1.1), rn(.1, .26), .88, .92, .93, .5, 9.8, .3, .3); }
+}
+export function step(dt, t, pl, inside) { if (!body) return; if (!inside) shore(dt, t, pl); birds(dt, t, pl, X.night ?? 0); cattle(dt, t, pl); sea(dt, t, pl); }
 export function draw(dt, t, pl, cam) {
   body.begin(); bun.visible = false; for (const c of crows) { if (c.st === 'off') continue; body.put(c.x, c.y, c.z, c.yaw, c.pit || 0, c.fl ? 1 : 0, t * 22 + c.x); if (c.has) { bun.visible = true; bun.position.set(c.x + Math.sin(c.yaw) * .3, c.y + .12, c.z + Math.cos(c.yaw) * .3); } }
   body.end();
