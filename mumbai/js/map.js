@@ -162,6 +162,9 @@ export const lots = [];
   const cut = [{ ...place.dadar }, { x: 343, z: -130, hw: 12, hd: 92, r: 0 }].map(o => ({ ...o, c: corners(o) })); for (let i = lots.length - 1; i >= 0; i--) if (cut.some(c => sat(lots[i], c))) { all.splice(all.indexOf(lots[i]), 1); lots.splice(i, 1); } all.push(...cut);
   for (let n = 0; n < 900; n++) { const x = 226 + R() * 112, z = -232 + R() * 210, t = pick(R(), 'chawl', .4, 'old', .4, 'shopold', .2); if (road(x, z, info) < 5) continue; let [hw, hd, fl] = size(t); if (!add(t, x, z, -Q, hw, hd, fl)) add(t, x, z, -Q, hw * .66, hd * .66, Math.min(fl, 4)); }
 }
+// ---- Kala Ghoda: the horse's square and four buildings round it. Their plots are cleared after everything else, so every other building stays where it was
+export const KG = Object.fromEntries([['reading', 'Purani Kitaab Reading Room', 85.4, 449.8, 8.6, 10.2, -1.45], ['gallery', 'Chitrashala Art Gallery', 87, 487.2, 8.7, 8.9, -1.54], ['neel', 'Neel Bhavan', 109.6, 453.6, 10.6, 8.6, 0], ['udhaar', 'Café Udhaar Band', 111.6, 488.4, 8.8, 4.6, Math.PI]].map(([id, name, x, z, hw, hd, r]) => [id, { id, name, area: 'Kala Ghoda', x, z, hw, hd, r }]));
+{ const P = Object.values(KG).map(o => ({ ...o, c: corners(o) })); for (let i = lots.length - 1; i >= 0; i--) if (P.some(c => sat(lots[i], c))) lots.splice(i, 1); places.push(...Object.values(KG), { id: 'kala', name: 'Kala Ghoda', area: 'Kala Ghoda', x: 97, z: 470.6, hw: 0, hd: 0, r: -Q }); for (const p of places) place[p.id] = p; }
 // ---- the Bandra-Worli Sea Link: from Hill Road's end out over the bay in a wide bow, past Haji Ali, to Worli Sea Face
 export const seaY = u => { if (!LINK) return 0; const a = smooth(LINK.u0, LINK.u0 + 215, u), b = smooth(LINK.u1, LINK.u1 + 215, LINK.len - u); return 12.4 * Math.min(a, b) + 1.6 * smooth(330, 480, u) * smooth(330, 480, LINK.len - u); };
 const sg = new Map(), so = { u: 0, o: 0, x: 0, z: 0, dx: 0, dz: 1 };

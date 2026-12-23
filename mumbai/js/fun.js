@@ -21,6 +21,7 @@ import * as Pass from './passport.js';
 import * as Shops from './shops.js';
 import * as Juhu from './juhu.js';
 import * as Harbour from './harbour.js';
+import * as Ghoda from './ghoda.js';
 import * as Vig from './vignettes.js';
 import * as Talk from './talk.js';
 import * as Star from './star.js';
@@ -49,7 +50,7 @@ export const X = { api: null, pl: null, low: false, t: 0, inside: false, used: 0
   face(p, x, z, dt, k = 6) { const y = Math.atan2(x - p.x, z - p.z) - p.yaw; p.yaw += Math.atan2(Math.sin(y), Math.cos(y)) * Math.min(1, dt * k); },
   clear(x, z, r = .6, y = .3) { const q = { x, z }; W.collide(q, r, y); return hy(q.x - x, q.z - z) < .01; },
   Purse, Wear, Fx, Sec, pick: a => a[Math.random() * a.length | 0] };
-const mods = [Apt, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Chawl, Harbour, Plaza, Shops, Juhu, Talk, Star, Police, Desi, Bridge, Rage, Radio, Vig, Wear, Pass, Places, Brat, Rides]; export const Mods = { Apt, Brat, Vig, Talk, Star, Pass, Places, Chawl, Rides, Harbour, Juhu, Shops, Plaza, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Wear, Purse, Fx, Police, Desi, Radio, Rage, Bridge };
+const mods = [Apt, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Chawl, Harbour, Plaza, Ghoda, Shops, Juhu, Talk, Star, Police, Desi, Bridge, Rage, Radio, Vig, Wear, Pass, Places, Brat, Rides]; export const Mods = { Ghoda, Apt, Brat, Vig, Talk, Star, Pass, Places, Chawl, Rides, Harbour, Juhu, Shops, Plaza, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Wear, Purse, Fx, Police, Desi, Radio, Rage, Bridge };
 export function init(api, low, input) {
   X.api = api; X.pl = api.pl; X.Fun_id = h32; X.low = low; X.input = input; X.actors = Vig.actors; Fx.init(low); for (const m of mods) m.init(X); X.causeway = Hag.spot?.(); X.Fest = Fest;
   S.extras.push((dt, t, pl, cam) => { for (const m of mods) m.draw?.(dt, t, pl, cam); });

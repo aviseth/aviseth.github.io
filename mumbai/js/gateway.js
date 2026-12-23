@@ -6,7 +6,7 @@ import { cell } from './tex.js';
 import * as M from './map.js';
 import { Kit, pic, tree, bush, deck } from './world.js';
 const SC = .877, Q = Math.PI / 2, PI = Math.PI, U = .77, W2 = 22.8, D = 11.3, IN = 8.4, TX = 8.65, TZ = 10.6, CB = 14.8;
-const COL = '#b79d78', TRIM = '#c0a984', DARK = '#6b6050', CREAM = '#cfc3a6', DOME = '#c0a27a', PLAIN = 3 / 25.5;
+const COL = '#ad8f62', TRIM = '#b99e70', DARK = '#6a5b45', CREAM = '#cfc3a6', DOME = '#c0a27a', PLAIN = 3 / 25.5;
 // weathering: every corner of a wall takes its tint and its grime from smooth noise in the building's own space, so big faces are mottled and never flat
 const hs = (i, j, k) => { const v = Math.sin(i * 127.1 + j * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); }, sm = t => t * t * (3 - 2 * t), mx = (a, b, t) => a + (b - a) * t;
 const nz = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), u = sm(x - i), v = sm(y - j), w = sm(z - k), L = q => mx(mx(hs(i, j, q), hs(i + 1, j, q), u), mx(hs(i, j + 1, q), hs(i + 1, j + 1, q), u), v); return mx(L(k), L(k + 1), w); };
@@ -128,7 +128,7 @@ export function gateway(p, T, spots) {
     cream(.1); Pl.lathe(0, 0, [[0, top], [R * .3, top - (top - yc) * .05], [R * .6, top - (top - yc) * .22], [R * .85, top - (top - yc) * .52], [R * .97, yc + .3], [R + .1, yc - .06]].map(q => [q[0] * SC, q[1] * SC]), 28); g.det.wall.col('#d8ccae', .1).mat(.95, 0, PLAIN).lathe(0, 0, [[R - .32, yc + .1], [R - .3, yc - .12], [R - .05, yc - .22]].map(q => [q[0] * SC, q[1] * SC]).reverse(), 28);
   };
   const DR = [4.85, 6.9, 12.35], CR = [5, 6.9, 12.2], SB = [2.6, 7.1, 10.4];
-  hall(0, 7.6, IN, 7, 14, 17, 7.35, 24.4, [DR, CR, DR, CR]); for (const s of [-1, 1]) hall(s * 15.4, 5, IN, 7, 12.8, 14.6, 4.85, 17.9, [SB, s > 0 ? CR : SB, SB, s > 0 ? SB : CR]);
+  hall(0, 7.6, IN, 7, 14, 17, 7.35, 24.4, [DR, CR, DR, CR]); for (const s of [-1, 1]) hall(s * 15.4, 5, IN, 7, 12.8, 14.6, 4.85, 17.9, [SB, s > 0 ? SB : CR, SB, s > 0 ? CR : SB]);
   // side doors stand at 14.8 outside, the hall's middle at 15.4: close enough that the jamb hides it
   for (const s of [-1, 1]) { k.at(0, 0, 0, s * Q); const C = curve(0, ...CR, 20); st(S, mix(COL, '#5e5446', .35), .5); reveal(S, C, 0, 10.4, 7.6); }
   // paving of the halls and the plinth, wall lamps, small service doors

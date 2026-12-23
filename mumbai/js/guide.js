@@ -44,6 +44,7 @@ const LIST = [
     ['ganpati', 'Ganpati visarjan', 'The procession reaches the sea at Juhu.', fest(1)], ['holi', 'Holi', 'Colour on the Oval Maidan. Wear something old.', fest(2)], ['diwali', 'Diwali night', 'Crackers and rockets on Marine Drive.', fest(3)], ['handi', 'Dahi handi', 'Climb the pyramid at Azad Maidan.', fest(4)], ['baraat', 'Baraat', 'Dance in front of somebody else’s wedding.', play('baraat')]],
   ['City life', 'Things that just happen while you walk.',
     ['chawl', 'Shanti Niwas chawl', 'Go in, climb the stairs, take chai from aunty, play carrom.', () => { const q = [19, 176]; at(q[0], q[1] + 1.9, Math.PI); }],
+    ['kala', 'Kala Ghoda', 'The black horse, the art gallery, second-hand books to bargain for, and your portrait sketched.', go('kala')],
     ['star', 'Spot a star', 'A golden glow, bodyguards, and everyone filming. Ask for a selfie.', tip('Stars turn up every few minutes. Look for the glow and the crowd.', go('regal'))],
     ['film', 'Film shoot', 'Be an extra in a song. They pay in chai money.', () => { const s = F.Shoot.spot(); at(s[0], s[1], s[2]); }],
     ['rain', 'Monsoon', 'Press X. Streets flood, umbrellas open, potholes hide.', tip('Press X for rain and U for your umbrella.', go('marine'))],

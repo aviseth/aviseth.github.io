@@ -3,6 +3,7 @@ import { THREE, mix } from './core.js';
 import { cell } from './tex.js';
 import * as M from './map.js';
 import { gateway } from './gateway.js';
+import * as Kala from './kala.js';
 import { buildDadar, skipWall, wires } from './dadar.js';
 import { Kit, arch, pic, C4, holed, band, tree, bush, stall, solidBox, solidCirc, deck, lamps, lit, chunk, scene, skin } from './world.js';
 const { rng, place, at, edges, coast } = M, Q = Math.PI / 2;
@@ -144,6 +145,7 @@ export function buildLandmarks() {
   // Juhu Circle island and the Regal fountain
   for (const [n, h] of [['L2', 3], ['RG', 5]]) { const p = M.nodes[n], k = new Kit(p.x, p.z), R = p.ring; k.g.stone.col('#b5ab98', .5).lathe(0, 0, [[R, 0], [R, .5], [R - .4, .5], [R - .4, .35], [0, .35]], 24); k.post(0, 0, R, 1.2); if (n === 'RG') k.g.stone.col('#d6cbb2', .5).lathe(0, 0, [[2.6, .3], [2.4, 1.4], [1, 1.7], [.8, 3.6], [1.9, 4.2], [1.9, 4.5], [.5, 4.6], [.3, 6.6], [0, 7]], 12); else { for (let i = 0; i < 6; i++) bush(p.x + Math.sin(i * 1.05) * 2.6, p.z + Math.cos(i * 1.05) * 2.6, rng(i + 3), 3); tree(p.x, p.z, 'gul', 1, rng(4)); } k.lamp(0, 0, 14); }
   spots.marine = [M.at(edges.find(e => e.name === 'Marine Drive' && e.a.id === 'M2'), 40)[0] - 13, 262, 0]; spots.marine[0] = coast(262) + 4; spots.marine[2] = .55;
+  for (const id of ['reading', 'gallery', 'neel', 'udhaar', 'kala']) { const p = M.place[id]; skin(p.x, p.z, 0, id === 'reading' ? 15 : 0, .5); Kala[id](new Kit(p.x, p.z, p.r, .15), { mass, turret, gable, paved, flood, land, spots }); skin(p.x, p.z, 0, 0); }
   metro(); rail();
   for (const p of M.places) if (!spots[p.id]) spots[p.id] = [p.x, p.z, 0];
 }
