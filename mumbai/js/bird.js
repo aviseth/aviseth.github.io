@@ -1,5 +1,5 @@
 // Pigeons and crows: a rounded body with folded wings on the ground; in the air the body with two beating wings.
-import { THREE, Geo } from './core.js';
+import { THREE, Geo, U } from './core.js';
 const PI = Math.PI, el = (z, y, a, b, x = 0, n = 10) => Array.from({ length: n }, (_, i) => [x + Math.cos(i / n * 2 * PI) * a, y + Math.sin(i / n * 2 * PI) * b, z]);
 const PIGEON = { k: 1, body: '#858b94', breast: '#6d7580', neck: '#3f5f5c', head: '#59616b', wing: '#9aa0a8', bar: '#33363c', tail: '#4a4e55', beak: '#3a3836', leg: '#b0483c' };
 const CROW = { k: 1.3, body: '#1b1c20', breast: '#232429', neck: '#4a4d52', head: '#141519', wing: '#15161a', bar: '#101114', tail: '#121317', beak: '#0c0c0e', leg: '#16161a' };
@@ -26,11 +26,11 @@ function wing(C) { // one wing, spread along +x from the shoulder
 const m = new THREE.Matrix4(), l = new THREE.Matrix4(), w = new THREE.Matrix4(), v = new THREE.Vector3(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), flip = new THREE.Vector3(-1, 1, 1), one = new THREE.Vector3(1, 1, 1);
 export class Flock {
   constructor(scene, mat, n, crow) { const C = this.C = crow?.body ? crow : crow ? CROW : PIGEON, mk = (g, k) => { const o = new THREE.InstancedMesh(g, mat, k); o.frustumCulled = false; o.castShadow = true; o.receiveShadow = true; o.layers.set(1); o.count = 0; scene.add(o); return o; }; this.max = n; this.sit = mk(body(C, 1), n); this.sit.name = crow ? 'crow' : 'pigeon'; this.air = mk(body(C, 0), n); this.wing = mk(wing(C), n * 2); this.begin(); }
-  begin() { this.a = this.b = 0; }
+  begin() { this.a = this.b = 0; this.d = 1e9; }
   // fly 0..1: how far it has taken off; beat: phase of the wings; size a little different for each
   put(x, y, z, yaw, pitch, fly, beat, size = 1) {
-    if (this.a >= this.max || this.b >= this.max) return; e3.set(pitch, yaw, 0, 'YXZ'); m.compose(v.set(x, y, z), q.setFromEuler(e3), one); if (size !== 1) m.scale(v.set(size, size, size)); if (fly <= 0) return void this.sit.setMatrixAt(this.a++, m);
+    if (this.a >= this.max || this.b >= this.max) return; { const N = U.uNear.value, d = (x - N.x) ** 2 + (z - N.z) ** 2; if (d < this.d) this.d = d; } e3.set(pitch, yaw, 0, 'YXZ'); m.compose(v.set(x, y, z), q.setFromEuler(e3), one); if (size !== 1) m.scale(v.set(size, size, size)); if (fly <= 0) return void this.sit.setMatrixAt(this.a++, m);
     this.air.setMatrixAt(this.b, m); const f = Math.sin(beat) * .85 + .12, K = this.C.k; for (const s of [1, -1]) { l.makeRotationZ(s * f); l.setPosition(s * .04 * K, .125 * K, .02 * K); if (s < 0) l.scale(flip); this.wing.setMatrixAt(this.b * 2 + (s > 0 ? 0 : 1), w.multiplyMatrices(m, l)); } this.b++;
   }
-  end() { for (const [o, n] of [[this.sit, this.a], [this.air, this.b], [this.wing, this.b * 2]]) { o.count = n; o.visible = n > 0; if (n) { o.instanceMatrix.clearUpdateRanges(); o.instanceMatrix.addUpdateRange(0, n * 16); o.instanceMatrix.needsUpdate = true; } } }
+  end() { for (const [o, n] of [[this.sit, this.a], [this.air, this.b], [this.wing, this.b * 2]]) { o.count = n; o.visible = n > 0; o.castShadow = this.d < 200; /* a pigeon's shadow is a few dots wide: only for a flock at one's feet */ if (n) { o.instanceMatrix.clearUpdateRanges(); o.instanceMatrix.addUpdateRange(0, n * 16); o.instanceMatrix.needsUpdate = true; } } }
 }

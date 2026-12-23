@@ -1,6 +1,6 @@
 // City generator: chunks, ground, building types, trees and street furniture.
 import * as Cull from './cull.js';
-import { THREE, Geo, U, std, patch, mix, white } from './core.js';
+import { THREE, Geo, U, std, patch, mix, white, SIZES } from './core.js';
 import { tex, cell } from './tex.js';
 import * as Br from './brands.js';
 import * as M from './map.js';
@@ -59,7 +59,7 @@ export function makeMats(hi) {
     vec3 sa=mix(phA(la,mu),phA(lb,mu*.87+.31),wn); if(la==2.) sa=mix(vec3(.4),sa,.8); vec3 snr=mix(phN(la,mu),phN(lb,mu*.87+.31),wn); diffuseColor=vec4(neu>.5?tint*sa/.45:sa*mix(vec3(1.25),tint*4.,.25),1.);`;
   mats.wall = std({ map: flat(3) }, { key: 'wall', map: surf('3.', 0, 1, '2.1', 'smoothstep(.5,.78,texture2D(uNoise,vMapUv*.21+vWP.xz*.004).r*.75+vC.a*.32)', '1.15') + grime('3.'), normal: 'normal=bmp(normal,mu,snr.xy,bk);', rough: 'snr.z' });
   mats.stone = std({ map: flat(4) }, { key: 'stone', map: surf('4.', 2, 15, '3.7', 'smoothstep(.52,.8,texture2D(uNoise,vMapUv*.17+vWP.xz*.003).g)*.8', '1.15') + grime('4.'), normal: 'normal=bmp(normal,mu,snr.xy,bk);', rough: 'snr.z' });
-  mats.prop = std({ map: flat(1) }, { key: 'prop', map: 'float pl=floor(vM.z*255./10.+.5); vec3 pn=texture(uPrN,vec3(vMapUv,pl)).rgb; diffuseColor=vec4(texture(uPrA,vec3(vMapUv,pl)).rgb*pow(vC.rgb,vec3(2.2)),1.);', normal: 'normal=bmp(normal,vMapUv,pn.xy,1.);', rough: 'pn.z', metal: '0.' });
+  mats.prop = std({ map: flat(1) }, { key: 'prop', map: 'float pl=floor(vM.z*255./10.+.5); vec3 pn=texture(uPrR,vec3(vMapUv,pl)).rgb; pn=vec3(texture(uPrN,vec3(vMapUv,pl)).rg,mix(pn.r,pn.b,uPhK)); diffuseColor=vec4(texture(uPrA,vec3(vMapUv,pl)).rgb*pow(vC.rgb,vec3(2.2)),1.);', normal: 'normal=bmp(normal,vMapUv,pn.xy,1.);', rough: 'pn.z', metal: '0.' });
   mats.solid = std({}, { key: 'solid', color: 'float sl=floor(vC.a*25.5+.5); vec2 sq=wuv(); vec3 snr=vec3(.5,.5,1.); if(sl>.5) sq/=sl>8.5&&sl<10.5?1.15:2.4; vec3 sa=phA(max(sl,0.),sq); snr=phN(max(sl,0.),sq); if(sl>.5) diffuseColor.rgb*=(sl>3.5&&sl<4.5||sl>5.5&&sl<11.5)?sa*4.:sa/.45; else diffuseColor.rgb*=.93+.14*texture2D(uNoise,sq*.6).g;', normal: 'if(sl>.5) normal=bmp(normal,sq,snr.xy,1.1);' });
   mats.fac = std({ map: tex.fac, normalMap: tex.facN }, { key: 'fac', fpars: `vec3 gRoom=vec3(0.); float h1(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }`,
     color: `vec2 fq=wuv()/2.1; float fw=texture2D(normalMap,vNormalMapUv).a; vec3 fa=phA(0.,fq),fn=phN(0.,fq); diffuseColor.rgb*=mix(vec3(1.),fa/.45,fw); { float gm=1.-texture2D(normalMap,vNormalMapUv).a; float dz=length(vWP-cameraPosition); float dk=1.-smoothstep(.05,.13,dot(diffuseColor.rgb,vec3(.33))); if(gm>.5&&dz<110.&&abs(vWN.y)<.3&&dk>0.){ vec3 N=normalize(vWN),T=normalize(vec3(N.z,0.,-N.x)),V=normalize(vWP-cameraPosition); vec3 d=vec3(dot(V,T),V.y,max(-dot(V,N),.02)); vec2 cu=fract(vMapUv*8.); vec3 p=vec3(cu*vec2(1.9,1.5),0.); vec3 id=floor(vec3(dot(vWP,T)/3.2,vWP.y/3.1,dot(vWP,N)/5.))+floor(vWP.xzy*.02); float a=h1(id),b=h1(id+3.7),c=h1(id+9.1);
@@ -404,9 +404,10 @@ export function buildGround() {
   for (let bz = Z0; bz < 900; bz += T) for (let bx = X0; bx < 420; bx += T) {
     const g = G(bx, bz), H = .15, V = (x, y, z, nx = 0, ny = 1, nz = 0) => { g.p.push(x, y, z); g.n.push(nx, ny, nz); g.d.push(road(x, z)); }; let all = true; for (let j = 0; j <= 4 && all; j++) for (let i = 0; i <= 4; i++) if (f(bx + i * T / 4, bz + j * T / 4) < 7) { all = false; break; }
     if (all) { V(bx, H, bz); V(bx, H, bz + T); V(bx + T, H, bz + T); V(bx, H, bz); V(bx + T, H, bz + T); V(bx + T, H, bz); continue; }
-    const n = T / S, F = []; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) F.push(f(bx + i * S, bz + j * S));
+    const n = T / S, F = [], wide = (i, j, k) => { for (let b = 0; b <= k; b++) for (let a = 0; a <= k; a++) if (F[(j + b) * (n + 1) + i + a] < 6) return false; return true; }, done = new Uint8Array(n * n); // open ground away from any edge goes down in 10 m and 5 m squares for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) F.push(f(bx + i * S, bz + j * S));
+    for (const k of [4, 2]) for (let j = 0; j < n; j += k) for (let i = 0; i < n; i += k) if (!done[j * n + i] && wide(i, j, k)) { const x = bx + i * S, z = bz + j * S, w = k * S; V(x, H, z); V(x, H, z + w); V(x + w, H, z + w); V(x, H, z); V(x + w, H, z + w); V(x + w, H, z); for (let b = 0; b < k; b++) done.fill(1, (j + b) * n + i, (j + b) * n + i + k); }
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const x = bx + i * S, z = bz + j * S, q = [[x, z, F[j * (n + 1) + i]], [x, z + S, F[(j + 1) * (n + 1) + i]], [x + S, z + S, F[(j + 1) * (n + 1) + i + 1]], [x + S, z, F[j * (n + 1) + i + 1]]]; if (q.every(p => p[2] <= 0)) continue; const o = [], cut = [];
+      if (done[j * n + i]) continue; const x = bx + i * S, z = bz + j * S, q = [[x, z, F[j * (n + 1) + i]], [x, z + S, F[(j + 1) * (n + 1) + i]], [x + S, z + S, F[(j + 1) * (n + 1) + i + 1]], [x + S, z, F[j * (n + 1) + i + 1]]]; if (q.every(p => p[2] <= 0)) continue; const o = [], cut = [];
       for (let k = 0; k < 4; k++) { const a = q[k], c = q[(k + 1) % 4]; if (a[2] > 0) o.push(a); if (a[2] > 0 !== c[2] > 0) { const t = a[2] / (a[2] - c[2]), p = [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t, 0]; o.push(p); cut.push(p); if (a[2] > 0) p.out = 1; } }
       for (let k = 1; k < o.length - 1; k++) { V(o[0][0], H, o[0][1]); V(o[k][0], H, o[k][1]); V(o[k + 1][0], H, o[k + 1][1]); }
       for (let k = 0; k < cut.length; k += 2) { let a = cut[k], c = cut[k + 1]; if (!c) break; if (!a.out) [a, c] = [c, a]; const nx = -(c[1] - a[1]), nz = c[0] - a[0], l = Math.hypot(nx, nz) || 1, m = [nx / l, 0, nz / l]; V(a[0], H, a[1], ...m); V(a[0], -.05, a[1], ...m); V(c[0], -.05, c[1], ...m); V(a[0], H, a[1], ...m); V(c[0], -.05, c[1], ...m); V(c[0], H, c[1], ...m); }
@@ -517,16 +518,37 @@ const live = [], still = () => { }, free = function () { this.array = new this.a
 
 export function finish() { Cull.init();
   const mesh = (gg, k, det) => { if (!det && !gg.boundingBox) gg.computeBoundingBox(); const m = new THREE.Mesh(gg, mats[k]); m.castShadow = k !== 'text' && k !== 'name' && k !== 'grass' && !(det && (k === 'fac' || k === 'sign')); m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrixWorld = still; if (det) m.name = 'det'; city.add(m); return m; };
-  for (const c of chunks.values()) { const n = { x: c.x, z: c.z, det: [], far: [], all: [], on: false, vis: false }; for (const k of KEYS) { if (!c[k].empty) { const gg = Geo.expand(c[k].pack(), EXT); stats.v += gg.attributes.position.count; stats.i += gg.index.count; { const m = mesh(gg, k); if (k === 'alpha' || k === 'text' || k === 'name' || k === 'sign') m.userData.r = 240; n.all.push(m); } } if (!c.far[k].empty) { const m = mesh(Geo.expand(c.far[k].pack(), EXT), k); m.name = 'far'; n.far.push(m); } if (!c.det[k].empty) n.det.push({ k, pk: c.det[k].pack(), m: null }); } live.push(n); c.det = c.far = null; } chunks.clear(); mk = mesh;
+  for (const c of chunks.values()) { const n = { x: c.x, z: c.z, det: [], far: [], all: [], on: false, vis: false }; for (const k of KEYS) { if (!c[k].empty) { const gg = Geo.expand(c[k].pack(), EXT); stats.v += gg.attributes.position.count; stats.i += gg.index.count; { const m = mesh(gg, k); if (k === 'alpha' || k === 'text' || k === 'name' || k === 'sign') m.userData.r = 240; n.all.push(m); } } if (!c.far[k].empty) { const m = mesh(Geo.expand(c.far[k].pack(), EXT), k); m.name = 'far'; m.userData.k = k; n.far.push(m); } if (!c.det[k].empty) { const pk = c.det[k].pack(); for (const q of pk.lq.length / 6.5 + pk.ls.length / 13 * 44 + pk.ops.length * 90 > 6e4 ? Geo.quarter(pk, c.x, c.z) : [pk]) n.det.push({ k, pk: q, m: null }); } } live.push(n); c.det = c.far = null; } chunks.clear(); mk = mesh; for (const m of city.children) if (m.isMesh && !m.isInstancedMesh && (m.geometry.boundingSphere || (m.geometry.computeBoundingSphere(), m.geometry.boundingSphere)).radius > 700) ribbon(m);
 }
+// sheets as long as the city (wheel tracks, stains, road paint, sand) are put in order from north to south, and only the stretch around the player is drawn
+const ribbons = []; function ribbon(m) {
+  const g = m.geometry, P = g.attributes.position?.array, I = g.index?.array, n = I ? I.length : P ? P.length / 3 : 0; if (!P?.length || n < 9000 || !m.matrixWorld.equals(ONE)) return; const Z = 20, B = 110, z0 = -1100, at = t => Math.min(B - 1, Math.max(0, (P[(I ? I[t] : t) * 3 + 2] - z0) / Z | 0)), c = new Uint32Array(B + 1); for (let t = 0; t < n; t += 3) c[at(t) + 1] += 3; for (let b = 0; b < B; b++) c[b + 1] += c[b];
+  const o = c.slice(), J = new Uint32Array(n); for (let t = 0; t < n; t += 3) { const b = at(t); for (let k = 0; k < 3; k++) J[o[b]++] = I ? I[t + k] : t + k; } g.setIndex(new THREE.BufferAttribute(J, 1)); g.index.onUpload(free); ribbons.push({ g, c, B, Z, z0 });
+}
+const ONE = new THREE.Matrix4();
+// pieces too small to see from d metres are left off the end of a block's list: a little under two pixels at full size
+const PX = .0024, cutTo = (m, s) => { const c = m.geometry.userData.cut; if (!c) return; let z = 0; while (z < SIZES.length && SIZES[z] > s) z++; if (m.userData.z !== z) { m.userData.z = z; m.geometry.setDrawRange(0, c[z]); } };
+// ---- shadows are drawn from plainer stand-ins: the flat walls instead of the relief beyond the nearest blocks, and nothing smaller than a couple of shadow dots
+export const shade = []; // meshes that only throw shadows: hidden from the picture itself
+const close = []; const FLAT = { wall: 1, stone: 1, fac: 1 };
+export function thrifty(r) {
+  const S = r.shadowMap, draw = S.render; S.render = function (a, b, c) {
+    if (!S.enabled || S.autoUpdate === false && S.needsUpdate === false) return draw.call(S, a, b, c); const back = []; for (const m of shade) m.visible = m.userData.on !== false;
+    for (const q of close) { if (q.hid) continue; const flat = q.d0 > 14; if (q.vis) for (const e of q.det) { const m = e.m; if (!m?.visible) continue; if (flat && FLAT[e.k] && q.flat?.[e.k]) { m.visible = false; back.push(m); continue; } trim(m, flat ? .3 : .1); } if (flat && q.vis) for (const m of q.far) if (FLAT[m.userData.k] && !m.visible) { m.visible = true; back.push(m, 0); } for (const m of q.all) trim(m, flat ? .3 : .1); }
+    draw.call(S, a, b, c); for (const m of shade) m.visible = false; for (let i = 0; i < back.length; i++) if (back[i + 1] === 0) { back[i].visible = false; i++; } else back[i].visible = true; for (let i = 0; i < cutN; i += 2) cutL[i].setDrawRange(0, cutL[i + 1]); cutN = 0; cutL.length = 0;
+  };
+}
+const cutL = []; let cutN = 0; const trim = (m, s) => { const c = m.geometry.userData.cut; if (!c || !m.visible) return; let z = 0; while (z < SIZES.length && SIZES[z] > s) z++; const now = m.geometry.drawRange.count; if (c[z] < now) { cutL.push(m.geometry, now); cutN += 2; m.geometry.setDrawRange(0, c[z]); } };
 // close-up detail is kept as a compact recipe and only becomes triangles around the player: one chunk a call while walking, everything due at once after a jump.
 // Beyond that each chunk shows its far tier instead: flat walls with flat windows and one box a balcony. The switch has some slack so it does not flicker at the edge.
 let mk, last = null; const EXT = { prop: (g, a) => prop(g, ...a), clut: (g, a) => Cl.clut(g, a), tyre: (g, a) => tyre(g, a[0]), trunk: (g, a) => trunk(g, TREES[a[0]], a[1], a[2], a[3]), crown: (g, a) => crown(g, ...a), palm: (g, a) => palm(a[0] ? g : null, g, ...a.slice(1)), tuft: (g, a) => tuft(g, ...a) };
 Cl.extend(EXT);
 export function lod(x, z, far, reach = 1e9) {
-  const jump = !last || Math.hypot(x - last[0], z - last[1]) > 30; last = [x, z, far, reach]; Cl.follow(x, z, far); todo.length = 0; for (const [m, a, b] of tetra) m.visible = Math.hypot(a - x, b - z) < 300; for (const c of live) { const d = Math.max(Math.abs(c.x - x), Math.abs(c.z - z)) - CH / 2, near = d < (c.vis ? far + 14 : far); if (!c.on && near && jump) { for (const e of c.det) if (!e.m) { e.m = mk(Geo.expand(e.pk, EXT), e.k, 1); e.it = null; } c.on = true; } const v = c.vis = near && c.on; if (!c.on && d < far + 60) { c.d = d; todo.push(c); }
+  const jump = !last || Math.hypot(x - last[0], z - last[1]) > 30; last = [x, z, far, reach]; close.length = 0; Cl.follow(x, z, far); todo.length = 0; for (const [m, a, b] of tetra) m.visible = Math.hypot(a - x, b - z) < 300; for (const c of live) { const d = Math.max(Math.abs(c.x - x), Math.abs(c.z - z)) - CH / 2, near = d < (c.vis ? far + 14 : far); if (!c.on && near && jump) { for (const e of c.det) if (!e.m) { e.m = mk(Geo.expand(e.pk, EXT), e.k, 1); e.it = null; } c.on = true; } const v = c.vis = near && c.on; if (!c.on && d < far + 60) { c.d = d; todo.push(c); }
     else if (d > far + 100) { for (const e of c.det) if (e.m) { city.remove(e.m); e.m.geometry.dispose(); e.m = null; } for (const e of c.det) e.it = null; c.on = false; }
-    if (c.on) for (const e of c.det) e.m.visible = v; const s = d < reach; for (const m of c.far) m.visible = !v && s; const s2 = s ? d < 240 ? 2 : 1 : 0; if (c.see !== s2) { c.see = s2; for (const m of c.all) m.visible = s && (s2 > 1 || !m.userData.r); } }
+    if (c.on) for (const e of c.det) e.m.visible = v; const s = d < reach; for (const m of c.far) m.visible = !v && s; const s2 = s ? d < 240 ? 2 : 1 : 0; if (c.see !== s2) { c.see = s2; for (const m of c.all) m.visible = s && (s2 > 1 || !m.userData.r); }
+    const e = Math.max(0, d) * PX; c.d0 = d; for (const m of c.all) cutTo(m, e); if (v) for (const q of c.det) cutTo(q.m, e); else if (s) for (const m of c.far) cutTo(m, e); if (v || d < 75) { close.push(c); if (!c.flat) { c.flat = {}; for (const m of c.far) c.flat[m.userData.k] = 1; } } }
+  for (const { g, c, B, Z, z0 } of ribbons) { const a = Math.max(0, Math.min(B, (z - 260 - z0) / Z | 0)), b = Math.max(0, Math.min(B, Math.ceil((z + 260 - z0) / Z))); g.setDrawRange(c[a], c[b] - c[a]); }
 }
 // blocks wholly behind nearer buildings keep their meshes on a layer that no camera draws. Near blocks stay: they cast shadows into view.
 let hk = 0; export function hide(cam) {
