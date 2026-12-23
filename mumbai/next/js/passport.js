@@ -1,0 +1,44 @@
+// The Mumbai passport: forty rubber stamps for places, food, rides and moments. It only watches what the player already does.
+import * as M from './map.js';
+import * as Purse from './purse.js';
+import * as Sec from './secrets.js';
+import * as Qk from './quirks.js';
+import { spots } from './landmarks.js';
+const hy = Math.hypot, KEY = 'mumbai-passport', T = [0, 1, 2, 3], SUN = 2, NIGHT = 3;
+const near = (id, r = 20) => c => { const p = M.place[id]; if (c.up || c.room) return false; const s = spots[id]; return Math.max(Math.abs(c.pl.x - p.x) - p.hw, Math.abs(c.pl.z - p.z) - p.hd) < r || s && hy(c.pl.x - s[0], c.pl.z - s[1]) < r; };
+const drove = (...k) => c => c.pl.car && k.includes(c.pl.car.k) && Math.abs(c.pl.car.v) > 5, paid = w => c => c.paid === w, won = w => c => c.won === w;
+// id, name on the stamp, small line, how to get it, ink, shape, test
+const LIST = [['Places',
+  ['gateway', 'Gateway of India', 'Apollo Bunder', 'Stand before the Gateway', 0, 0, near('gateway')], ['csmt', 'CSMT', 'Bori Bunder, Fort', 'Find the grandest station in the city', 1, 1, near('csmt')], ['marine', 'Marine Drive', 'The Queen’s Necklace', 'Walk the sea face', 2, 0, near('marine', 30)], ['haji', 'Haji Ali', 'Out in the bay', 'Cross the causeway', 3, 2, near('haji', 12)], ['juhu', 'Juhu Chowpatty', 'Sand between your toes', 'Get to the beach', 0, 0, c => !c.room && M.isBeach(c.pl.z) && c.pl.x < M.coast(c.pl.z) - 12], ['flora', 'Flora Fountain', 'Hutatma Chowk', 'Go round the fountain', 1, 2, near('flora', 24)], ['dhobi', 'Dhobi Ghat', 'Mahalaxmi', 'See the city’s washing', 2, 1, near('dhobi', 10)], ['hill', 'Gilbert Hill', 'Older than the dinosaurs’ end', 'Climb the rock in Andheri to the top', 3, 0, c => !c.room && c.pl.y > 30 && M.area(c.pl.x, c.pl.z) === 'Andheri West'], ['univ', 'Rajabai Tower', 'Fort', 'Hear the clock tower up close', 0, 1, near('univ', 12)], ['wankhede', 'Wankhede', 'Churchgate end', 'Go in and take a seat', 1, 0, c => c.room === 'Wankhede']],
+  ['Food',
+  ['vada', 'Vada pav', 'With the dry red chutney', 'Ask any stall with a crowd round it', 0, 0, c => c.pl.hold > 0 && !c.pl.food && !c.room && c.pl.spice !== undefined], ['chai', 'Cutting chai', 'Half a glass, full strength', 'From a tapri, or in the café', 1, 2, c => c.paid === 'chai' || c.pl.food === 'chai'], ['kohinoor', 'Café Kohinoor', 'Bun maska, since 1931', 'Sit down in the Irani café in Colaba', 2, 1, c => c.room === 'Café Kohinoor' && c.pl.act === 'sit'], ['gola', 'Kala khatta', 'Stained for the day', 'Get a gola at Juhu', 3, 0, paid('gola')], ['chana', 'Chana garam', 'In a paper cone', 'From the sellers at the Gateway', 0, 2, c => c.paid === 'chana' || c.paid === 'peanuts'], ['bhel', 'Beach plate', 'Eaten standing', 'Buy a plate from the stall row on Juhu beach', 1, 0, c => c.beach && c.paid && !['gola', 'balloon', 'buggy'].includes(c.paid)]],
+  ['Rides',
+  ['auto', 'Three-wheeler', 'Meter down', 'Drive an auto', 2, 1, drove('auto')], ['taxi', 'Kaali-peeli', 'Padmini forever', 'Drive a black and yellow taxi', 3, 0, drove('taxi')], ['bus', 'Red bus', 'Pudhe chala', 'Take the wheel of a bus', 0, 1, drove('bus', 'dbus')], ['two', 'Two wheels', 'No signal, no mercy', 'Ride a scooter or a bike', 1, 2, drove('scooter', 'bike', 'bullet')], ['local', 'The 8:12 local', 'Inside, somehow', 'Get into the train at Dadar', 2, 0, c => c.ride === 'in'], ['door', 'Footboard', 'Do not try this for real', 'Hang from the door of the local', 3, 1, c => c.ride && c.ride !== 'in' && c.ride !== 'metro'], ['aqua', 'Aqua Line', 'Under it all', 'Ride the metro one stop', 0, 0, c => c.ride === 'metro' && c.pl.ride.T?.st !== 'stop'], ['ferry', 'Harbour round', 'Upper deck', 'Take the ferry from the Gateway', 1, 1, paid('ferry')], ['buggy', 'Victoria', 'Along the tide line', 'Ride the horse buggy at Juhu', 2, 2, paid('buggy')], ['kerb', 'In the back seat', 'Bhaiya, meter se', 'Let someone else drive', 3, 0, c => !!c.pl.pax || c.paid === 'taxi fare' || c.paid === 'bus ticket']],
+  ['Moments',
+  ['sunset', 'Sun into the sea', 'Marine Drive', 'Be on the sea face at sunset', 0, 0, c => c.time === SUN && near('marine', 45)(c)], ['necklace', 'City that never sleeps', 'After dark', 'Walk Marine Drive at night', 2, 1, c => c.time === NIGHT && near('marine', 45)(c)], ['rain', 'First rain', 'Umbrella up', 'Open your umbrella in the rain', 1, 2, c => c.pl.brolly && c.wx.rain > .3 && !c.room], ['flood', 'Knee deep', 'Traffic is slow', 'Wade through a flooded street', 2, 0, c => c.wx.flood > .25 && !c.room && c.pl.y < .3 && c.pl.y > -.5 && !c.pl.car && c.pl.sp > .5], ['hole', 'Found a pothole', 'It found you', 'You’ll know', 3, 1, c => c.pl.dead > 0], ['kite', 'Kai po che', 'Cut clean', 'Cut a kite from a terrace', 0, 2, won('kite cut')], ['film', 'Junior artist', 'Third from the left', 'Get on camera at the film shoot', 1, 0, won('junior artist')], ['haggle', 'Final price', 'Causeway rules', 'Buy something on Colaba Causeway', 2, 1, c => c.bought], ['secret', 'Sharp eyes', 'Small Mumbai things', 'Find one of the thirty secrets', 3, 0, () => Sec.count() > 0], ['challan', 'Side mein lo', 'Paid in full', 'Get stopped by the traffic police', 0, 1, c => c.paid === 'challan' || c.paid === 'e-challan'], ['photo', 'Instant print', 'Ready in one minute', 'Let a photographer at the Gateway take your picture', 1, 2, paid('photo')], ['friend', 'Not alone', 'Play together', 'Meet another player', 2, 0, c => c.friends > 0], ['boom', 'Crackers', 'Mind your fingers', 'Buy and light some', 3, 1, paid('crackers')], ['handi', 'Govinda ala re', 'Top of the pyramid', 'Win the handi prize', 0, 0, won('handi prize')]]];
+const ALL = LIST.flatMap(g => g.slice(1)), got = new Map(), INK = ['#a3231c', '#1f4e8c', '#2d6b3c', '#5b2f7a'];
+let X, acc = 0, ev = [], el, open = false, page = 0, fresh = null;
+export const TOTAL = ALL.length, count = () => got.size;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...got])); } catch { } };
+export function init(x) {
+  X = x; try { for (const [k, v] of JSON.parse(localStorage.getItem(KEY) || '[]')) if (ALL.some(s => s[0] === k)) got.set(k, v | 0); } catch { }
+  Purse.watch((v, why) => ev.push([v, why])); el = document.getElementById('pass'); const b = document.getElementById('pass-x'); if (b) b.onclick = () => show(false); addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.target?.tagName === 'INPUT') return; if (e.code === 'KeyJ' && !document.getElementById('hud').hidden) show(!open); else if (e.code === 'Escape' && open) show(false); });
+}
+function give(s) {
+  if (got.has(s[0])) return; got.set(s[0], X.api.time()); save(); fresh = s[0]; X.toast(`Passport stamped: ${s[1]}. ${got.size} of ${TOTAL}`, 4600); X.sfx({ t: 'stamp' }, .8);
+  if (got.size % 10 === 0) { X.shout(got.size === TOTAL ? 'Pukka Mumbaikar!' : `${got.size} stamps!`, 3200); Purse.earn(got.size === TOTAL ? 5000 : 500, 'passport'); }
+}
+export function step(dt, t, pl, inside) {
+  acc += dt; if (acc < .35 && !ev.length) return; acc = 0; const e = ev.shift(), r = pl.ride, c = { pl, room: pl.room, up: pl.y < -5, ride: r ? r.k : null, time: X.api.time(), wx: Qk.wx, paid: e && e[0] < 0 ? e[1] : null, won: e && e[0] > 0 ? e[1] : null, friends: X.friends?.() || 0 };
+  c.beach = M.isBeach(pl.z) && pl.x < M.coast(pl.z) + 6; c.bought = c.paid && !c.beach && hy(pl.x - (X.causeway?.[0] ?? 1e9), pl.z - (X.causeway?.[1] ?? 1e9)) < 60;
+  for (const s of ALL) if (!got.has(s[0])) { try { if (s[6](c)) { give(s); break; } } catch { } }
+}
+export function show(v) {
+  if (!el) return; open = v; el.hidden = !v; if (!v) { document.getElementById('view').focus?.(); return; } document.exitPointerLock?.(); draw(); document.getElementById('pass-x').focus();
+}
+function draw() {
+  const tabs = document.getElementById('pass-t'), pg = document.getElementById('pass-p'); document.getElementById('pass-n').textContent = `${got.size} of ${TOTAL} stamps`; tabs.textContent = ''; pg.textContent = '';
+  LIST.forEach((g, i) => { const b = document.createElement('button'), n = g.slice(1).filter(s => got.has(s[0])).length; b.textContent = `${g[0]} ${n}/${g.length - 1}`; b.setAttribute('aria-pressed', i === page); b.onclick = () => { page = i; draw(); }; tabs.append(b); });
+  LIST[page].slice(1).forEach((s, i) => { const d = document.createElement('div'), on = got.has(s[0]); d.className = on ? 'st s' + s[5] : 'st no'; const a = document.createElement('b'), l = document.createElement('span'); a.textContent = s[1]; l.textContent = on ? s[2] : s[3]; if (on) { d.style.color = INK[s[4]]; d.style.rotate = ((i * 37 % 13) - 6) + 'deg'; const w = document.createElement('i'); w.textContent = ['Morning', 'Afternoon', 'Sunset', 'Night'][got.get(s[0])] || ''; d.append(a, l, w); if (s[0] === fresh) d.classList.add('new'); } else d.append(a, l); pg.append(d); }); fresh = null;
+}
+export const debug = { got, ALL };
