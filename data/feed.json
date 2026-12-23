@@ -1,6 +1,8 @@
 {
-  "generatedAt": "2026-12-23T17:09:34.073Z",
-  "warnings": [],
+  "generatedAt": "2026-12-23T18:59:20.051Z",
+  "warnings": [
+    "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
+  ],
   "github": {
     "profile": {
       "login": "aviseth",
@@ -657,7 +659,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21898,
+        "repoStars": 21902,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -811,7 +813,7 @@
         "number": 1489,
         "at": "2026-08-29T13:02:57Z",
         "state": "closed",
-        "repoStars": 1712,
+        "repoStars": 1711,
         "repoDescription": "Keep track of failed login attempts in Django-powered sites."
       },
       {
@@ -965,7 +967,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32468,
+        "repoStars": 32469,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -984,7 +986,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 59902
+      "reach": 59905
     },
     "totals": {
       "repos": 42,
@@ -1061,10 +1063,10 @@
   ],
   "scholar": {
     "id": "7vtdRCQAAAAJ",
-    "citations": 54,
+    "citations": 53,
     "hIndex": 2,
     "i10Index": 2,
-    "capturedAt": "2026-12-23",
-    "live": true
+    "capturedAt": "2026-08-24",
+    "live": false
   }
 }
