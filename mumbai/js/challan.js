@@ -33,7 +33,7 @@ export function step(dt, t, pl, inside) {
     else if (s.mode === 'talk') { p.sp = 0; p.act = 'halt'; X.face(p, tx, tz, dt); if (d > 14 && sp > 3) { s.mode = 'chase'; s.t = 0; s.run = s.run || 1; if (s.run === 1) s.fine *= 2; } }
     else if (s.mode === 'sit') { p.sp = 0; p.act = 'hips'; X.face(p, pl.x, pl.z, dt); const k = s.t / .9 | 0; pl.lock = 1; pl.act = s.t % .9 < .5 ? 'crouch' : ''; if (k > s.n) { s.n = k; X.sfx({ t: 'step' }, 1.5); if (k < 5) { X.say('Traffic police', ['Ek!', 'Do!', 'Teen! Neeche tak!', 'Chaar!'][k - 1], 1); X.banner(`Uthak-baithak: ${5 - k} to go`); } } if (k >= 5) { pl.lock = 0; pl.act = ''; X.say('Traffic police', 'Paanch. Shabaash. Ab jao, aur kanoon ki izzat karo.', 4); free(40); } }
     return; }
-  if (!c || cool > 0 || pl.dead) { wrongT = 0; return; } const sp = Math.abs(c.v);
+  if (!c || cool > 0 || pl.dead || c.k === 'cycle') { /* nobody has ever stopped a dabbawala */ wrongT = 0; return; } const sp = Math.abs(c.v);
   // which road, and which junction
   if ((tick++ & 3) === 0) { const inf = {}; M.road(c.x, c.z, inf); let n = null; for (const q of nodes) if (hy(q.x - c.x, q.z - c.z) < q.r + 1.5) { n = q; break; } if (n && n !== inNode && lastE && n.e.length > 2 && !n.ring && n.e.includes(lastE) && sp > 3.5 && !green(n, lastE, t)) { const cp = copNear(n.x, n.z, 48); if (cp) { inNode = n; return book('signal', cp); } } inNode = n; if (!n && inf.e) { lastE = inf.e; const l = inf.e.w >= 11 && sp > 5 ? side(c, inf.e) : 9; wrongT = l < -1.3 ? wrongT + dt * 4 : 0; } }
   if (wrongT > 2.2) { const cp = copNear(c.x, c.z, 38); wrongT = 0; if (cp) return book('wrong', cp); }

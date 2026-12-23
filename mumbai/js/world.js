@@ -563,5 +563,6 @@ const todo = []; export function grow(ms) { if (Cl.step(ms) || !todo.length) ret
 export const showAll = () => { unhide(); for (const c of live) { if (c.on) for (const e of c.det) e.m.visible = false; for (const m of c.far) m.visible = true; for (const m of c.all) m.visible = true; c.see = -1; } };
 // every chunk's meshes as the sun sees them from far off: the plain tier and what is always there
 export const parts = () => live.map(c => [...c.far, ...c.all]);
+export const packs = () => live.flatMap(c => c.det); // the close-up recipes, for the light grid
 export const reach = () => last ? last[2] : 220; // how far close-up detail goes at this graphics level
 export const lodBack = () => { if (last) lod(...last); };
