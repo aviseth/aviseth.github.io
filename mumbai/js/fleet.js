@@ -1,6 +1,7 @@
 // The fleet: modelled vehicles and animals, instanced per kind at four levels of detail. The two lighter levels load before the game starts;
 // the near ones (geometry and 2048 textures) stream in as a kind comes close and are dropped again when many others have been seen since.
 import { THREE, U, std } from './core.js';
+import * as ST from './stream.js';
 import BASE from './fleetdata/base.js';
 const S = 5000, NK = Object.keys(BASE.k), hy = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 // ---- packed geometry: base64 > deflate > byte planes of zigzag differences, one column after another
@@ -134,9 +135,9 @@ function feed() { if (!R) return; if (!uOS.on) { smooth(); return; } if (busy > 
 export async function load(k) {
   if (typeof k === 'string') k = V[k]; if (!k || k.hi || k.bad || k.busy) return; busy++; k.busy = 1; const rest = () => new Promise(r => setTimeout(r, 0));
   try {
-    const s = small ? 1024 : 2048, [ic, inn, D] = await Promise.all([image(`tex/fl_${k.name}_c.webp`, small && 1024, 1024), image(`tex/fl_${k.name}_n.webp`, small && 1024, 3072), k.L[0] ? null : import(`./fleetdata/${k.name}.js`)]);
+    const s = small ? 1024 : 2048, get = async (f, w, h, red) => await ST.pixels(f, { red, size: w && [w, h] }) || image(f, w, h), [ic, inn, D] = await Promise.all([get(`tex/fl_${k.name}_c.webp`, small && 1024, 1024), get(`tex/fl_${k.name}_n.webp`, small && 1024, 3072, true), k.L[0] ? null : import(`./fleetdata/${k.name}.js`)]);
     if (D) { const h = D.default.h, B = await raw(D.default.b); await rest(); const v = vtx(B, h); await rest(); const i0 = att(dec(B, h.i, Uint16Array), 1), i1 = att(dec(B, h.j, Uint16Array), 1); level(k, 0, v, i0, k.gv, k.gi); level(k, 1, v, i1, k.gv, k.gi); await rest(); }
-    const tc = srcTex(ic); R.initTexture(tc); await rest(); const tn = srcTex(inn, THREE.RedFormat); R.initTexture(tn); await rest(); if (ic.width < s) { k.tex = blend(tc, tn, ic.width, [0, 0, 1, 1]); } else k.tex = blend(tc, tn, s, [0, 0, 1, 1]); tc.dispose(); tn.dispose(); ic.close(); inn.close(); k.u.uFC.value = k.tex[0].texture; k.u.uFN.value = k.tex[1].texture; k.hi = 1; k.seen = T;
+    const put = async (i, f) => { if (i[0]) return ST.fill(i[0]); const t = srcTex(i, f); R.initTexture(t); await rest(); i.close(); return t; }; const tc = await put(ic), tn = await put(inn, THREE.RedFormat), iw = tc.image.width; await rest(); if (iw < s) { k.tex = blend(tc, tn, iw, [0, 0, 1, 1]); } else k.tex = blend(tc, tn, s, [0, 0, 1, 1]); tc.dispose(); tn.dispose(); k.u.uFC.value = k.tex[0].texture; k.u.uFN.value = k.tex[1].texture; k.hi = 1; k.seen = T;
     const most = small ? 5 : 12; if (full() > most) { let o = null; for (const n of NK) { const q = V[n]; if (q !== k && q.hi && q.near > (small ? 50 : 90) && (!o || q.seen < o.seen)) o = q; } if (o) { o.hi = 0; o.u.uFC.value = o.base[0].texture; o.u.uFN.value = o.base[1].texture; o.tex.forEach(t => t.dispose()); o.tex = null; } }
   } catch (e) { k.bad = 1; console.warn('fleet: near detail for ' + k.name + ' did not load', e.message); setTimeout(() => { k.bad = 0; }, 30000); } busy--; k.busy = 0;
 }

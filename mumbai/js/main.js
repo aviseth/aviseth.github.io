@@ -5,6 +5,7 @@ import * as W from './world.js';
 import * as L from './landmarks.js';
 import * as Li from './light.js';
 import * as Fl from './fleet.js';
+import { use as streamTo } from './stream.js';
 import * as S from './sim.js';
 import * as A from './sound.js';
 import { animate, fetchPeople } from './people.js';
@@ -24,7 +25,7 @@ const touch = matchMedia('(pointer:coarse)').matches, saved = (() => { try { ret
 const GFX = [ // Best renders at the screen's full resolution; every level keeps the same city
   { name: 'Best', sh: 4096, sr: 66, px: 2.5, max: 6.4e6, msaa: 4, ao: true, fine: true, lod: 220, reach: 1e9, haze: 1 }, { name: 'Balanced', sh: 2048, sr: 54, px: 1.5, max: 3.4e6, msaa: 4, ao: true, fine: false, lod: 100, reach: 1e9, haze: 1 }, { name: 'Fast', sh: 1024, sr: 42, px: 1, max: 1.6e6, msaa: 2, ao: false, fine: false, lod: 40, reach: 220, haze: 2.4 }], test = new URLSearchParams(location.search).has('test'), lite = new URLSearchParams(location.search).has('lite');
 let gi = clamp(saved.gfx ?? (touch ? 1 : 0), 0, 2); const Q = { ...GFX[gi], ...(touch ? { far: 2048, cars: 80, peds: 110, body: 1.35 } : { far: 4096, cars: 165, peds: 300, body: 1 }) }; if (lite) Object.assign(Q, { far: 1024 }); if (test) Object.assign(Q, { msaa: 0, far: lite ? 1024 : 2048, sh: lite ? 1536 : 2048, sr: 60, px: 1, fine: false });
-const canvas = $('view'); let r; try { r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch { $('load').textContent = 'This game needs WebGL 2, which this browser or device has switched off.'; throw new Error('no webgl'); }
+const canvas = $('view'); let r; try { r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); streamTo(r); } catch { $('load').textContent = 'This game needs WebGL 2, which this browser or device has switched off.'; throw new Error('no webgl'); }
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.info.autoReset = false; r.setPixelRatio(1);
 const cam = new THREE.PerspectiveCamera(62, 1, .12, 3200), post = new Post(r, Q.msaa); post.aoOn = Q.ao; post.fine = Q.fine; post.rOn = gi < 2; post.hold = test; const full = () => Math.min(devicePixelRatio || 1, Q.px, Math.sqrt(Q.max / (innerWidth * innerHeight))); let scale = full();
 function gfx(i) { gi = i; keep({ gfx: i }); Object.assign(Q, GFX[i]); post.msaa(Q.msaa); post.aoOn = Q.ao; post.fine = Q.fine; post.rOn = i < 2; Li.shadows(Q.sh, Q.sr); probe.on = i < 2; if (!probe.on) U.uProbeP.value.w = 0; else probe.reset(); cuts = []; trial = null; useless = {}; for (const k in tries) delete tries[k]; calm = shadowSkip = good = 0; Li.sun.shadow.autoUpdate = true; cutS = 1; size2(); marks(); } const marks = () => document.querySelectorAll('#gfx button').forEach((b, k) => b.setAttribute('aria-pressed', k === gi));
