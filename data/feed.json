@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T19:19:04.071Z",
+  "generatedAt": "2026-12-23T00:16:19.597Z",
   "warnings": [],
   "github": {
     "profile": {
@@ -657,7 +657,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21871,
+        "repoStars": 21874,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -668,7 +668,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7794,
+        "repoStars": 7795,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -844,7 +844,7 @@
         "number": 454,
         "at": "2026-09-06T19:14:59Z",
         "state": "closed",
-        "repoStars": 162,
+        "repoStars": 163,
         "repoDescription": "Conformance Tests for MCP"
       },
       {
@@ -855,7 +855,7 @@
         "number": 455,
         "at": "2026-09-06T17:59:05Z",
         "state": "closed",
-        "repoStars": 162,
+        "repoStars": 163,
         "repoDescription": "Conformance Tests for MCP"
       },
       {
@@ -965,7 +965,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32458,
+        "repoStars": 32463,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -984,7 +984,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 59871
+      "reach": 59877
     },
     "totals": {
       "repos": 42,
@@ -1064,7 +1064,7 @@
     "citations": 54,
     "hIndex": 2,
     "i10Index": 2,
-    "capturedAt": "2026-12-22",
+    "capturedAt": "2026-12-23",
     "live": true
   }
 }
