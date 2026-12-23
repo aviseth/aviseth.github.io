@@ -12,7 +12,7 @@ class Buf { // colours are clamped, never wrapped
   push(...v) { this.need(v.length); for (const q of v) this.a[this.length++] = q; return this.length; }
   put3(x, y, z) { this.need(3); const a = this.a, l = this.length; a[l] = x; a[l + 1] = y; a[l + 2] = z; this.length = l + 3; }
   put4(v) { this.need(4); const a = this.a, l = this.length; a[l] = v[0]; a[l + 1] = v[1]; a[l + 2] = v[2]; a[l + 3] = v[3]; this.length = l + 4; }
-  out() { return this.a.slice(0, this.length); }
+  out() { return this.length === this.a.length ? this.a : this.a.slice(0, this.length); }
 }
 const drop = function () { this.array = null; };
 // Collects triangles. T() sets a placement, col() a colour, mat() roughness/metal/paint/glow.
@@ -21,18 +21,20 @@ export class Geo {
   constructor(lazy) { this.p = new Buf(Float32Array); this.n = new Buf(Float32Array); this.u = new Buf(Float32Array); this.c = new Buf(Uint8ClampedArray); this.m = new Buf(Uint8Array); this.i = new Buf(Uint32Array); this.C = [255, 255, 255, 0]; this.M = [230, 0, 0, 0]; if (lazy) { this.lazy = true; this.lq = new Buf(Float32Array); this.lc = new Buf(Uint8ClampedArray); this.ls = new Buf(Float32Array); this.lsc = new Buf(Uint8ClampedArray); this.ops = []; } this.T(); }
   note(f, a) { const cp = v => Array.isArray(v) ? v.map(cp) : v; this.ops.push([f, cp(Array.from(a)), this.x, this.y, this.z, this.cs, this.sn, this.C.slice(), this.M.slice()]); return this; }
   pack() { const nv = this.p.length / 3, n = new Int8Array(nv * 3), N = this.n.a; for (let i = 0; i < n.length; i++) n[i] = N[i] * 127; const o = { p: this.p.out(), n, u: this.u.out(), c: this.c.out(), m: this.m.out(), i: this.i.out(), lq: this.lq.out(), lc: this.lc.out(), ls: this.ls.out(), lsc: this.lsc.out(), ops: this.ops }; this.p = this.n = this.u = this.c = this.m = this.i = this.lq = this.lc = this.ls = this.lsc = { length: 0 }; this.ops = []; return o; }
-  static expand(k, ext = {}) {
+  static expand(k, ext) { const it = Geo.grow(k, ext); let r; do r = it.next(); while (!r.done); return r.value; }
+  // the same in small steps, so that a street can be drawn out over many frames without a pause
+  static *grow(k, ext = {}) {
     const g = new Geo(), nv = k.p.length / 3, nq = k.lq.length / 13, ns = k.ls.length / 13, V = nv + nq * 4 + ns * 24; g.p.need(V * 3); g.n.need(V * 3); g.u.need(V * 2); g.c.need(V * 4); g.m.need(V * 4); g.i.need(k.i.length + nq * 6 + ns * 132);
-    g.p.a.set(k.p); g.u.a.set(k.u); g.c.a.set(k.c); g.m.a.set(k.m); g.i.a.set(k.i); for (let i = 0; i < k.n.length; i++) g.n.a[i] = k.n[i] / 127; g.p.length = g.n.length = nv * 3; g.u.length = nv * 2; g.c.length = g.m.length = nv * 4; g.i.length = k.i.length;
+    g.p.a.set(k.p); g.u.a.set(k.u); g.c.a.set(k.c); g.m.a.set(k.m); g.i.a.set(k.i); yield; for (let i = 0; i < k.n.length; i++) { g.n.a[i] = k.n[i] / 127; if (i % 90000 === 89999) yield; } g.p.length = g.n.length = nv * 3; g.u.length = nv * 2; g.c.length = g.m.length = nv * 4; g.i.length = k.i.length;
     const P = g.p.a, N = g.n.a, U2 = g.u.a, C = g.c.a, M = g.m.a, I = g.i.a, q = k.lq, qc = k.lc; let v = nv, ii = k.i.length;
-    for (let j = 0; j < nq; j++) { const o = j * 13, ax = q[o], ay = q[o + 1], az = q[o + 2], bx = q[o + 3], by = q[o + 4], bz = q[o + 5], dx = q[o + 6], dy = q[o + 7], dz = q[o + 8], ux = bx - ax, uy = by - ay, uz = bz - az, vx = dx - ax, vy = dy - ay, vz = dz - az; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l; const u0 = q[o + 9], v0 = q[o + 10], u1 = q[o + 11], v1 = q[o + 12];
+    for (let j = 0; j < nq; j++) { if (j % 300 === 299) yield; const o = j * 13, ax = q[o], ay = q[o + 1], az = q[o + 2], bx = q[o + 3], by = q[o + 4], bz = q[o + 5], dx = q[o + 6], dy = q[o + 7], dz = q[o + 8], ux = bx - ax, uy = by - ay, uz = bz - az, vx = dx - ax, vy = dy - ay, vz = dz - az; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l; const u0 = q[o + 9], v0 = q[o + 10], u1 = q[o + 11], v1 = q[o + 12];
       for (let c = 0; c < 4; c++) { const w = v + c, s = c === 1 || c === 2 ? 1 : 0, t = c > 1 ? 1 : 0; P[w * 3] = ax + ux * s + vx * t; P[w * 3 + 1] = ay + uy * s + vy * t; P[w * 3 + 2] = az + uz * s + vz * t; N[w * 3] = nx; N[w * 3 + 1] = ny; N[w * 3 + 2] = nz; U2[w * 2] = s ? u1 : u0; U2[w * 2 + 1] = t ? v1 : v0; for (let e = 0; e < 4; e++) { C[w * 4 + e] = qc[j * 8 + e]; M[w * 4 + e] = qc[j * 8 + 4 + e]; } }
       I[ii++] = v; I[ii++] = v + 1; I[ii++] = v + 2; I[ii++] = v; I[ii++] = v + 2; I[ii++] = v + 3; v += 4; }
     g.p.length = g.n.length = v * 3; g.u.length = v * 2; g.c.length = g.m.length = v * 4; g.i.length = ii;
     const st = (x, y, z, cs, sn, c, m) => { g.x = x; g.y = y; g.z = z; g.cs = cs; g.sn = sn; g.C = c; g.M = m; };
-    for (let j = 0; j < ns; j++) { const o = j * 13, a = k.ls, b = k.lsc; st(a[o + 8], a[o + 9], a[o + 10], a[o + 11], a[o + 12], [b[j * 8], b[j * 8 + 1], b[j * 8 + 2], b[j * 8 + 3]], [b[j * 8 + 4], b[j * 8 + 5], b[j * 8 + 6], b[j * 8 + 7]]); g.soft(a[o], a[o + 1], a[o + 2], a[o + 3], a[o + 4], a[o + 5], a[o + 6] > .5, a[o + 7]); }
-    for (const [f, a, x, y, z, cs, sn, c, m] of k.ops) { st(x, y, z, cs, sn, c.slice(), m.slice()); ext[f] ? ext[f](g, a) : g[f](...a); }
-    return g.build(true);
+    for (let j = 0; j < ns; j++) { if (j % 24 === 23) yield; const o = j * 13, a = k.ls, b = k.lsc; st(a[o + 8], a[o + 9], a[o + 10], a[o + 11], a[o + 12], [b[j * 8], b[j * 8 + 1], b[j * 8 + 2], b[j * 8 + 3]], [b[j * 8 + 4], b[j * 8 + 5], b[j * 8 + 6], b[j * 8 + 7]]); g.soft(a[o], a[o + 1], a[o + 2], a[o + 3], a[o + 4], a[o + 5], a[o + 6] > .5, a[o + 7]); }
+    let no = 0; for (const [f, a, x, y, z, cs, sn, c, m] of k.ops) { if (++no % 3 === 0) yield; st(x, y, z, cs, sn, c.slice(), m.slice()); ext[f] ? ext[f](g, a) : g[f](...a); }
+    yield; return yield* g.steps(true);
   }
   T(x = 0, y = 0, z = 0, r = 0) { this.x = x; this.y = y; this.z = z; this.cs = Math.cos(r); this.sn = Math.sin(r); return this; }
   col(h, a = 0) { const c = rgb(h); this.C = [c[0], c[1], c[2], a * 255]; return this; }
@@ -88,9 +90,14 @@ export class Geo {
     if (cap) for (const [r, f] of [[R[0], -1], [R[R.length - 1], 1]]) { const c = [0, 1, 2].map(j => r.reduce((s, p) => s + p[j], 0) / N); for (let j = 0; j < N; j++) f > 0 ? this.tri(c, r[j], r[(j + 1) % N]) : this.tri(c, r[(j + 1) % N], r[j]); } return this;
   }
   get empty() { return !this.i.length && !(this.lazy && (this.lq.length || this.ls.length || this.ops.length)); }
-  build(free) {
-    const g = new THREE.BufferGeometry(), at = (n, b) => g.setAttribute(n, b); at('position', new THREE.BufferAttribute(this.p.out(), 3)); { const n = this.n.a, l = this.n.length, o = new Int8Array(l / 3 * 4); for (let i = 0, j = 0; i < l; i += 3, j += 4) { o[j] = n[i] * 127; o[j + 1] = n[i + 1] * 127; o[j + 2] = n[i + 2] * 127; } at('normal', new THREE.BufferAttribute(o, 4, true)); } at('uv', new THREE.BufferAttribute(this.u.out(), 2));
-    at('aC', new THREE.BufferAttribute(new Uint8Array(this.c.out().buffer), 4, true)); at('aM', new THREE.BufferAttribute(this.m.out(), 4, true)); g.setIndex(new THREE.BufferAttribute(this.p.length > 196605 ? this.i.out() : Uint16Array.from(this.i.a.subarray(0, this.i.length)), 1)); g.computeBoundingSphere(); if (free) { for (const k in g.attributes) g.attributes[k].onUpload(drop); g.index.onUpload(drop); } this.p = this.n = this.u = this.c = this.m = this.i = { length: 0 }; return g;
+  build(free) { const it = this.steps(free); let r; do r = it.next(); while (!r.done); return r.value; }
+  *steps(free) {
+    const g = new THREE.BufferGeometry(), at = (n, b) => g.setAttribute(n, b), P = this.p.out(), nv = P.length / 3; at('position', new THREE.BufferAttribute(P, 3)); yield;
+    { const n = this.n.a, o = new Int8Array(nv * 4); for (let i = 0; i < nv; i++) { const a = i * 3, b = i * 4; o[b] = n[a] * 127; o[b + 1] = n[a + 1] * 127; o[b + 2] = n[a + 2] * 127; if (i % 30000 === 29999) yield; } at('normal', new THREE.BufferAttribute(o, 4, true)); } at('uv', new THREE.BufferAttribute(this.u.out(), 2)); yield;
+    at('aC', new THREE.BufferAttribute(new Uint8Array(this.c.out().buffer), 4, true)); at('aM', new THREE.BufferAttribute(this.m.out(), 4, true)); yield;
+    { const n = this.i.length, a = this.i.a; let o; if (nv > 65535) o = this.i.out(); else { o = new Uint16Array(n); for (let i = 0; i < n; i += 60000) { o.set(a.subarray(i, Math.min(n, i + 60000)), i); yield; } } g.setIndex(new THREE.BufferAttribute(o, 1)); }
+    { let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9; for (let i = 0; i < P.length; i += 3) { const x = P[i], y = P[i + 1], z = P[i + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; if (i % 90000 === 89997) yield; } g.boundingSphere = new THREE.Sphere(new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), nv ? Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 : 0); }
+    if (free) { for (const k in g.attributes) g.attributes[k].onUpload(drop); g.index.onUpload(drop); } this.p = this.n = this.u = this.c = this.m = this.i = { length: 0 }; return g;
   }
 }
 

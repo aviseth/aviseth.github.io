@@ -395,11 +395,12 @@ export function finish() {
 // Beyond that each chunk shows its far tier instead: flat walls with flat windows and one box a balcony. The switch has some slack so it does not flicker at the edge.
 let mk, last = null; const EXT = { prop: (g, a) => prop(g, ...a), trunk: (g, a) => trunk(g, TREES[a[0]], 0, a[1], a[2]) };
 export function lod(x, z, far, reach = 1e9) {
-  last = [x, z, far, reach]; let spare = 2; for (const c of live) { const d = Math.max(Math.abs(c.x - x), Math.abs(c.z - z)) - CH / 2, v = c.vis = d < (c.vis ? far + 14 : far);
-    if (!c.on && (v || d < far + 40 && spare > 0)) { let left = 0; for (const e of c.det) if (!e.m) { if (!v && spare-- <= 0) { left = 1; break; } e.m = mk(Geo.expand(e.pk, EXT), e.k, 1); e.m.visible = false; } if (!left) c.on = true; }
-    else if (d > far + 100) { for (const e of c.det) if (e.m) { city.remove(e.m); e.m.geometry.dispose(); e.m = null; } c.on = false; }
+  const jump = !last || Math.hypot(x - last[0], z - last[1]) > 30; last = [x, z, far, reach]; todo.length = 0; for (const c of live) { const d = Math.max(Math.abs(c.x - x), Math.abs(c.z - z)) - CH / 2, near = d < (c.vis ? far + 14 : far); if (!c.on && near && jump) { for (const e of c.det) if (!e.m) { e.m = mk(Geo.expand(e.pk, EXT), e.k, 1); e.it = null; } c.on = true; } const v = c.vis = near && c.on; if (!c.on && d < far + 60) { c.d = d; todo.push(c); }
+    else if (d > far + 100) { for (const e of c.det) if (e.m) { city.remove(e.m); e.m.geometry.dispose(); e.m = null; } for (const e of c.det) e.it = null; c.on = false; }
     if (c.on) for (const e of c.det) e.m.visible = v; const s = d < reach; for (const m of c.far) m.visible = !v && s; const s2 = s ? d < 240 ? 2 : 1 : 0; if (c.see !== s2) { c.see = s2; for (const m of c.all) m.visible = s && (s2 > 1 || !m.userData.r); } }
 }
+// draws out waiting detail for at most ms milliseconds, nearest first; a street keeps its far form until all of its pieces are there
+const todo = []; export function grow(ms) { if (!todo.length) return; const t = performance.now(); let c = todo[0]; for (const o of todo) if (o.d < c.d) c = o; while (performance.now() - t < ms) { const e = c.det.find(e => !e.m); if (!e) { c.on = true; todo.splice(todo.indexOf(c), 1); return; } const r = (e.it ||= Geo.grow(e.pk, EXT)).next(); if (r.done) { e.m = mk(r.value, e.k, 1); e.m.visible = false; e.it = null; return; } } }
 // the whole-city sun pass draws every chunk's far tier; lodBack() puts things as they were
 export const showAll = () => { for (const c of live) { if (c.on) for (const e of c.det) e.m.visible = false; for (const m of c.far) m.visible = true; for (const m of c.all) m.visible = true; c.see = -1; } };
 export const lodBack = () => { if (last) lod(...last); };
