@@ -2,9 +2,9 @@
 import * as THREE from 'three';
 let R0; export const use = r => { R0 = r; };
 let w, n = 0, dead = false; const wait = new Map();
-function hire() { if (w || dead) return w; try { w = new Worker(new URL('./decoder.js', import.meta.url)); w.onmessage = ({ data: m }) => { const p = wait.get(m.id); wait.delete(m.id); m.err ? p?.[1](new Error(m.err)) : p?.[0](m.out); }; w.onerror = () => { dead = true; for (const p of wait.values()) p[1](new Error('no decoder')); wait.clear(); }; } catch { dead = true; } return w; }
+function hire() { if (w || dead) return w; try { w = new Worker(window.__H ? new URL(window.__u('js/decoder.js'), document.baseURI) : new URL('./decoder.js', import.meta.url)); w.onmessage = ({ data: m }) => { const p = wait.get(m.id); wait.delete(m.id); m.err ? p?.[1](new Error(m.err)) : p?.[0](m.out); }; w.onerror = () => { dead = true; for (const p of wait.values()) p[1](new Error('no decoder')); wait.clear(); }; } catch { dead = true; } return w; }
 /** Bytes of a picture, or of parts of it (cuts: [x, y, w, h] as fractions). Null when this browser cannot do it beside the page. */
-export async function pixels(u, o = {}) { if (!hire() || dead) return null; try { return await new Promise((a, b) => { const id = ++n; wait.set(id, [a, b]); w.postMessage({ id, u: new URL(u, document.baseURI).href, ...o }); }); } catch { return null; } }
+export async function pixels(u, o = {}) { if (!hire() || dead) return null; try { return await new Promise((a, b) => { const id = ++n; wait.set(id, [a, b]); w.postMessage({ id, u: new URL(window.__u?.(u) ?? u, document.baseURI).href, ...o }); }); } catch { return null; } }
 const frame = () => new Promise(r => { let done = 0; const f = () => { if (!done) { done = 1; r(); } }; requestAnimationFrame(f); setTimeout(f, 120); });
 const BYTES = 1.5e6;
 /** Fill a texture strip by strip. `set` runs first, for its filters and colour space. */
