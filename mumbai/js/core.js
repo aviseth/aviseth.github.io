@@ -61,7 +61,7 @@ export class Geo {
     for (const [i, up] of [[0, 0], [1, 0], [2, 1], [3, 1], [4, 0], [5, 0], [6, 1], [7, 1]]) { if (!up && !floor) continue; const flip = (i === 0 || i === 2 || i === 5 || i === 7); flip ? this.i.push(k + X(i), k + Y(i), k + Z(i)) : this.i.push(k + X(i), k + Z(i), k + Y(i)); } return this;
   }
   box(x, y0, z, w, h, d, skip = 'd', r = 0) {
-    if (!this.plain && (skip === 'd' || skip === '') && Math.min(w, h, d) >= .035 && Math.max(w, h, d) < 7) return this.soft(x, y0, z, w, h, d, skip === '', r);
+    if (!this.plain && (skip === 'd' || skip === '') && Math.min(w, h, d) >= .12 && Math.max(w, h, d) < 7) return this.soft(x, y0, z, w, h, d, skip === '', r);
     const c = Math.cos(r), s = Math.sin(r), P = (i, y, j) => [x + i * c + j * s, y, z - i * s + j * c], a = w / 2, b = d / 2, y1 = y0 + h, has = f => !skip.includes(f);
     if (has('f')) this.quad(P(-a, y0, b), P(a, y0, b), P(a, y1, b), P(-a, y1, b), [0, y0, w, y1]); if (has('b')) this.quad(P(a, y0, -b), P(-a, y0, -b), P(-a, y1, -b), P(a, y1, -b), [0, y0, w, y1]);
     if (has('r')) this.quad(P(a, y0, b), P(a, y0, -b), P(a, y1, -b), P(a, y1, b), [0, y0, d, y1]); if (has('l')) this.quad(P(-a, y0, -b), P(-a, y0, b), P(-a, y1, b), P(-a, y1, -b), [0, y0, d, y1]);

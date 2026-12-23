@@ -48,10 +48,11 @@ h1{font:700 clamp(44px,7vw,76px)/.94 "Josefin Sans",Futura,sans-serif;margin:0 0
 <h2>Graphics</h2><div class="row" id="gfx"></div>
 <button id="play">Start walking</button>
 <div id="keys"><span class="desk"><b>W A S D</b> walk, <b>Shift</b> run, <b>mouse</b> look, <b>scroll</b> zoom<br><b>E</b> buy a vada pav, drive, get out, <b>Space</b> jump or handbrake, <b>H</b> horn<br><b>X</b> rain, <b>T</b> time of day, <b>M</b> map, <b>V</b> first person, <b>R</b> keep going, <b>N</b> sound, <b>P</b> play with friends, <b>G</b> games, <b>B</b> things to do, <b>Q</b> gestures, <b>F</b> frame rate</span><span class="hand">Left thumb moves, right thumb looks around. Tap the yellow button to do things.</span></div>
-<details id="credits"><summary>Credits</summary><p>People and their movement: <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a>, MIT licence, with clothes, skin tones and sarees reworked for this game. Surfaces, skies, trees and street props: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>, CC0. 3D engine: three.js, MIT. Online play: Trystero, MIT. Buildings, stations, sounds, signs and everything else were made for this game. Film titles, shops and people are invented.</p><ul id="cr-l"></ul></details>
+<details id="credits"><summary>Credits</summary><p>People and their movement: <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a>, MIT licence, with clothes, skin tones and sarees reworked for this game. Surfaces, skies, trees and street props: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>, CC0. 3D engine: three.js, MIT. Online play: Trystero, MIT. Buildings, stations, sounds, signs and everything else were made for this game. Film titles, shops and people are invented.</p><p>Vehicles and animals, each under CC BY 4.0 and changed for this game:</p><ul id="cr-l"></ul></details>
 </div></div></main>
 
 <style>
+#p-open a{color:var(--taxi)}
 #credits{margin-top:14px;font-size:14px;max-width:60ch}#credits summary{cursor:pointer}#credits p{margin:8px 0;line-height:1.5}#credits a{color:inherit}#credits ul{margin:8px 0 0;padding-left:18px;line-height:1.5}
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.75)}
 #mini{position:absolute;left:18px;bottom:18px;width:clamp(150px,19vw,230px);aspect-ratio:1.45;border:3px solid rgba(12,20,24,.82);border-radius:4px;background:#5d8a9c}
@@ -92,7 +93,7 @@ body:not(.touch) #btns .hand,.touch kbd{display:none}kbd{font:700 13px/1 Mukta,s
 </style>
 <div id="shot" hidden role="dialog" aria-label="Your photo"><img id="shotimg" alt="Group photo"><div class="row"><button id="shots">Save the photo</button><button id="shotx">Back to the street</button></div></div>
 <aside id="pals" hidden aria-label="Play together">
-<h2>Play together</h2><p id="p-st"></p>
+<h2>Play together</h2><p id="p-st"></p><p id="p-open" hidden>Friends without a Claude account can play at <a href="https://aviseth.github.io/mumbai/" target="_blank" rel="noopener">aviseth.github.io/mumbai</a>, where everyone lands in the same city.</p>
 <div id="p-me"><span id="p-name"></span><button id="p-dice">New name</button></div>
 <div class="row"><input id="p-code" maxlength="24" autocapitalize="off" autocomplete="off" aria-label="Private group word" placeholder="Group word, if private"><button id="p-go">Join the city</button></div>
 <div id="p-in" hidden>
