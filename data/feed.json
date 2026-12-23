@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T13:04:22.861Z",
+  "generatedAt": "2026-12-23T17:09:34.073Z",
   "warnings": [],
   "github": {
     "profile": {
@@ -657,7 +657,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21891,
+        "repoStars": 21898,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -668,7 +668,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7795,
+        "repoStars": 7796,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -899,7 +899,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4612,
+        "repoStars": 4613,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -921,7 +921,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4241,
+        "repoStars": 4240,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -932,7 +932,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4241,
+        "repoStars": 4240,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -965,7 +965,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32467,
+        "repoStars": 32468,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -984,7 +984,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 59894
+      "reach": 59902
     },
     "totals": {
       "repos": 42,
