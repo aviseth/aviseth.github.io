@@ -4,11 +4,12 @@ import * as Aq from './aqua.js';
 import * as Cf from './cafe.js';
 import * as Net from './net.js';
 import { spots } from './landmarks.js';
-const $ = i => document.getElementById(i), KEY = 'mumbai-guide', V = '2'; let X, F, open = false, then = null;
+const $ = i => document.getElementById(i), KEY = 'mumbai-guide', V = '3'; let X, F, open = false, then = null;
 const at = (x, z, yaw, y) => X.api.put(x, y ?? W.height(x, z, 2), z, yaw), go = id => () => X.api.go(id), play = k => () => { X.api.go(k === 'derby' || k === 'baraat' ? 'azadm' : k === 'hang' ? 'dadar' : 'oval'); setTimeout(() => Net.open(k), 900); };
 const fest = i => () => { const q = F.Fest.go(i); at(q[0], q[1], q[2]); }, tip = (s, f) => () => { f(); setTimeout(() => X.toast(s, 7000), 1400); };
 const door = id => () => { const d = F.Places.door(id); d ? at(d.x + Math.sin(d.r) * 2.1, d.z + Math.cos(d.r) * 2.1, d.r + Math.PI) : F.Places.shots.find(s => s.id === id)?.go(); };
 const small = k => () => { const q = F.Do.spot(k); if (q) at(q[0], q[1], q[2]); };
+const stand = k => () => { const q = F.Jobs.debug().at[k]; if (q) at(q[0] + Math.sin(q[2]) * 1.6, q[1] + Math.cos(q[2]) * 1.6, q[2] + Math.PI); }, tale = () => { const s = F.Story.state(); s.on && !s.end ? X.toast('Kahani is on. The next step is in the top line and on your map.', 6000) : F.Story.start(); };
 // id (also the picture), title, one line, what the button does
 const LIST = [
   ['Eat and drink', 'Walk in, pick from the menu, and it arrives.',
@@ -40,11 +41,18 @@ const LIST = [
     ['derby', 'Pothole derby', 'The maidan opens up. Last scooter upright wins.', play('derby')],
     ['hang', 'Footboard challenge', 'Keep your balance at the door of a moving train.', play('hang')],
     ['auto', 'Auto-wala for a day', 'Pick up fares and earn stars. Smooth driving pays.', tip('Get into any auto and look for people waving.', go('station'))],
+    ['story', 'Kahani, the story', 'Arrive at CSMT with ₹500. Find a room, a job and some friends.', tale],
+    ['dabba', 'Dabbawala for a morning', 'Read the colour codes, take the cycle, be in Fort before 1 pm.', stand('dabba')],
+    ['abhi', 'Abhi Ke Abhi', 'Three rush orders on a scooter, in the rain. Keep the soup in the bowl.', stand('abhi')],
+    ['portrait', 'Photographer at the Gateway', 'Get the whole family in, and the Gateway straight.', stand('photo')],
     ['match', 'Match at Wankhede', 'Take a seat in a full stadium.', go('wankhede')],
     ['haggle', 'Haggle in Colaba', 'The first price is never the price.', () => { const s = F.Hag.spot(); at(s[0], s[1], s[2]); }]],
   ['Festivals', 'Start one from here, or from Things to do.',
     ['ganpati', 'Ganpati visarjan', 'The procession reaches the sea at Juhu.', fest(1)], ['holi', 'Holi', 'Colour on the Oval Maidan. Wear something old.', fest(2)], ['diwali', 'Diwali night', 'Crackers and rockets on Marine Drive.', fest(3)], ['handi', 'Dahi handi', 'Climb the pyramid at Azad Maidan.', fest(4)], ['baraat', 'Baraat', 'Dance in front of somebody else’s wedding.', play('baraat')]],
   ['City life', 'Things that just happen while you walk.',
+    ['phone', 'Your phone', 'Press O. Messages from Maa, city gossip, a camera that stops time, and map pins.', () => F.Phone.show(true)],
+    ['hill', 'Gilbert Hill', 'A rock older than the city, up a lane in Andheri. Climb to the garden on top.', go('hill')],
+    ['talk', 'Talk to anyone', 'Walk up and press E. Some people will remember you next time.', go('kala')],
     ['pani', 'Pani puri, against an uncle', 'Twenty-five seconds. He has been doing this since 1987.', small('pani')],
     ['dunk', 'Cutting chai, one biscuit', 'Dunk it. Pull it out in time. That is all there is to it.', small('chai')],
     ['ganna', 'Sugarcane juice', 'Turn the wheel yourself. Not too fast.', small('ganna')],

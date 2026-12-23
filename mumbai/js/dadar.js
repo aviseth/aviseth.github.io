@@ -1,5 +1,5 @@
 // The suburban line: Dadar and Andheri platforms, the EMU rakes, the crush, and riding inside or hanging from the door.
-import { THREE, Geo, std, U, mix } from './core.js';
+import { THREE, Geo, std, U, mix } from './core.js'; import { squeeze } from './stream.js';
 import * as M from './map.js';
 import { cell } from './tex.js';
 import { scene, city, mats, Kit, chunk, solidBox, solidCirc, deck, lamps, pic, stall, parked, height, tree, reach } from './world.js';
@@ -19,6 +19,7 @@ export const limX = p => p.y > 5 && (Math.abs(p.z - BR) < 2.4 || Math.abs(p.z + 
 export const SG = { w: 2048, h: 2048, x: 0, y: 0, row: 0, uv: {} }; let sgC;
 export function board(key, w, h, f) { const o = SG; if (!sgC) { const c = document.createElement('canvas'); c.width = o.w; c.height = o.h; sgC = c.getContext('2d'); } if (o.x + w > o.w) { o.x = 0; o.y += o.row; o.row = 0; } o.row = Math.max(o.row, h + 2); sgC.save(); sgC.translate(o.x, o.y); sgC.beginPath(); sgC.rect(0, 0, w, h); sgC.clip(); sgC.textAlign = 'center'; sgC.textBaseline = 'middle'; f(sgC, w, h); sgC.restore(); o.uv[key] = [(o.x + 1) / o.w, 1 - (o.y + h - 1) / o.h, (o.x + w - 1) / o.w, 1 - (o.y + 1) / o.h]; o.x += w + 2; }
 let sgT; export const signMat = () => { if (!sgT) { sgT = new THREE.CanvasTexture(sgC.canvas); sgT.colorSpace = THREE.SRGBColorSpace; sgT.anisotropy = 8; SG.mat = std({ map: sgT, roughness: .5, side: THREE.DoubleSide }, { key: 'board', emit: 'totalEmissiveRadiance+=diffuseColor.rgb*(.04+vM.w*.8+max(uNight,uIn)*(.55+vM.w));' }); } return SG.mat; };
+export const settle = () => sgT && !sgT.pressed && squeeze(sgT); // see paint.js
 export const face = (G, key, x, y, z, r, w, h, e = 0) => { G.T(x, y, z, r).col('#ffffff').mat(.5, 0, 0, e).quad([-w / 2, 0, 0], [w / 2, 0, 0], [w / 2, h, 0], [-w / 2, h, 0], SG.uv[key]); };
 const YE = '#f4c51c', INK = '#17140e', BL = '"Baloo 2", "Mukta", sans-serif';
 const three = (a, b, c) => (x, w, h) => { x.fillStyle = YE; x.fillRect(0, 0, w, h); x.strokeStyle = INK; x.lineWidth = 6; x.strokeRect(9, 9, w - 18, h - 18); x.fillStyle = INK; x.font = `800 ${h * .27}px ${BL}`; x.fillText(a, w / 2, h * .23); x.font = `800 ${h * .3}px "Mukta", Arial`; x.fillText(b, w / 2, h * .53); x.font = `800 ${h * .27}px ${BL}`; x.fillText(c, w / 2, h * .82); };
@@ -58,7 +59,7 @@ function platform(s) {
 }
 const INDS = [[347.4, -116], [347.4, -146], [347.4, -198], [347.4, -72], [348.4, -386], [348.4, -426]], benches = [], blobs = (g, x, y, z, r, h, cs, R, n = 34) => { g.col(cs[0]).mat(.85).lathe(x, z, [[r, y], [r * .86, y + h * .55], [r * .5, y + h * .9], [0, y + h]], 12); for (let i = 0; i < n; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * r * .96, t = 1 - (d / r) ** 2, s = .032 + R() * .02, X = x + Math.sin(a) * d, Z = z + Math.cos(a) * d, Y = y + h * t; g.col(cs[i % cs.length]).lathe(X, Z, [[0, Y - s], [s, Y], [s * .7, Y + s * .7], [0, Y + s * .8]], 5); } };
 export const sellers = []; // where the flower sellers sit
-function flowers(x, z, yaw, R) {
+export function flowers(x, z, yaw, R) {
   const g = chunk(x, z).det, s = g.solid; s.T(x, .15, z, yaw).col('#7a5a38').mat(.9).box(0, 0, 0, 2.7, .42, 1.15, 'd'); s.col('#5f452a'); for (let i = 0; i < 6; i++) s.box(-1.12 + i * .45, .42, 0, .41, .03, 1.2, 'n'); solidBox(x, z, 1.4, .62, yaw, 1); const P = [['#f08214', '#f79a24', '#d96a0c'], ['#f4c41e', '#ffd84a', '#dba510'], ['#c8142e', '#e23a4a', '#9a0f22'], ['#f4f1e4', '#ffffff', '#dfe6cf'], ['#e8569a', '#f58abc', '#c43a7c']];
   for (let i = 0; i < 4; i++) { const u = -.98 + i * .66, c = P[[0, 1, i === 2 ? 0 : 3, 2 + R() * 3 | 0][(i + (R() * 4 | 0)) % 4]]; s.col('#a8814a').mat(.95).lathe(u, .05, [[.24, .45], [.31, .62], [.29, .62]], 12); blobs(s, u, .6, .05, .27, .17 + R() * .1, c, R); } for (let i = 0; i < 2; i++) blobs(s, -.6 + i * 1.2, .06, .86, .3, .2, P[i], R, 26);
   s.col('#8a6a3c').mat(.9); for (const u of [-1.35, 1.35]) for (const v of [-.62, .62]) s.rod([u, 0, v], [u, 2.35, v], .025, 5); s.rod([-1.4, 2.05, .6], [1.4, 2.05, .6], .022, 5).rod([-1.4, 2.05, -.35], [1.4, 2.05, -.35], .022, 5); // garlands: strings of marigold on a bamboo rail

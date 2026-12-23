@@ -22,16 +22,47 @@ export async function fill({ d, w, h }, set, R = R0) {
 
 // ---- pressed pictures: the worker turns a file (or a painted canvas) into the blocks the card reads directly, a quarter of the memory; nothing extra is downloaded.
 // Where that is not possible every caller gets null and goes on with plain pictures, laid out the same way.
-export const squeezed = { in: 0, ms: 0, n: 0 };
-/** src: addresses, bitmaps or { data, width, height }. outs: { f: 'c' | 'n', w, h or k: [x, y] share of the picture, srgb, code, o }, see packer.js. */
-export async function press(src, outs) {
-  await known; if (!PF || !hire() || dead) return null; const id = ++n;
+export const squeezed = { in: 0, ms: 0, n: 0, kept: 0, stowed: 0 }; // bytes on the card, time spent pressing, sheets, found on the device, written to it
+/** src: addresses, bitmaps or { data, width, height }. outs: { f: 'c' | 'n', w, h or k: [x, y] share of the picture, srgb, code, o }, see packer.js. id: a name for sources that are not files. */
+export async function press(src, outs, id) {
+  await known; if (!PF) return null; const S0 = await shelved(), key = S0 && keyOf(src, outs, id), kept = key && await take(S0, key); if (kept) { squeezed.kept++; return kept; }
+  if (!hire() || dead) return null; const no = ++n;
   try { // the page itself fetches: its fetch knows the stamps, waits its turn and tries again, and the kept files are found by it
-    const S = await Promise.all(src.map(async q => { if (typeof q !== 'string') return q; const r = await fetch(q); if (!r.ok) throw new Error(q + ' ' + r.status); return r.blob(); })), lib = new URL(window.__u?.('js/packer.js') ?? 'js/packer.js', document.baseURI).href, out = await new Promise((a, b) => { wait.set(id, [a, b]); w.postMessage({ id, pack: { lib, src: S, outs: outs.map(o => ({ ...o, f: PF[o.f][0] })) } }, S.filter(q => !(q instanceof Blob)).map(q => q.data ? q.data.buffer : q)); }); squeezed.ms += out.ms; return Object.assign(out.map((q, i) => ({ ...q, F: outs[i].srgb ? PF[outs[i].f][2] : PF[outs[i].f][1] })), { ms: out.ms }); } catch (e) { console.warn('pictures stay plain:', e.message); return null; }
+    const S = await Promise.all(src.map(async q => { if (typeof q === 'function') return q(); if (typeof q !== 'string') return q; const r = await fetch(q); if (!r.ok) throw new Error(q + ' ' + r.status); return r.blob(); })), lib = new URL(window.__u?.('js/packer.js') ?? 'js/packer.js', document.baseURI).href;
+    const out = await new Promise((a, b) => { wait.set(no, [a, b]); w.postMessage({ id: no, pack: { lib, src: S, outs: outs.map(o => ({ ...o, f: PF[o.f][0] })) } }, S.filter(q => !(q instanceof Blob)).map(q => q.data ? q.data.buffer : q)); });
+    squeezed.ms += out.ms; const L = Object.assign(out.map((q, i) => ({ ...q, F: glOf(outs[i]) })), { ms: out.ms }); if (key) hold(key, L); return L;
+  } catch (e) { console.warn('pictures stay plain:', e.message); return null; }
+}
+const glOf = o => o.srgb ? PF[o.f][2] : PF[o.f][1];
+// ---- pressed blocks are kept on the device for the next visit, named after the content of the files they came from, the format and the size. Written only once the player is walking.
+// Everything here may be refused (private windows, a full disk): then the pictures are simply pressed again next time.
+const SHELF = 'mumbai-pressed', CAP = 4e8, INDEX = 'pressed/index', at = k => new URL(k === INDEX ? k : 'pressed/' + k, document.baseURI).href; let shelf, walking = false, full = false, busy = false; const queue = [], used = new Set();
+const h53 = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+const shelved = () => shelf ||= (async () => { if (!window.__H || !window.caches) return null; const c = await caches.open(SHELF), r = await c.match(at(INDEX)); return { c, ix: r ? await r.json() : {} }; })().catch(() => null);
+function keyOf(src, outs, id) { const H = window.__H, P = H['js/packer.js']; if (!P) return null; const what = id ? window.__B && [window.__B, id] : src.every(u => typeof u === 'string' && H[u]) && src.map(u => H[u]); if (!what) return null; const shape = JSON.stringify(outs), k = h53(JSON.stringify([1, P, what, PF.c[0], PF.n[0], shape])); return { k: k + h53('b' + shape + what), m: h53(JSON.stringify([id ? id.split(' ')[0] : src, PF.c[0], outs.map(o => [o.w, o.h, o.k, o.o])])) }; }
+async function take(S, { k }) { const e = S.ix[k]; if (!e) return null; try { const r = await S.c.match(at(k)), b = r && await r.arrayBuffer(); if (!b || b.byteLength !== e.b) { delete S.ix[k]; return null; } let o = 0; const L = e.o.map(([w, h, n, F, len]) => { const q = { w, h, n, F, d: new Uint8Array(b, o, len) }; o += len; return q; }); L.ms = 0; used.add(k); return L; } catch { return null; } }
+function hold({ k, m }, L) { if (full) return; const b = L.reduce((s, q) => s + q.d.length, 0); queue.push({ k, m, b, l: walking ? 0 : 1, o: L.map(q => [q.w, q.h, q.n, q.F, q.d.length]), blob: new Blob(L.map(q => q.d)) }); if (walking) pump(); } // a Blob lives outside the page's own memory and may be paged out
+const nap = ms => new Promise(r => setTimeout(r, ms));
+/** The player is walking: what was pressed may now be written down, a piece at a time. */
+export function stow(ms = 8000) { if (walking) return; walking = true; setTimeout(pump, ms); }
+async function pump() {
+  if (busy || full) return; busy = true; const S = await shelved(); if (!S) { full = true; queue.length = 0; busy = false; return; }
+  try {
+    if (!S.swept) { S.swept = true; for (const q of await S.c.keys()) if (q.url !== at(INDEX) && !S.ix[q.url.split('/').pop()]) await S.c.delete(q); const now = Date.now(); for (const k of used) if (S.ix[k]) S.ix[k].t = now; }
+    const save = () => S.c.put(at(INDEX), new Response(JSON.stringify(S.ix))), drop = async k => { delete S.ix[k]; await S.c.delete(at(k)); };
+    if (!queue.length) await save();
+    while (queue.length) {
+      await nap(250); const q = queue.shift(); for (const k in S.ix) if (S.ix[k].m === q.m && k !== q.k) await drop(k); // an older version of the same sheet
+      const sum = () => Object.values(S.ix).reduce((s, e) => s + e.b, 0); while (sum() + q.b > CAP) { const old = Object.keys(S.ix).filter(k => !S.ix[k].l || !used.has(k) && q.l).sort((a, b) => S.ix[a].l - S.ix[b].l || S.ix[a].t - S.ix[b].t)[0]; if (!old) break; await drop(old); } if (sum() + q.b > CAP) continue; // what loading needs stays; near detail comes and goes
+      const est = await navigator.storage?.estimate?.().catch(() => null); if (est?.quota && est.quota - est.usage < q.b + 5e7) throw new Error('no room');
+      await S.c.put(at(q.k), new Response(q.blob)); S.ix[q.k] = { b: q.b, m: q.m, l: q.l, o: q.o, t: Date.now() }; used.add(q.k); await save(); squeezed.stowed++;
+    }
+  } catch (e) { full = true; queue.length = 0; console.warn('pressed pictures are not kept:', e.message); } busy = false;
 }
 const GLP = { [THREE.RepeatWrapping]: 10497, [THREE.ClampToEdgeWrapping]: 33071, [THREE.LinearFilter]: 9729, [THREE.LinearMipmapLinearFilter]: 9987 };
 /** An empty pressed picture takes the place of texture t's own on the card. three only ever binds it, so any texture that is not painted again can be swapped like this. */
 export function seat(t, { F, w, h, n }, deep = 0) {
+  if (R0.properties.get(t).__webglInit) t.dispose(); // already on the card as a plain picture
   const gl = R0.getContext(), T = deep ? gl.TEXTURE_2D_ARRAY : gl.TEXTURE_2D; if (!deep) { t.isDataTexture = true; t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.flipY = false; t.source = new THREE.Source({ data: new Uint8Array(4), width: 1, height: 1 }); } t.needsUpdate = true; R0.initTexture(t);
   const P = R0.properties.get(t), old = P.__webglTexture, g = gl.createTexture(), A = gl.getExtension('EXT_texture_filter_anisotropic'); R0.state.bindTexture(T, g); gl.texParameteri(T, gl.TEXTURE_WRAP_S, GLP[t.wrapS]); gl.texParameteri(T, gl.TEXTURE_WRAP_T, GLP[t.wrapT]); gl.texParameteri(T, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (A && t.anisotropy > 1) gl.texParameterf(T, A.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(t.anisotropy, R0.capabilities.getMaxAnisotropy()));
   if (deep) gl.texStorage3D(T, n, F, w, h, deep); else gl.texStorage2D(T, n, F, w, h); gl.deleteTexture(old); P.__webglTexture = g; t.image = { width: w, height: h, depth: deep || 1, data: null }; t.pressed = true; return t;
@@ -45,8 +76,10 @@ export async function lay(t, q, layer = -1, slow = false) {
 /** A new texture from pressed blocks. */
 export async function made(q, set, slow) { const t = new THREE.Texture(); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; set?.(t); seat(t, q); return lay(t, q, -1, slow); }
 /** Press a texture painted at load time, before the card has seen it. The canvas or the bytes are let go as after a normal upload. */
-export async function squeeze(t, f = 'c') {
+export async function squeeze(t, f = 'c', id) {
   await known; if (!PF || !t || t.pressed) return false; const im = t.image, srgb = t.colorSpace === THREE.SRGBColorSpace; if (!im || im.width & 3 || im.height & 3) return false;
-  const src = im.data ? { data: new Uint8Array(im.data), width: im.width, height: im.height } : await createImageBitmap(im, { imageOrientation: t.flipY ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), q = await press([src], [{ f, w: im.width, h: im.height, srgb }]); if (!q) return false; const done = t.onUpdate; t.onUpdate = null; seat(t, q[0]); await lay(t, q[0]); done?.(t); t.image = { width: q[0].w, height: q[0].h, data: null }; return true;
+  const src = () => im.data ? { data: new Uint8Array(im.data), width: im.width, height: im.height } : createImageBitmap(im, { imageOrientation: t.flipY ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), q = await press([src], [{ f, w: im.width, h: im.height, srgb }], id && `${id} ${im.width}x${im.height}`); if (!q) return false; const done = t.onUpdate; t.onUpdate = null; seat(t, q[0]); await lay(t, q[0]); done?.(t); t.image = { width: q[0].w, height: q[0].h, data: null }; return true;
 }
 export const pressing = () => !!PF;
+/** For tests and ?vram. */
+export const shelfState = () => ({ idle: !busy && !queue.length, full, waiting: queue.length });
