@@ -7,3 +7,4 @@ export const signMat = () => { if (!mat) { ensure(); tex = new THREE.CanvasTextu
 // a board standing on y, facing +z after the turn r; e makes it glow
 export const face = (G, key, x, y, z, r, w, h, e = 0) => { G.T(x, y, z, r).col('#ffffff').mat(.6, 0, 0, e).quad([-w / 2, 0, 0], [w / 2, 0, 0], [w / 2, h, 0], [-w / 2, h, 0], SG.uv[key]); };
 export const flat = (G, key, x, y, z, r, w, d, e = 0) => { G.T(x, y, z, r).col('#ffffff').mat(.8, 0, 0, e).quad([-w / 2, 0, d / 2], [w / 2, 0, d / 2], [w / 2, 0, -d / 2], [-w / 2, 0, -d / 2], SG.uv[key]); };
+export const used = () => [SG.x, SG.y + SG.row, SG.h];

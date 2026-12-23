@@ -19,6 +19,8 @@ export function animate(c, p, dt, time, bank) { if (!p._cast) cast(c, p); move(c
 
 // tops of nearly the same colour count as the same shirt, whoever cut it
 const HUE = {}, rgbOf = h => HUE[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), alike = (a, b) => a.top && b.top && (a.top === b.top || a.top[0] === '#' && b.top[0] === '#' && rgbOf(a.top).reduce((s, v, i) => s + Math.abs(v - rgbOf(b.top)[i]), 0) < 58);
+// somebody else entirely walks round the corner in this one's place
+export function recast(c, p, i) { if (!p._cast || p.kid || p._own || p.row === 0 || i === p.look) return; p.look = i; p.f = !!LOOKS[i].f; p.long = LOOKS[i].long; p._bk = null; wear(c, p); }
 // people borrowed for a room together: nobody comes in what one of the last few is wearing
 export function mingle(crowd, L) { L.forEach((p, i) => { if (!p.sig || p.cop || p.dabba) return; if (!p._cast) cast(crowd, p); for (let k = 0; k < 7; k++) { let same = false; for (let j = Math.max(0, i - 11); j < i && !same; j++) same = L[j].sig === p.sig || alike(L[j], p); if (!same) break; wear(crowd, p); } }); return L; }
 // two people in the same clothes about to meet: one of them changes while nobody can see. L = walkers, k = whose turn it is

@@ -11,14 +11,15 @@ const { rng, road, coast, coastE, edges, nodes, at, clamp, lerp } = M;
 export const scene = new THREE.Scene(), city = new THREE.Group(); scene.add(city);
 export const mats = {};
 const KEYS = ['wall', 'stone', 'fac', 'shop', 'sign', 'alpha', 'solid', 'leaf', 'text', 'name', 'grass', 'prop', 'tree'], CH = 80, chunks = new Map();
-export const chunk = (x, z) => { const i = Math.floor(x / CH), j = Math.floor(z / CH), k = i + ',' + j; let c = chunks.get(k); if (!c) { c = { x: (i + .5) * CH, z: (j + .5) * CH, det: {}, far: {} }; for (const q of KEYS) { c[q] = new Geo(true); c[q].plain = true; c.det[q] = new Geo(true); c.far[q] = new Geo(true); c.far[q].plain = true; } chunks.set(k, c); } return c; };
+const trash = Object.fromEntries(KEYS.map(k => [k, new Geo(true)])); trash.det = Object.fromEntries(KEYS.map(k => [k, new Geo(true)])); trash.far = trash.det; // whatever a street puts on the approach to the Sea Link ends up here
+export const chunk = (x, z) => { if (M.seaD(x, z) < 1.1) return trash; const i = Math.floor(x / CH), j = Math.floor(z / CH), k = i + ',' + j; let c = chunks.get(k); if (!c) { c = { x: (i + .5) * CH, z: (j + .5) * CH, det: {}, far: {} }; for (const q of KEYS) { c[q] = new Geo(true); c[q].plain = true; c.det[q] = new Geo(true); c.far[q] = new Geo(true); c.far[q].plain = true; } chunks.set(k, c); } return c; };
 
 export const chunkMap = () => chunks; // for counting
 // ---- collision store: boxes and circles in a 12 m hash
 const HS = 12, hash = new Map(); let stamp = 1;
 const put = (o, x, z, r) => { for (let i = Math.floor((x - r) / HS); i <= Math.floor((x + r) / HS); i++) for (let j = Math.floor((z - r) / HS); j <= Math.floor((z + r) / HS); j++) { const k = i * 4096 + j; hash.has(k) ? hash.get(k).push(o) : hash.set(k, [o]); } };
-export const solidBox = (x, z, hw, hd, r, y1 = 50, y0 = -5, tag) => { const o = { x, z, hw, hd, c: Math.cos(r), s: Math.sin(r), y0, y1, tag }; put(o, x, z, Math.hypot(hw, hd)); return o; };
-export const solidCirc = (x, z, rad, y1 = 6, y0 = -5, tag) => { const o = { x, z, rad, y0, y1, tag }; put(o, x, z, rad); return o; };
+export const solidBox = (x, z, hw, hd, r, y1 = 50, y0 = -5, tag) => { if (tag !== 'link' && M.seaD(x, z) < 1.1) return {}; const o = { x, z, hw, hd, c: Math.cos(r), s: Math.sin(r), y0, y1, tag }; put(o, x, z, Math.hypot(hw, hd)); return o; };
+export const solidCirc = (x, z, rad, y1 = 6, y0 = -5, tag) => { if (M.seaD(x, z) < 1.1) return {}; const o = { x, z, rad, y0, y1, tag }; put(o, x, z, rad); return o; };
 export function near(x, z, r, f) { stamp++; for (let i = Math.floor((x - r) / HS); i <= Math.floor((x + r) / HS); i++) for (let j = Math.floor((z - r) / HS); j <= Math.floor((z + r) / HS); j++) { const L = hash.get(i * 4096 + j); if (L) for (const o of L) if (o.q !== stamp) { o.q = stamp; f(o); } } }
 // push a body of radius r out of everything solid; returns the last thing touched
 export function collide(p, r, y) {
@@ -41,7 +42,7 @@ export function cast(x, y, z, dx, dy, dz, len) {
 // ---- heights: open ground plus ramps, steps and platforms
 export const decks = [];
 export const deck = (x, z, hw, hd, r, y0, y1 = y0) => decks.push({ x, z, hw, hd, c: Math.cos(r), s: Math.sin(r), y0, y1 }); // rises from y0 at local -z to y1 at +z
-export function ground(x, z) { const c = coast(z), e = coastE(z); if (x < c) return M.isBeach(z) ? Math.max(-3.2, .15 - (c - x) / M.BEACH * 1.9) : -1.75; if (x > e) return -1.75; return clamp(road(x, z) / .12, 0, 1) * .15; }
+export function ground(x, z) { const c = coast(z), e = coastE(z); if (x < c + 9 && M.onSea(x, z)) return Math.max(.001, M.seaY(M.seaAt(x, z).u)) + .02; if (x < c) return M.isBeach(z) ? Math.max(-3.2, .15 - (c - x) / M.BEACH * 1.9) : -1.75; if (x > e) return -1.75; return clamp(road(x, z) / .12, 0, 1) * .15; }
 export const under = { h: null }; // floor of whatever lies far below the city
 export function height(x, z, y) { if (y < -20 && under.h) return under.h(x, z); let h = ground(x, z); for (const d of decks) { const dx = x - d.x, dz = z - d.z, u = dx * d.c - dz * d.s, v = dx * d.s + dz * d.c; if (Math.abs(u) > d.hw || Math.abs(v) > d.hd) continue; const q = lerp(d.y0, d.y1, (v / d.hd + 1) / 2); if (q > h && q < y + .75) h = q; } return h; }
 
@@ -440,7 +441,7 @@ export function buildGround() {
   // sea walls and tetrapods
   const tp = new Geo(); tp.col('#a8a094').mat(.95); for (let i = 0; i < 4; i++) { const a = i * 2.1, v = i === 3 ? [0, 1, 0] : [Math.cos(a) * .94, -.33, Math.sin(a) * .94]; tp.rod([0, 0, 0], v.map(q => q * 1.25), .33, 6); } const spots = [], R = rng(41); for (let z = -300; z < 760; z += 1.25) for (let j = 0; j < 3; j++) spots.push([coast(z) - 1.4 - j * 1.5 - R(), -1.2 - j * .35, z + R()]); const geo = tp.build(), m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e4 = new THREE.Euler(), PER = 216; // in stretches of 90 m, so that only the ones in sight are drawn
   for (let a = 0; a < spots.length; a += PER) { const L = spots.slice(a, a + PER), tm = new THREE.InstancedMesh(geo, mats.solid, L.length); L.forEach((s, i) => { e4.set(R() * 6, R() * 6, R() * 6); tm.setMatrixAt(i, m4.compose(new THREE.Vector3(...s), q4.setFromEuler(e4), new THREE.Vector3(1, 1, 1).multiplyScalar(.9 + R() * .4))); }); tm.castShadow = tm.receiveShadow = true; tm.matrixAutoUpdate = false; tm.computeBoundingSphere(); tetra.push([tm, tm.boundingSphere.center.x, tm.boundingSphere.center.z]); city.add(tm); }
-  for (let z = -311; z < 800; z += 6) { const a = coast(z), b = coast(z + 6), k = new Kit((a + b) / 2, z + 3, Math.atan2(b - a, 6)); k.g.stone.col('#a79d8c', .7).mat(.95).box(.35, -2.6, 0, .75, 3.35, 6.1); } for (let z = 230; z < 860; z += 6) { const a = coastE(z), b = coastE(z + 6), k = new Kit((a + b) / 2, z + 3, Math.atan2(b - a, 6)); k.g.stone.col('#8d8678', .8).mat(.95).box(-.3, -2.6, 0, .7, 3.6, Math.hypot(6, b - a) + .1); }
+  for (let z = -311; z < 800; z += 6) { const a = coast(z), b = coast(z + 6); if (M.seaD((a + b) / 2, z + 3) < 3) continue; const k = new Kit((a + b) / 2, z + 3, Math.atan2(b - a, 6)); k.g.stone.col('#a79d8c', .7).mat(.95).box(.35, -2.6, 0, .75, 3.35, 6.1); } for (let z = 230; z < 860; z += 6) { const a = coastE(z), b = coastE(z + 6), k = new Kit((a + b) / 2, z + 3, Math.atan2(b - a, 6)); k.g.stone.col('#8d8678', .8).mat(.95).box(-.3, -2.6, 0, .7, 3.6, Math.hypot(6, b - a) + .1); }
 }
 function coastTex() { const n = 512, d = new Float32Array(n * 4); for (let i = 0; i < n; i++) { const z = i / (n - 1) * 1900 - 900; d[i * 4] = coast(z); d[i * 4 + 1] = M.isBeach(z) ? 1 : 0; } const t = new THREE.DataTexture(d, 1, n, THREE.RGBAFormat, THREE.FloatType); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; }
 
@@ -482,6 +483,7 @@ export function street(names) {
       for (let s = e.a.r + 8 + Rr() * 30; s < e.len - e.b.r - 10; s += 18 + Rr() * 50) { const u = (Rr() * 2 - 1) * (hw - 1.4), l = 1.5 + Rr() * 4, w = .9 + Rr() * 1.6, g = 14 + Rr() * 16 | 0; if (Rr() < .65) { band(e, s, s + l, u - w / 2 - .06, u + w / 2 + .06, [8, 8, 8], .75, .75, 1); band(e, s + .06, s + l - .06, u - w / 2, u + w / 2, [g, g, g + 1], .82, .82, 1); } else { const q = at(e, s), cx = q[0] - q[3] * u, cz = q[1] + q[2] * u; wear.T(cx, y + .004, cz).mat(.6, .5, 0, 1); wear.C = [78, 76, 72, 255]; wear.lathe(0, 0, [[.5, 0], [0, 0]], 14); wear.T(cx, y + .008, cz).mat(.45, .8, 0, 1); wear.C = [38, 36, 34, 255]; wear.lathe(0, 0, [[.36, 0], [0, 0]], 14); wear.T(); } } }
     const wm = new THREE.Mesh(wear.build(), patch(new THREE.MeshStandardMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), { key: 'wear', hole: 1, color: 'float wn=texture2D(uNoise,vWP.xz*.07).r*.6+texture2D(uNoise,vWP.xz*.63).g*.55; diffuseColor.a=vC.a*mix(smoothstep(.3,.8,wn),1.,vM.w)*(1.-uWx.x*.5);', emit: ' ', metal: 'vM.y*vM.w' })); wm.receiveShadow = true; wm.renderOrder = 1; city.add(wm);
   }
+  for (const L of [stalls, parked, crossings]) for (let i = L.length - 1; i >= 0; i--) if (M.seaD(L[i].x ?? L[i][0], L[i].z ?? L[i][1]) < 2.4) L.splice(i, 1);
   const m = new THREE.Mesh(paint.build(), patch(new THREE.MeshStandardMaterial({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), { key: 'paint', hole: 1, color: 'float wr=texture2D(uNoise,vWP.xz*.35).b; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.09,.088,.085),smoothstep(.5,.85,wr)*.7);', metal: '0.' })); m.receiveShadow = true; city.add(m);
 }
 function lampPost(x, z, yaw, md, w) {

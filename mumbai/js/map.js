@@ -55,12 +55,13 @@ for (const e of edges) for (let i = 1; i < e.pts.length; i++) {
   const [x0, z0] = e.pts[i - 1], [x1, z1] = e.pts[i], R = 34, g = { x0, z0, dx: x1 - x0, dz: z1 - z0, e }; g.l2 = g.dx * g.dx + g.dz * g.dz;
   for (let a = Math.floor((Math.min(x0, x1) - R) / CS); a <= Math.floor((Math.max(x0, x1) + R) / CS); a++) for (let b = Math.floor((Math.min(z0, z1) - R) / CS); b <= Math.floor((Math.max(z0, z1) + R) / CS); b++) { const k = key(a + 100, b + 100); segs.has(k) ? segs.get(k).push(g) : segs.set(k, [g]); }
 }
+export let LINK = null; // the Sea Link: kept out of the list of streets, so nothing that walks that list has to know about it
 rings.forEach((g, i) => { const e = { id: edges.length + i, hw: 15.5, sw: 3.6, w: 0, name: '', len: 0, pts: [] }; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) { const k = key(Math.floor(g.x / CS) + a + 100, Math.floor(g.z / CS) + b + 100), o = { x0: g.x, z0: g.z, dx: 0, dz: 0, l2: 1, e }; segs.has(k) ? segs.get(k).push(o) : segs.set(k, [o]); } });
 // each cell lists its pieces grouped by road, so the nearest piece of a road is known when the next road starts
 export function road(x, z, info) {
   const L = segs.get(key(Math.floor(x / CS) + 100, Math.floor(z / CS) + 100)); if (!L) return 30; let d1 = 30, d2 = 30, e1 = -1, cur = null, m = 1e12;
   for (let i = 0; i <= L.length; i++) { const g = i < L.length ? L[i] : null; if (!g || g.e !== cur) { if (cur) { const d = Math.sqrt(m) - cur.hw; if (d < d1) { d2 = d1; d1 = d; e1 = cur.id; } else if (d < d2) d2 = d; } if (!g) break; cur = g.e; m = 1e12; } let t = ((x - g.x0) * g.dx + (z - g.z0) * g.dz) / g.l2; t = t < 0 ? 0 : t > 1 ? 1 : t; const a = x - g.x0 - g.dx * t, b = z - g.z0 - g.dz * t, q = a * a + b * b; if (q < m) m = q; }
-  if (info) { info.e = e1 < 0 ? null : edges[e1] || { sw: 3.6, w: 0, len: 0 }; info.d2 = d2; }
+  if (info) { info.e = e1 < 0 ? null : e1 === 900 ? LINK : edges[e1] || { sw: 3.6, w: 0, len: 0 }; info.d2 = d2; }
   const k = 5, h = Math.max(k - Math.abs(d1 - d2), 0) / k; return d1 - h * h * k * .25;
 }
 // ---- potholes: at most one per 12 m cell, kept clear of junctions and cell edges
@@ -157,4 +158,21 @@ export const lots = [];
   // Dadar station came later: clear its plot, then fill the gaps left round it, so every other building stays where it was
   const cut = [{ ...place.dadar }, { x: 343, z: -130, hw: 12, hd: 92, r: 0 }].map(o => ({ ...o, c: corners(o) })); for (let i = lots.length - 1; i >= 0; i--) if (cut.some(c => sat(lots[i], c))) { all.splice(all.indexOf(lots[i]), 1); lots.splice(i, 1); } all.push(...cut);
   for (let n = 0; n < 900; n++) { const x = 226 + R() * 112, z = -232 + R() * 210, t = pick(R(), 'chawl', .4, 'old', .4, 'shopold', .2); if (road(x, z, info) < 5) continue; let [hw, hd, fl] = size(t); if (!add(t, x, z, -Q, hw, hd, fl)) add(t, x, z, -Q, hw * .66, hd * .66, Math.min(fl, 4)); }
+}
+// ---- the Bandra-Worli Sea Link: from Hill Road's end out over the bay in a wide bow, past Haji Ali, to Worli Sea Face
+export const seaY = u => { if (!LINK) return 0; const a = smooth(LINK.u0, LINK.u0 + 215, u), b = smooth(LINK.u1, LINK.u1 + 215, LINK.len - u); return 12.4 * Math.min(a, b) + 1.6 * smooth(330, 480, u) * smooth(330, 480, LINK.len - u); };
+const sg = new Map(), so = { u: 0, o: 0, x: 0, z: 0, dx: 0, dz: 1 };
+// where a point is on the bridge: u metres along, o metres right of the middle line; null when it is nowhere near. The answer is reused, so read it at once
+export function seaAt(x, z) { if (x > -228 || z < -350 || z > 34 || x < -660) return null; const L = sg.get(key(Math.floor(x / CS) + 100, Math.floor(z / CS) + 100)); if (!L) return null; let m = 900, g = null, T = 0; for (const q of L) { let t = ((x - q.x0) * q.dx + (z - q.z0) * q.dz) / q.l2; t = t < 0 ? 0 : t > 1 ? 1 : t; const a = x - q.x0 - q.dx * t, b = z - q.z0 - q.dz * t, d = a * a + b * b; if (d < m) { m = d; g = q; T = t; } } if (!g) return null; const l = Math.sqrt(g.l2); so.dx = g.dx / l; so.dz = g.dz / l; so.u = g.s + T * l; so.x = g.x0 + g.dx * T; so.z = g.z0 + g.dz * T; so.o = (z - g.z0) * so.dx - (x - g.x0) * so.dz; return so; }
+export const seaD = (x, z) => { const q = seaAt(x, z); return q ? Math.abs(q.o) - LINK.hw : 99; };
+export const onSea = (x, z) => { const q = seaAt(x, z); return !!q && Math.abs(q.o) < LINK.hw + 1.6 && q.u > LINK.u0 - 8 && q.u < LINK.len - LINK.u1 + 8; };
+{
+  const P = [N.J3, [-268, -263], [-300, -268], [-362, -290], [-442, -303], [-520, -294], [-580, -258], [-608, -205], [-610, -150], [-606, -100], [-578, -62], [-530, -48], [-462, -49], [-385, -50], [-318, -40], [-281, -13], N.W2], pts = [];
+  for (let i = 0; i < P.length - 1; i++) { const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || P[i + 1], n = Math.max(1, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 6)); for (let k = 0; k < n; k++) { const t = k / n, f = j => .5 * (2 * p1[j] + (p2[j] - p0[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t * t + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * t * t * t); pts.push([f(0), f(1)]); } } pts.push(N.W2);
+  const s = [0]; for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const len = s[s.length - 1]; let u0 = 0, u1 = 0; for (let i = 1; i < pts.length; i++) if (pts[i][0] < coast(pts[i][1])) { u0 = s[i] - 3; break; } for (let i = pts.length - 2; i > 0; i--) if (pts[i][0] < coast(pts[i][1])) { u1 = len - s[i] - 3; break; }
+  LINK = { id: 900, a: nodes.J3, b: nodes.W2, name: 'Bandra-Worli Sea Link', w: 18, hw: 9, sw: 1.2, pts, s, len, metro: false, sea: true, u0, u1, toll: 47 }; nodes.J3.e.push(LINK); nodes.W2.e.push(LINK);
+  const cutS = []; for (let i = 1; i < pts.length; i++) { const [x0, z0] = pts[i - 1], [x1, z1] = pts[i], R = 30, g = { x0, z0, dx: x1 - x0, dz: z1 - z0, e: LINK, s: s[i - 1] }; g.l2 = g.dx * g.dx + g.dz * g.dz; for (let a = Math.floor((Math.min(x0, x1) - R) / CS); a <= Math.floor((Math.max(x0, x1) + R) / CS); a++) for (let b = Math.floor((Math.min(z0, z1) - R) / CS); b <= Math.floor((Math.max(z0, z1) + R) / CS); b++) { const k = key(a + 100, b + 100); segs.has(k) ? segs.get(k).push(g) : segs.set(k, [g]); sg.has(k) ? sg.get(k).push(g) : sg.set(k, [g]); }
+    if (x1 > coast(z1) - 12) { const o = { x: (x0 + x1) / 2, z: (z0 + z1) / 2, hw: 12.6, hd: Math.sqrt(g.l2) / 2 + 1, r: Math.atan2(g.dx, g.dz) }; o.c = corners(o); cutS.push(o); } }
+  for (let i = lots.length - 1; i >= 0; i--) if (cutS.some(c => sat(lots[i], c))) lots.splice(i, 1);
+  for (let i = holes.length - 1; i >= 0; i--) if (seaD(holes[i].x, holes[i].z) < 1.5) { for (const [k, h] of hcell) if (h === holes[i]) hcell.delete(k); holes.splice(i, 1); }
 }

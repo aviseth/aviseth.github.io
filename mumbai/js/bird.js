@@ -25,7 +25,7 @@ function wing(C) { // one wing, spread along +x from the shoulder
 }
 const m = new THREE.Matrix4(), l = new THREE.Matrix4(), w = new THREE.Matrix4(), v = new THREE.Vector3(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), flip = new THREE.Vector3(-1, 1, 1), one = new THREE.Vector3(1, 1, 1);
 export class Flock {
-  constructor(scene, mat, n, crow) { const C = this.C = crow ? CROW : PIGEON, mk = (g, k) => { const o = new THREE.InstancedMesh(g, mat, k); o.frustumCulled = false; o.castShadow = true; o.receiveShadow = true; o.layers.set(1); o.count = 0; scene.add(o); return o; }; this.max = n; this.sit = mk(body(C, 1), n); this.sit.name = crow ? 'crow' : 'pigeon'; this.air = mk(body(C, 0), n); this.wing = mk(wing(C), n * 2); this.begin(); }
+  constructor(scene, mat, n, crow) { const C = this.C = crow?.body ? crow : crow ? CROW : PIGEON, mk = (g, k) => { const o = new THREE.InstancedMesh(g, mat, k); o.frustumCulled = false; o.castShadow = true; o.receiveShadow = true; o.layers.set(1); o.count = 0; scene.add(o); return o; }; this.max = n; this.sit = mk(body(C, 1), n); this.sit.name = crow ? 'crow' : 'pigeon'; this.air = mk(body(C, 0), n); this.wing = mk(wing(C), n * 2); this.begin(); }
   begin() { this.a = this.b = 0; }
   // fly 0..1: how far it has taken off; beat: phase of the wings; size a little different for each
   put(x, y, z, yaw, pitch, fly, beat, size = 1) {
