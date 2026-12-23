@@ -25,7 +25,7 @@ const LIST = [
   ['A slip that says “next date”', 'outside the High Court', { s: 'court', d: [2.4, -2] }],
   ['One lucky share certificate', 'in the shadow of the Stock Exchange', { s: 'bse', d: [-10, -4] }],
   ['A tiny bronze nobody catalogued', 'in the museum garden', { s: 'csmvs', d: [12, 6] }],
-  ['A silver teaspoon (return it later)', 'on the sea side of the Taj', { s: 'taj', d: [6, 12] }],
+  ['A silver teaspoon (return it later)', 'on the sea side of the grand old hotel', { s: 'taj', d: [6, 12] }],
   ['A marigold fallen from a garland', 'by the flower sellers at Siddhivinayak', { s: 'siddhi', d: [3, 7] }],
   ['A candle from the Bandra fair', 'on the way up to Mount Mary', { s: 'mary', d: [3, -5] }],
   ['A peacock feather', 'in the ISKCON garden', { p: 'iskcon', d: [22, 28] }],

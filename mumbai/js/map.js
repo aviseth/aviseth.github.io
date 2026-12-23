@@ -71,6 +71,7 @@ export const HC = 12, HW = 77, HH = 142, holes = [], hcell = new Map(), holeCell
 const curve = T => z => { if (z <= T[0][0]) return T[0][1]; for (let i = 1; i < T.length; i++) if (z < T[i][0]) { const t = (z - T[i - 1][0]) / (T[i][0] - T[i - 1][0]); return lerp(T[i - 1][1], T[i][1], t * t * (3 - 2 * t)); } return T[T.length - 1][1]; };
 export const coast = curve([[-800, -330], [-560, -322], [-400, -320], [-300, -308], [-240, -296], [-110, -273], [20, -277], [80, -274], [110, -263], [215, -215], [330, -198], [452, -210], [570, -239], [620, -262], [700, -240], [900, -205]]);
 export const coastE = curve([[60, 900], [120, 420], [250, 330], [400, 268], [500, 240], [600, 233], [900, 233]]);
+export const quay = z => Math.abs(z - 654) < 12 ? 9.6 : -.6; // how far past the sea wall one may walk: the terrace and steps behind the Gateway
 export const BEACH = 78, SEA = -1.75, isBeach = z => z < -312;
 export const RAIL = 366; // centre of the four tracks, north half only
 export const B = { x0: -430, x1: 412, z0: -690, z1: 745 };
@@ -105,8 +106,8 @@ townhall|Asiatic Library|Fort|192|364|26|18|-1
 bse|Stock Exchange Tower|Fort|112|416|14|14|0
 csmvs|CSMVS Museum|Kala Ghoda|110|524|27|22|-1
 regal|Regal Cinema|Colaba|96|631|16|14|2
-tajt|Taj Tower|Colaba|138|630|14|13|1
-taj|Taj Mahal Palace|Colaba|137|692|43|18|1
+tajt|Samudra Mahal Tower|Colaba|138|630|14|13|1
+taj|Samudra Mahal Palace|Colaba|137|692|43|18|1
 gateway|Gateway of India|Colaba|204|654|38|28|1`;
 export const places = PL.split('\n').map(l => { const [id, name, area, x, z, hw, hd, r] = l.split('|'); return { id, name, area, x: +x, z: +z, hw: +hw, hd: +hd, r: +r * Q }; });
 export const place = Object.fromEntries(places.map(p => [p.id, p]));
