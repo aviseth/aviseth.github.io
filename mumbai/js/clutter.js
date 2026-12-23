@@ -4,7 +4,7 @@
 import { THREE, Geo, patch, mix } from './core.js';
 import { cell } from './tex.js';
 import * as M from './map.js';
-import { chunk, city, mats, near, prop, solidBox, solidCirc, shopSpots, stalls, parked, crossings, lamps, pic } from './world.js';
+import { chunk, city, mats, near, prop, solidBox, solidCirc, shopSpots, stalls, parked, crossings, lamps, pic , clearings } from './world.js';
 import { spots } from './landmarks.js';
 const { rng, road, coast, coastE, edges, at, clamp, lerp } = M, PI = Math.PI, hy = Math.hypot, pk = (R, a) => a[R() * a.length | 0], L = n => n / 25.5;
 const CONC = L(3), TAR = L(4), PAVE = L(5), EARTH = L(6), SOIL = L(8), BARK = L(9), BRICK = L(11), TIN = L(12), PLANK = L(13), PLAS = L(1), SMOOTH = L(0);
@@ -88,7 +88,7 @@ export function clutter() {
   const R = rng(8119), keep = [...Object.values(spots), ...crossings.map(c => [c[0], c[1]])], D = new Geo(), n0 = { v: 0 };
   // places the game needs open: start points, shop doors, society gates, crossings and food carts
   const gates = new Map(), gk = (x, z) => (Math.floor(x / 12) + 100) * 1000 + Math.floor(z / 12) + 100, addG = (x, z, r) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const k = gk(x + i * 12, z + j * 12); gates.has(k) ? gates.get(k).push([x, z, r]) : gates.set(k, [[x, z, r]]); } };
-  for (const b of M.lots) { const u = b.hd, x = b.x + Math.sin(b.r) * u, z = b.z + Math.cos(b.r) * u; if (!['shopold', 'chawl', 'raj', 'hut'].includes(b.t)) addG(x, z, 3.1); } for (const s of stalls) addG(s.x, s.z, 3.4); for (const s of shopSpots) { const w = (s[3] || 3) / 2 - .45; for (let u = -w; u <= w + .01; u += Math.max(.5, w)) addG(s[0] + Math.cos(s[2]) * u, s[1] - Math.sin(s[2]) * u, 0); } for (const p of keep) addG(p[0], p[1], 5);
+  for (const b of M.lots) { const u = b.hd, x = b.x + Math.sin(b.r) * u, z = b.z + Math.cos(b.r) * u; if (!['shopold', 'chawl', 'raj', 'hut'].includes(b.t)) addG(x, z, 3.1); } for (const s of stalls) addG(s.x, s.z, 3.4); for (const s of shopSpots) { const w = (s[3] || 3) / 2 - .45; for (let u = -w; u <= w + .01; u += Math.max(.5, w)) addG(s[0] + Math.cos(s[2]) * u, s[1] - Math.sin(s[2]) * u, 0); } for (const p of keep) addG(p[0], p[1], 5); for (const c of clearings) addG(c[0], c[1], c[2]);
   for (const p of M.places) if (['dnnagar', 'azad'].includes(p.id)) addG(p.x, p.z, 6);
   const shut = (x, z, w, small) => { const L = gates.get(gk(x, z)); if (L) for (const [a, b, r] of L) if (hy(a - x, b - z) < (r ? r + w : small ? 0 : w + 1.1)) return true; return false; };
   // stains and chalk lie in one shared see-through sheet: C is colour with strength in alpha; `sharp` skips the blotchy mask

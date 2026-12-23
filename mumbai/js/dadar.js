@@ -13,7 +13,7 @@ export const STN = [{ id: 'station', name: 'Andheri', area: 'Andheri West', z: -
 const EDGE = 353, BR = -164.7; // platform edge, footbridge centre line
 export const onPlat = p => p.y > .6 && p.y < 4 && p.x > 332 && p.x < 354 ? STN.find(s => p.z > s.z0 - 1 && p.z < s.z1 + 1 && p.x > s.x0 - 1) : null;
 // how far east the player may stand: the platform edge, the footbridge, or the old wall
-export const limX = p => p.y > 5 && Math.abs(p.z - BR) < 2.4 ? 381.4 : onPlat(p) ? EDGE - .42 : 346;
+export const limX = p => p.y > 5 && (Math.abs(p.z - BR) < 2.4 || Math.abs(p.z + 447.6) < 2) ? 381.4 : onPlat(p) ? EDGE - .42 : 346;
 
 // ---- one shared canvas for every painted board of both railways
 export const SG = { w: 2048, h: 2048, x: 0, y: 0, row: 0, uv: {} }; let sgC;
@@ -41,7 +41,7 @@ const fanAt = [];
 function platform(s) {
   const { x0, z0, z1 } = s, X = EDGE, w = X - x0, R = rng(z0 * -1 | 0), dad = s.id === 'dadar', xm = x0 + w * .36, xc = X - 7.4; deck((x0 + X) / 2, (z0 + z1) / 2, w / 2, (z1 - z0) / 2, 0, PY);
   for (let z = z0; z < z1; z += 10) {
-    const k = new Kit(0, 0), g = k.g = chunk((x0 + X) / 2, z + 5), at = () => k.at(); at(); const zc = z + 5, gap = dad && z < -148 && z > -172, stair = dad && zc > -135 && zc < -121;
+    const k = new Kit(0, 0), g = k.g = chunk((x0 + X) / 2, z + 5), at = () => k.at(); at(); const zc = z + 5, gap = dad && z < -148 && z > -172, stair = dad ? zc > -135 && zc < -121 : zc === -420;
     FLO.T().col('#aaa59a').mat(.62).quad([x0, PY, z + 10], [X - .95, PY, z + 10], [X - .95, PY, z], [x0, PY, z], [0, z + 10, X - x0, z]); FLO.col('#cfcac0').mat(.55).quad([X - .62, PY, z + 10], [X, PY, z + 10], [X, PY, z], [X - .62, PY, z], [0, 0, .6, 10]); g.solid.col('#e8b51a').mat(.55).box(X - .785, PY - .05, zc, .33, .058, 10, 'dfb');
     g.wall.col('#b7ad9c', .95).mat(.95).quad([X, 0, z + 10], [X, 0, z], [X, PY, z], [X, PY, z + 10], [0, 0, 10, 1]); g.solid.col('#d9d2c0').mat(.7).box(X + .04, PY - .13, zc, .16, .13, 10, 'fb');
     for (let i = 0; i < 26; i++) { const a = X - .92 + R() * .28, b = z + R() * 10; g.det.solid.col('#caa018').mat(.6).cyl(a, PY + .006, b, .02, .012, 5); } // worn studs in the yellow line

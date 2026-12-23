@@ -37,11 +37,12 @@ import * as Bridge from './bridge.js';
 import * as Rage from './rage.js';
 import * as Radio from './radio.js';
 import * as Lane from './bandra.js';
+import * as Life from './sightlife.js';
 import * as Photo from './photo.js';
 import * as Phone from './phone.js';
 import * as Room from './room.js';
 import * as Story from './story.js';
-export const ROWS = 392; const $ = i => document.getElementById(i), hy = Math.hypot;
+export const ROWS = 440; const $ = i => document.getElementById(i), hy = Math.hypot;
 // what every activity gets: the player, the host's small api, people to cast, and ways to speak up
 export const X = { api: null, pl: null, low: false, t: 0, inside: false, used: 0, input: () => ({ x: 0, z: 0 }),
   // a person from the spare rows at the end of the crowd; they are drawn only by whoever asked for them
@@ -58,7 +59,7 @@ export const X = { api: null, pl: null, low: false, t: 0, inside: false, used: 0
   // who wants to know, and what just happened: X.on('hole', f), X.emit('hole', {...})
   ears: {}, on(k, f) { (X.ears[k] ||= []).push(f); }, emit(k, d = {}) { for (const f of X.ears[k] || []) { try { f(d, k); } catch (e) { console.error(e); } } for (const f of X.ears['*'] || []) f(d, k); },
   Purse, Wear, Fx, Sec, pick: a => a[Math.random() * a.length | 0] };
-const mods = [Photo, Phone, Story, Room, Lane, Apt, Do, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Chawl, Harbour, Plaza, Ghoda, Shops, Juhu, Talk, Star, Police, Desi, Bridge, Rage, Radio, Vig, Wear, Pass, Places, Brat, Rides]; export const Mods = { Lane, Ghoda, Apt, Brat, Vig, Talk, Star, Pass, Places, Chawl, Rides, Harbour, Juhu, Shops, Plaza, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Wear, Purse, Fx, Police, Desi, Radio, Rage, Bridge, Do, Photo, Phone, Room, Story };
+const mods = [Photo, Phone, Story, Room, Lane, Life, Apt, Do, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Chawl, Harbour, Plaza, Ghoda, Shops, Juhu, Talk, Star, Police, Desi, Bridge, Rage, Radio, Vig, Wear, Pass, Places, Brat, Rides]; export const Mods = { Lane, Life, Ghoda, Apt, Brat, Vig, Talk, Star, Pass, Places, Chawl, Rides, Harbour, Juhu, Shops, Plaza, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Wear, Purse, Fx, Police, Desi, Radio, Rage, Bridge, Do, Photo, Phone, Room, Story };
 export function init(api, low, input) {
   X.api = api; X.pl = api.pl; X.Fun_id = h32; X.low = low; X.input = input; X.actors = Vig.actors; Fx.init(low); for (const m of mods) m.init(X); X.causeway = Hag.spot?.(); X.Fest = Fest;
   S.extras.push((dt, t, pl, cam) => { for (const m of mods) m.draw?.(dt, t, pl, cam); });
