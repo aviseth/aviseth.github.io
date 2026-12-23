@@ -1,7 +1,7 @@
 // Playing together: everyone keeps a private city and shares only themselves and the vehicle they drive.
 // Three ways to reach each other, first one that works: the claude.ai room (people signed in and let in to the page),
 // browser to browser on an ordinary web address (no account, no server), and two tabs of one browser for testing.
-import * as M from './map.js';
+import { costume } from './people.js'; import * as M from './map.js';
 import * as D from './drive.js';
 import * as S from './sim.js';
 const { clamp, lerp } = M, hy = Math.hypot, rnd = a => a[Math.random() * a.length | 0], $ = i => document.getElementById(i);
@@ -35,7 +35,7 @@ const num = (v, a, b, d = 0) => Number.isFinite(v) ? clamp(v, a, b) : d, txt = (
 function got(link, g) {
   if (!g || typeof g !== 'object' || !Array.isArray(g.p) || !/^[a-z0-9]{4,12}$/.test(g.i || '') || g.i === me) return; const id = g.i; via.set(link, id); let p = peers.get(id); const now = performance.now() / 1000;
   if (!p) { if (peers.size >= ROWS) return; const used = new Set(guests.map(q => q.row)); let row = S.crowd.max - (host.rows | 0) - ROWS; while (used.has(row) && row < S.crowd.max) row++; p = { id, row, look: 1, x: num(g.p[0], -9e3, 9e3), y: num(g.p[1], -99, 200), z: num(g.p[2], -9e3, 9e3), yaw: 0, sp: 0, vx: 0, vz: 0, size: 1, wd: 1, ht: 1, hit: 0, down: 0, act: '', vis: 1, buf: [], net: 1, n: '', seen: now }; peers.set(id, p); guests.push(p); fresh.push(p); }
-  p.seen = now; if (g.q === p.q) return; p.q = g.q; if (g.n === mine.n && id < me) { mine.n = uniq(); draw(); } p.n = txt(g.n, 32) || 'Stranger'; const l = num(g.l, 0, 30) | 0; if (l !== p.l) { p.l = l; p.look = Math.min(l, S.crowd.J.length - 1); p.dress = 0; } if (!p.dress) { p.dress = 1; const c = Array.isArray(g.c) ? g.c.filter(s => /^#[0-9a-f]{6}$/i.test(s)).slice(0, 7) : []; if (c.length === 7) S.crowd.dress(p, c); }
+  p.seen = now; if (g.q === p.q) return; p.q = g.q; if (g.n === mine.n && id < me) { mine.n = uniq(); draw(); } p.n = txt(g.n, 32) || 'Stranger'; const l = num(g.l, 0, 30) | 0; if (l !== p.l) { p.l = l; p.look = Math.min(l, S.crowd.J.length - 1); p.dress = 0; } if (!p.dress) { p.dress = 1; const c = Array.isArray(g.c) ? g.c.filter(s => /^#[0-9a-f]{6}$/i.test(s)).slice(0, 7) : []; if (c.length === 7) S.crowd.dress(p, c); else costume(S.crowd, p, p.look); }
   p.buf.push([now, num(g.p[0], -9e3, 9e3), num(g.p[1], -99, 200), num(g.p[2], -9e3, 9e3), num(g.p[3], -99, 99), num(g.p[4], 0, 9), g.v ? g.v.slice(2, 8).map(v => num(v, -9e3, 9e3)) : null]); if (p.buf.length > 14) p.buf.shift();
   p.em = ACTS[num(g.a, 0, ACTS.length - 1) | 0] || ''; if (g.d && !p.dn) { p.downT = p.down = 3.2; p.hx = 0; p.hz = 1; } p.dn = g.d; p.follow = g.f; p.room = txt(g.r, 16); p.seat = Array.isArray(g.s) ? [String(g.s[0]), num(g.s[1], 0, 3) | 0] : null; p.done = g.w; p.ex = Array.isArray(g.x) ? g.x.slice(0, 16).map(v => num(v, -1e6, 1e6)) : null; p.to = M.place[g.t] ? g.t : null; p.gid = g.g?.id; p.u = Array.isArray(g.u) ? g.u.slice(0, 6).map(v => num(v, -1e5, 1e5)) : null;
   if (Array.isArray(g.m) && g.m[0] !== p.mq) { if (p.mq !== undefined || g.m[2] > Date.now() - 4000) { p.line = LINES[num(g.m[1], 0, LINES.length - 1) | 0]; p.lineT = 5; host.say({ who: p.n, s: p.line }); } p.mq = g.m[0]; }
@@ -53,7 +53,8 @@ export async function join(name = '') {
   if (!tr) { status = 'none'; draw(); return last; } status = 'on'; draw();
 }
 export function stop(why = 'off') { try { tr?.close(); } catch { } tr = null; status = why; for (const id of [...peers.keys()]) gone(id); alight(); stopGame(); draw(); }
-export const setup = h => { host = h; mine.l = h.pl.look; mine.c = h.clothes; tags = document.createElement('div'); tags.id = 'tags'; $('hud').prepend(tags); wire(); };
+const CAST = [1, 2, 3, 4, 5, 6, 7, 8, 12, 14, 15, 16, 17, 19, 20, 21]; // friends see each other as different people
+export const setup = h => { host = h; mine.l = CAST[Math.random() * CAST.length | 0]; mine.c = null; tags = document.createElement('div'); tags.id = 'tags'; $('hud').prepend(tags); wire(); };
 
 // ---- every frame: place the others a fifth of a second in the past, so movement stays smooth
 const ang = (a, b, t) => { const d = Math.atan2(Math.sin(b - a), Math.cos(b - a)); return a + d * t; }, SEATS = { auto: [[.24, .84, -.72], [-.24, .84, -.72]], two: [[0, .95, -.5]], bus: [[-.6, 1.2, 1], [.6, 1.2, 0], [-.6, 1.2, -1], [.6, 1.2, -2]], car: [[-.38, .5, -.05], [-.38, .52, -.85], [.38, .52, -.85]] };
@@ -101,7 +102,7 @@ let count = 9; function play(dt, pl) {
 export const target = () => game?.k === 'race' && !state.done ? M.place[game.to] : null;
 
 // ---- names above heads, and the panel
-const V = { x: 0, y: 0 }; function names() { const pl = host.pl; for (const p of peers.values()) { const o = p.car && !p.seat ? p.car : p, d = hy(o.x - pl.x, o.z - pl.z), on = d < 90 && p.room === (pl.room || '') && host.project(o.x, (o.y || 0) + (p.car ? p.car.K.h + .5 : 2.02), o.z, V); if (!on) { if (p.tag) p.tag.hidden = true; continue; } if (!p.tag) { p.tag = document.createElement('div'); p.tag.append(document.createElement('b'), document.createElement('span')); tags.append(p.tag); } const t = p.tag; t.hidden = false; const nm = p.n + (host.tag?.(p) || ''); if (t.firstChild.textContent !== nm) t.firstChild.textContent = nm; const l = p.lineT > 0 ? p.line : ''; if (t.lastChild.textContent !== l) t.lastChild.textContent = l; t.style.transform = `translate(${V.x.toFixed(1)}px,${V.y.toFixed(1)}px) translate(-50%,-100%) scale(${clamp(1.25 - d / 80, .62, 1).toFixed(2)})`; t.style.opacity = clamp(1.4 - d / 80, 0, 1).toFixed(2); t.classList.toggle('it', game?.it === p.id); } }
+const V = { x: 0, y: 0 }; function names() { const pl = host.pl, used = []; for (const p of peers.values()) { const o = p.car && !p.seat ? p.car : p, d = hy(o.x - pl.x, o.z - pl.z), on = d < 90 && p.room === (pl.room || '') && host.project(o.x, (o.y || 0) + (p.car ? p.car.K.h + .5 : 2.02), o.z, V); if (!on) { if (p.tag) p.tag.hidden = true; continue; } if (!p.tag) { p.tag = document.createElement('div'); p.tag.append(document.createElement('b'), document.createElement('span')); tags.append(p.tag); } const t = p.tag; t.hidden = false; const nm = p.n + (host.tag?.(p) || ''); if (t.firstChild.textContent !== nm) t.firstChild.textContent = nm; const l = p.lineT > 0 ? p.line : ''; if (t.lastChild.textContent !== l) t.lastChild.textContent = l; { let k = 0; while (k < 6 && used.some(u => Math.abs(u[0] - V.x) < 150 && Math.abs(u[1] - V.y) < 17)) { V.y -= 18; k++; } used.push([V.x, V.y]); } t.style.transform = `translate(${V.x.toFixed(1)}px,${V.y.toFixed(1)}px) translate(-50%,-100%) scale(${clamp(1.25 - d / 80, .62, 1).toFixed(2)})`; t.style.opacity = clamp(1.4 - d / 80, 0, 1).toFixed(2); t.classList.toggle('it', game?.it === p.id); } }
 let tT = 0; export const toast = s => { const e = $('toast'); if (!e) return; e.textContent = s; e.style.opacity = 1; clearTimeout(tT); tT = setTimeout(() => e.style.opacity = 0, 3800); };
 export function panel(on = !UI) { UI = on; $('pals').hidden = !on; if (on) { document.exitPointerLock?.(); draw(); } }
 function draw() {

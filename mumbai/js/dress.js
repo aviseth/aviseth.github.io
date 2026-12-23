@@ -37,7 +37,7 @@ export function init(scene, cr, row) {
   for (let i = 0; i < 2; i++) { const P = []; for (let k = 0; k < 16; k++) { const p = person(crowd, row + i * 16 + k, pk(k > 12 ? [1, 2, 3, 8] : [1, 2, 7, 5, 9, 2, 3, 4, 6, 8])); p.act = 'sit2'; P.push(p); } sets.push({ c: null, P }); }
 }
 // a delivery rider wears the company's colour and carries nobody
-export function deliver(c, look) { c.pill = c.kid = null; c.rider.deliv = 1; costume(crowd, c.rider, 1, ['#8a5a3c', '#0f8a5f', '#23262b', '', '#e8e8e4', '#0f8a5f']); }
+export function deliver(c, look) { c.pill = c.kid = null; c.rider.deliv = 1; costume(crowd, c.rider, 1, ['#ece2d8', '#0f8a5f', '#23262b', '', '#e8e8e4', '#0f8a5f']); }
 const pick = c => { const id = c.K.id, d = {}; if (id === 'taxi') { d.g = R() < .38 && 'gT'; d.b = R() < .3 && pk(['bA', 'bB']); d.l = R() < .5 && [.36, .47, 2.05]; } else if (id === 'taxi2') { d.g = R() < .4 && 'gV'; d.l = R() < .5 && [.33, .52, 1.66]; } else if (id === 'auto') { d.g = R() < .34 && 'gA'; d.l = R() < .5 && [.13, .62, 1.1]; d.s = []; const u = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => R() - .5), n = R() * 4 | 0; [[-.31, 1.13, -1.236], [.31, 1.13, -1.236], [0, .74, -1.262]].slice(0, n).forEach((p, i) => d.s.push([...p, [u[i] % 4 / 4, (u[i] >> 2) / 8, .25, .125]])); } else if (id === 'tempo') { const i = R() * 4 | 0; d.s = [[0, 1.27, -2.672, [i % 2 / 2, .25 + (i >> 1) / 4, .5, .25]]]; } return d; };
 export function begin() { for (const k in IM) IM[k].count = 0; bus.length = 0; }
 export function ride(c, M, D, y) {

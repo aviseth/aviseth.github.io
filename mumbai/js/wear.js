@@ -39,7 +39,7 @@ export function giveShirt(i) { shirts.add(i); shirtI = i; dress(); }
 const stains = {}; export function tint(key, c, k) { if (k > .01) stains[key] = { c, k }; else if (stains[key]) delete stains[key]; else return; dress(); }
 const tc = new THREE.Color(), t2 = new THREE.Color(); let d0 = null; function dress() { const p = X.pl; d0 ||= dyes(p); redye(p, d0); const any = Object.keys(stains).length; if (shirtI || any) { tc.set(SHIRTS[shirtI][1]); const top = [tc.r, tc.g, tc.b], bot = [.2, .28, .42], skin = [d0[0], d0[1], d0[2]]; for (const key in stains) { const st = stains[key]; for (const [c, w] of [[top, .85], [bot, .55], [skin, .3]]) for (let j = 0; j < 3; j++) c[j] += (st.c[j] - c[j]) * st.k * w; } dye(p, 1, ...top, 1); if (any) { dye(p, 2, ...bot, .8); dye(p, 0, ...skin, 1); } } }
 export const mask = () => ITEMS.reduce((m, it, i) => m | (on[it.slot] === it.id ? 1 << i : 0), 0), shirt = () => shirtI;
-export function peers(L) { wearers = L; for (const p of L) { const s = p.ex ? p.ex[2] | 0 : 0; if (p.ws !== s && SHIRTS[s] && p.dress) { p.ws = s; if (s) { tc.set(SHIRTS[s][1]); dye(p, 1, tc.r, tc.g, tc.b, 1); } } } }
+export function peers(L) { wearers = L; for (const p of L) { const s = p.ex ? p.ex[2] | 0 : 0; if ((p.ws | 0) !== s && SHIRTS[s] && p.dress) { p.ws = s; if (s) { tc.set(SHIRTS[s][1]); dye(p, 1, tc.r, tc.g, tc.b, 1); } } } }
 export function init(x) {
   X = x; const J = S.crowd.J[0], B = S.crowd.bind(X.pl), ry = B[4][1] / J[2][1], rx = B[7][0] / J[3][0], un = i => new THREE.Vector3(B[i][0] / rx, B[i][1] / ry, B[i][2] / rx), head = un(5), wr = un(9), el = un(8), ax = wr.clone().sub(el).normalize();
   for (const it of ITEMS) { const g = new Geo(); g.T(); it.make(g, it.wrist ? [0, 0, 0] : null); const geo = g.build();
