@@ -21,6 +21,8 @@ import * as Pass from './passport.js';
 import * as Shops from './shops.js';
 import * as Juhu from './juhu.js';
 import * as Harbour from './harbour.js';
+import * as Chawl from './chawl.js';
+import * as Rides from './rides.js';
 export const ROWS = 210; const $ = i => document.getElementById(i), hy = Math.hypot;
 // what every activity gets: the player, the host's small api, people to cast, and ways to speak up
 export const X = { api: null, pl: null, low: false, t: 0, inside: false, used: 0, input: () => ({ x: 0, z: 0 }),
@@ -36,14 +38,14 @@ export const X = { api: null, pl: null, low: false, t: 0, inside: false, used: 0
   face(p, x, z, dt, k = 6) { const y = Math.atan2(x - p.x, z - p.z) - p.yaw; p.yaw += Math.atan2(Math.sin(y), Math.cos(y)) * Math.min(1, dt * k); },
   clear(x, z, r = .6, y = .3) { const q = { x, z }; W.collide(q, r, y); return hy(q.x - x, q.z - z) < .01; },
   Purse, Wear, Fx, Sec, pick: a => a[Math.random() * a.length | 0] };
-const mods = [Hag, Kite, Fest, Shoot, Street, Cop, Sec, Harbour, Plaza, Shops, Juhu, Wear, Pass]; export const Mods = { Pass, Harbour, Juhu, Shops, Plaza, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Wear, Purse, Fx };
+const mods = [Hag, Kite, Fest, Shoot, Street, Cop, Sec, Chawl, Harbour, Plaza, Shops, Juhu, Wear, Pass, Rides]; export const Mods = { Pass, Chawl, Rides, Harbour, Juhu, Shops, Plaza, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Wear, Purse, Fx };
 export function init(api, low, input) {
   X.api = api; X.pl = api.pl; X.Fun_id = h32; X.low = low; X.input = input; Fx.init(low); for (const m of mods) m.init(X); X.causeway = Hag.spot?.();
   S.extras.push((dt, t, pl, cam) => { for (const m of mods) m.draw?.(dt, t, pl, cam); });
   const b = $('b-fun'); if (b) b.onclick = e => { menu(); e.currentTarget.blur(); };
 }
 export function find(pl) { if (pl.dead || pl.down > 0) return null; for (const m of mods) { const r = m.find?.(pl); if (r) return r; } return null; }
-export function step(dt, t, pl, inside) { X.t = t; X.inside = inside; X.night = U.uNight.value; for (const m of mods) m.step?.(dt, t, pl, inside); posed(pl, t); Fx.step(dt); }
+export function step(dt, t, pl, inside) { X.t = t; X.inside = inside; X.night = U.uNight.value; for (const m of mods) m.step?.(dt, t, pl, inside); Chawl.tick(dt, t, pl, inside); posed(pl, t); Fx.step(dt); }
 export const map = x => Sec.map(x);
 // the little menu behind the Things to do button
 export function menu() {
