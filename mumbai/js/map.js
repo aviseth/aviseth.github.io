@@ -56,11 +56,10 @@ for (const e of edges) for (let i = 1; i < e.pts.length; i++) {
   for (let a = Math.floor((Math.min(x0, x1) - R) / CS); a <= Math.floor((Math.max(x0, x1) + R) / CS); a++) for (let b = Math.floor((Math.min(z0, z1) - R) / CS); b <= Math.floor((Math.max(z0, z1) + R) / CS); b++) { const k = key(a + 100, b + 100); segs.has(k) ? segs.get(k).push(g) : segs.set(k, [g]); }
 }
 rings.forEach((g, i) => { const e = { id: edges.length + i, hw: 15.5, sw: 3.6, w: 0, name: '', len: 0, pts: [] }; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) { const k = key(Math.floor(g.x / CS) + a + 100, Math.floor(g.z / CS) + b + 100), o = { x0: g.x, z0: g.z, dx: 0, dz: 0, l2: 1, e }; segs.has(k) ? segs.get(k).push(o) : segs.set(k, [o]); } });
-const best = new Float32Array(edges.length + rings.length), seen = [];
+// each cell lists its pieces grouped by road, so the nearest piece of a road is known when the next road starts
 export function road(x, z, info) {
-  const L = segs.get(key(Math.floor(x / CS) + 100, Math.floor(z / CS) + 100)); if (!L) return 30;
-  seen.length = 0; for (const g of L) { const t = clamp(((x - g.x0) * g.dx + (z - g.z0) * g.dz) / g.l2, 0, 1), d = Math.hypot(x - g.x0 - g.dx * t, z - g.z0 - g.dz * t) - g.e.hw, i = g.e.id; if (!seen.includes(i)) { seen.push(i); best[i] = d; } else if (d < best[i]) best[i] = d; }
-  let d1 = 30, d2 = 30, e1 = -1; for (const i of seen) { const d = best[i]; if (d < d1) { d2 = d1; d1 = d; e1 = i; } else if (d < d2) d2 = d; }
+  const L = segs.get(key(Math.floor(x / CS) + 100, Math.floor(z / CS) + 100)); if (!L) return 30; let d1 = 30, d2 = 30, e1 = -1, cur = null, m = 1e12;
+  for (let i = 0; i <= L.length; i++) { const g = i < L.length ? L[i] : null; if (!g || g.e !== cur) { if (cur) { const d = Math.sqrt(m) - cur.hw; if (d < d1) { d2 = d1; d1 = d; e1 = cur.id; } else if (d < d2) d2 = d; } if (!g) break; cur = g.e; m = 1e12; } let t = ((x - g.x0) * g.dx + (z - g.z0) * g.dz) / g.l2; t = t < 0 ? 0 : t > 1 ? 1 : t; const a = x - g.x0 - g.dx * t, b = z - g.z0 - g.dz * t, q = a * a + b * b; if (q < m) m = q; }
   if (info) { info.e = e1 < 0 ? null : edges[e1] || { sw: 3.6, w: 0, len: 0 }; info.d2 = d2; }
   const k = 5, h = Math.max(k - Math.abs(d1 - d2), 0) / k; return d1 - h * h * k * .25;
 }

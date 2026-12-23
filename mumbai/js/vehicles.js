@@ -5,7 +5,7 @@ import { info } from './fleet.js';
 const GL = g => g.col('#26323a').mat(.04, .62), BLK = g => g.col('#17181a').mat(.75);
 // f model | l half length, w half width without mirrors, h height | v cruising speed | driver: seat height, so forward, sx to the left, grip [height, forward, half width] and foot [height, forward, half width]
 // seats: passengers as [side, height, forward], driver left out. India drives on the left, so drivers sit on the right (negative x)
-const BLACK = [.075, .075, .08], YELLOW = [.95, .66, .05], RED = [.72, .055, .045], TWO = { seats: [[0, .83, -.5]] };
+const BLACK = [.06, .06, .066], YELLOW = [1, .75, .03], RED = [.72, .055, .045], TWO = { seats: [[0, .83, -.5]] };
 const T = {
   auto: { f: 'auto', l: 1.29, w: .64, h: 1.73, v: 8, seat: .7, so: .17, sx: 0, grip: [.8, .7, .22], foot: [[.36, .62, .14]], seats: [[.23, .7, -.5], [-.23, .7, -.5]], act: 'drive', trade: 1, col: BLACK, col2: YELLOW },
   taxi: { f: 'taxi', l: 2.04, w: .8, h: 1.45, v: 9, seat: .42, so: .03, sx: -.325, grip: [.87, .33, .17], foot: [[.33, .80, .1]], seats: [[.325, .42, .02], [-.33, .42, -.74], [.33, .42, -.74]], act: 'drive', trade: 1, col: BLACK, col2: YELLOW },
