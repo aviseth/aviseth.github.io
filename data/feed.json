@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T09:57:41.863Z",
+  "generatedAt": "2026-12-23T10:12:59.666Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -901,7 +901,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4609,
+        "repoStars": 4611,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
