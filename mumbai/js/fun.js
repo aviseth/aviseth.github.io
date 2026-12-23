@@ -1,0 +1,55 @@
+// Things to do: one doorway for the main loop into the stalls, kites, festivals, film shoot, street life, traffic police and secrets.
+import { U } from './core.js';
+import * as S from './sim.js';
+import * as W from './world.js';
+import * as A from './sound.js';
+import { person, animate, costume } from './people.js';
+import { run as posed } from './moves.js';
+import { EXTRA } from './dadar.js';
+import * as Fx from './fx.js';
+import * as Purse from './purse.js';
+import * as Wear from './wear.js';
+import * as Hag from './haggle.js';
+import * as Kite from './kites.js';
+import * as Fest from './festival.js';
+import * as Shoot from './shoot.js';
+import * as Street from './street.js';
+import * as Cop from './challan.js';
+import * as Sec from './secrets.js';
+import * as Plaza from './plaza.js';
+export const ROWS = 144; const $ = i => document.getElementById(i), hy = Math.hypot;
+// what every activity gets: the player, the host's small api, people to cast, and ways to speak up
+export const X = { api: null, pl: null, low: false, t: 0, inside: false, used: 0, input: () => ({ x: 0, z: 0 }),
+  // a person from the spare rows at the end of the crowd; they are drawn only by whoever asked for them
+  cast(look, cols) { if (X.used >= ROWS) return null; const p = person(S.crowd, S.crowd.max - EXTRA - ROWS + X.used++, look); Object.assign(p, { y: .15, act: '', vis: 1, mine: 1, _cast: 1 }); if (cols) S.crowd.dress(p, cols); return p; },
+  dress(p, look, cols) { costume(S.crowd, p, look, cols); },
+  show(p, cam, dt, t) { const D = hy(p.x - cam.position.x, p.z - cam.position.z); if (D > 150) return D; posed(p, t); animate(S.crowd, p, dt, t); S.crowd.draw(p, D * cam.fov / 60); return D; },
+  toast(s, ms = 4200) { const e = $('toast'); if (!e) return; e.textContent = s; e.style.opacity = 1; clearTimeout(X.tT); X.tT = setTimeout(() => e.style.opacity = 0, ms); },
+  shout(s, ms = 2600) { const e = $('shout'); if (!e) return; e.textContent = s; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); e.hidden = false; clearTimeout(X.sT); X.sT = setTimeout(() => e.hidden = true, ms); },
+  banner(s) { const e = $('fun'); if (!e) return; if (!s) { if (!e.hidden) e.hidden = true; return; } if (e.hidden) e.hidden = false; if (e.textContent !== s) e.textContent = s; },
+  sfx(e, v = 1) { X.api.sfx(e, v); }, say(who, s, t) { X.api.say({ who, s }, t); }, near: (o, r) => hy(o.x - X.pl.x, o.z - X.pl.z) < r,
+  walk(p, x, z, v, dt) { const a = x - p.x, b = z - p.z, d = hy(a, b), s = Math.min(v, d * 3); if (d > .08) { p.x += a / d * s * dt; p.z += b / d * s * dt; const y = Math.atan2(a, b) - p.yaw; p.yaw += Math.atan2(Math.sin(y), Math.cos(y)) * Math.min(1, dt * 8); } p.sp += ((d > .08 ? s : 0) - p.sp) * Math.min(1, dt * 7); return d; },
+  face(p, x, z, dt, k = 6) { const y = Math.atan2(x - p.x, z - p.z) - p.yaw; p.yaw += Math.atan2(Math.sin(y), Math.cos(y)) * Math.min(1, dt * k); },
+  clear(x, z, r = .6, y = .3) { const q = { x, z }; W.collide(q, r, y); return hy(q.x - x, q.z - z) < .01; },
+  Purse, Wear, Fx, Sec, pick: a => a[Math.random() * a.length | 0] };
+const mods = [Hag, Kite, Fest, Shoot, Street, Cop, Sec, Plaza, Wear]; export const Mods = { Plaza, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Wear, Purse, Fx };
+export function init(api, low, input) {
+  X.api = api; X.pl = api.pl; X.Fun_id = h32; X.low = low; X.input = input; Fx.init(low); for (const m of mods) m.init(X);
+  S.extras.push((dt, t, pl, cam) => { for (const m of mods) m.draw?.(dt, t, pl, cam); });
+  const b = $('b-fun'); if (b) b.onclick = e => { menu(); e.currentTarget.blur(); };
+}
+export function find(pl) { if (pl.dead || pl.down > 0) return null; for (const m of mods) { const r = m.find?.(pl); if (r) return r; } return null; }
+export function step(dt, t, pl, inside) { X.t = t; X.inside = inside; X.night = U.uNight.value; for (const m of mods) m.step?.(dt, t, pl, inside); posed(pl, t); Fx.step(dt); }
+export const map = x => Sec.map(x);
+// the little menu behind the Things to do button
+export function menu() {
+  if (X.api.busy()) return; const f = Fest.now(); X.api.ask('Things to do', ['Festivals' + (f ? ': ' + f : ''), 'Wardrobe', `Secrets, ${Sec.count()} of ${Sec.TOTAL}`, 'Where is everything?', 'Never mind'], i => {
+    if (i === 0) Fest.menu(); else if (i === 1) Wear.menu(); else if (i === 2) { Purse.peek(); X.toast(Sec.count() ? `${Sec.count()} of ${Sec.TOTAL} found. Open the map: the circles are where to look next.` : 'Thirty small Mumbai things are hidden around the city. Open the map for hints.', 6000); }
+    else if (i === 3) X.api.ask('Take me to', ['Colaba Causeway stalls', 'A kite terrace', 'The film shoot', 'Never mind'], j => { const q = [Hag.spot, Kite.spot, Shoot.spot][j]?.(); if (q) X.api.dip(() => X.api.put(q[0], .15, q[1], q[2])); }); });
+}
+// ---- online: a few small absolute numbers a player, and what the others sent
+const h32 = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; return h; };
+export const idOf = h32;
+export function share() { const k = Kite.share(); return [Sec.count(), Wear.mask(), Wear.shirt(), Fest.id(), ...k]; }
+export function peers(list, me) { X.me = h32(me); Wear.peers(list); Kite.peers(list.filter(p => !p.hide), X.me); Fest.peer(list); }
+export const tag = p => (p.ex?.[0] | 0) > 0 ? ` ★${p.ex[0] | 0}` : '';
