@@ -39,6 +39,8 @@ import * as Radio from './radio.js';
 import * as Lane from './bandra.js';
 import * as Photo from './photo.js';
 import * as Phone from './phone.js';
+import * as Room from './room.js';
+import * as Story from './story.js';
 export const ROWS = 392; const $ = i => document.getElementById(i), hy = Math.hypot;
 // what every activity gets: the player, the host's small api, people to cast, and ways to speak up
 export const X = { api: null, pl: null, low: false, t: 0, inside: false, used: 0, input: () => ({ x: 0, z: 0 }),
@@ -56,7 +58,7 @@ export const X = { api: null, pl: null, low: false, t: 0, inside: false, used: 0
   // who wants to know, and what just happened: X.on('hole', f), X.emit('hole', {...})
   ears: {}, on(k, f) { (X.ears[k] ||= []).push(f); }, emit(k, d = {}) { for (const f of X.ears[k] || []) { try { f(d, k); } catch (e) { console.error(e); } } for (const f of X.ears['*'] || []) f(d, k); },
   Purse, Wear, Fx, Sec, pick: a => a[Math.random() * a.length | 0] };
-const mods = [Photo, Phone, Lane, Apt, Do, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Chawl, Harbour, Plaza, Ghoda, Shops, Juhu, Talk, Star, Police, Desi, Bridge, Rage, Radio, Vig, Wear, Pass, Places, Brat, Rides]; export const Mods = { Lane, Ghoda, Apt, Brat, Vig, Talk, Star, Pass, Places, Chawl, Rides, Harbour, Juhu, Shops, Plaza, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Wear, Purse, Fx, Police, Desi, Radio, Rage, Bridge, Do, Photo, Phone };
+const mods = [Photo, Phone, Story, Room, Lane, Apt, Do, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Chawl, Harbour, Plaza, Ghoda, Shops, Juhu, Talk, Star, Police, Desi, Bridge, Rage, Radio, Vig, Wear, Pass, Places, Brat, Rides]; export const Mods = { Lane, Ghoda, Apt, Brat, Vig, Talk, Star, Pass, Places, Chawl, Rides, Harbour, Juhu, Shops, Plaza, Hag, Kite, Fest, Shoot, Street, Cop, Sec, Wear, Purse, Fx, Police, Desi, Radio, Rage, Bridge, Do, Photo, Phone, Room, Story };
 export function init(api, low, input) {
   X.api = api; X.pl = api.pl; X.Fun_id = h32; X.low = low; X.input = input; X.actors = Vig.actors; Fx.init(low); for (const m of mods) m.init(X); X.causeway = Hag.spot?.(); X.Fest = Fest;
   S.extras.push((dt, t, pl, cam) => { for (const m of mods) m.draw?.(dt, t, pl, cam); });
@@ -67,9 +69,9 @@ let rh = 0; export function step(dt, t, pl, inside) { X.t = t; X.inside = inside
 export const map = x => { Sec.map(x); Police.map(x); Phone.map(x); }, mini = x => { Police.mini(x); Phone.mini(x); }, still = dt => Photo.still(dt), camera = (c, y, p) => Photo.camera(c, y, p), after = cv => Photo.after(cv), moves = () => Desi.menu(), hear = (e, pl) => Talk.hear(e, pl);
 // the little menu behind the Things to do button
 export function menu() {
-  if (X.api.busy()) return; const f = Fest.now(); X.api.ask('Things to do', ['What can I do here?', `Passport, ${Pass.count()} of ${Pass.TOTAL} stamps`, 'Festivals' + (f ? ': ' + f : ''), 'Wardrobe', `Secrets, ${Sec.count()} of ${Sec.TOTAL}`, 'Where is everything?', X.api.flow() ? 'Time flows. Hold it still' : 'Time stands still. Let it flow', 'Never mind'], i => {
+  if (X.api.busy()) return; const f = Fest.now(); X.api.ask('Things to do', ['What can I do here?', `Passport, ${Pass.count()} of ${Pass.TOTAL} stamps`, 'Festivals' + (f ? ': ' + f : ''), 'Wardrobe', `Secrets, ${Sec.count()} of ${Sec.TOTAL}`, 'Where is everything?', X.api.flow() ? 'Time flows. Hold it still' : 'Time stands still. Let it flow', Story.label(), 'Never mind'], i => {
     if (i === 0) return X.guide?.(); i--; if (i-- === 0) Pass.show(true); else if (i === 0) Fest.menu(); else if (i === 1) Wear.menu(); else if (i === 2) { Purse.peek(); X.toast(Sec.count() ? `${Sec.count()} of ${Sec.TOTAL} found. Open the map: the circles are where to look next.` : 'Thirty small Mumbai things are hidden around the city. Open the map for hints.', 6000); }
-    else if (i === 3) X.api.ask('Take me to', ['Colaba Causeway stalls', 'A kite terrace', 'The film shoot', 'Never mind'], j => { const q = [Hag.spot, Kite.spot, Shoot.spot][j]?.(); if (q) X.api.dip(() => { X.api.out(); X.api.put(q[0], .15, q[1], q[2]); }); }); else if (i === 4) { const v = X.api.flow(!X.api.flow()); X.toast(v ? 'The day goes by again: about twenty-four minutes from dawn to dawn. T still jumps ahead.' : 'The sun stays where it is. T still jumps ahead.', 5200); } });
+    else if (i === 3) X.api.ask('Take me to', ['Colaba Causeway stalls', 'A kite terrace', 'The film shoot', 'Never mind'], j => { const q = [Hag.spot, Kite.spot, Shoot.spot][j]?.(); if (q) X.api.dip(() => { X.api.out(); X.api.put(q[0], .15, q[1], q[2]); }); }); else if (i === 4) { const v = X.api.flow(!X.api.flow()); X.toast(v ? 'The day goes by again: about twenty-four minutes from dawn to dawn. T still jumps ahead.' : 'The sun stays where it is. T still jumps ahead.', 5200); } else if (i === 5) Story.menu(); });
 }
 // ---- online: a few small absolute numbers a player, and what the others sent
 const h32 = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; return h; };
