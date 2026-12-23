@@ -62,7 +62,7 @@ export const map = x => { Sec.map(x); Police.map(x); }, mini = x => Police.mini(
 export function menu() {
   if (X.api.busy()) return; const f = Fest.now(); X.api.ask('Things to do', ['What can I do here?', `Passport, ${Pass.count()} of ${Pass.TOTAL} stamps`, 'Festivals' + (f ? ': ' + f : ''), 'Wardrobe', `Secrets, ${Sec.count()} of ${Sec.TOTAL}`, 'Where is everything?', 'Never mind'], i => {
     if (i === 0) return X.guide?.(); i--; if (i-- === 0) Pass.show(true); else if (i === 0) Fest.menu(); else if (i === 1) Wear.menu(); else if (i === 2) { Purse.peek(); X.toast(Sec.count() ? `${Sec.count()} of ${Sec.TOTAL} found. Open the map: the circles are where to look next.` : 'Thirty small Mumbai things are hidden around the city. Open the map for hints.', 6000); }
-    else if (i === 3) X.api.ask('Take me to', ['Colaba Causeway stalls', 'A kite terrace', 'The film shoot', 'Never mind'], j => { const q = [Hag.spot, Kite.spot, Shoot.spot][j]?.(); if (q) X.api.dip(() => X.api.put(q[0], .15, q[1], q[2])); }); });
+    else if (i === 3) X.api.ask('Take me to', ['Colaba Causeway stalls', 'A kite terrace', 'The film shoot', 'Never mind'], j => { const q = [Hag.spot, Kite.spot, Shoot.spot][j]?.(); if (q) X.api.dip(() => { X.api.out(); X.api.put(q[0], .15, q[1], q[2]); }); }); });
 }
 // ---- online: a few small absolute numbers a player, and what the others sent
 const h32 = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; return h; };
