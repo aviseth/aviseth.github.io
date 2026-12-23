@@ -1,5 +1,5 @@
 // Street life: crows with an eye on your vada pav, cows that stroll into the traffic, and monsoon waves over the sea wall.
-import { THREE, Geo } from './core.js';
+import { THREE, Geo } from './core.js'; import { Flock } from './bird.js';
 import * as M from './map.js';
 import * as W from './world.js';
 import * as S from './sim.js';
@@ -10,10 +10,7 @@ const hy = Math.hypot, { clamp, lerp } = M, rn = (a, b) => a + Math.random() * (
 let X, body, wing, bun, crows = [], idleT = 0, thief = null, cawT = 4; const m4 = new THREE.Matrix4(), mw = new THREE.Matrix4(), ml = new THREE.Matrix4(), v3 = new THREE.Vector3(), eu = new THREE.Euler(), qt = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
 let cows = null, cowT = 8, herd = [], waveT = 6, waves = [], soak = 0;
 export function init(x) {
-  X = x; const g = new Geo(); g.T(); const el = (z, y, a, b) => Array.from({ length: 10 }, (_, i) => [Math.cos(i * .628) * a, y + Math.sin(i * .628) * b, z]);
-  g.col('#15161a').mat(.55).loft([el(-.2, .1, .012, .01), el(-.12, .1, .035, .03), el(0, .1, .06, .055), el(.1, .12, .05, .05), el(.15, .15, .036, .038), el(.2, .16, .03, .032), el(.235, .155, .012, .012)], true, true); g.col('#3a3c42').mat(.6).loft([el(.02, .11, .058, .05), el(.12, .135, .045, .044)], true, false); g.col('#0c0c0e').mat(.4).loft([el(.225, .155, .012, .012), el(.27, .147, .008, .008), el(.3, .14, .002, .002)], true, true); g.quad([-.03, .1, -.16], [.03, .1, -.16], [.045, .095, -.3], [-.045, .095, -.3]).quad([.03, .099, -.16], [-.03, .099, -.16], [-.045, .094, -.3], [.045, .094, -.3]); for (const s of [-1, 1]) g.rod([s * .025, .06, .02], [s * .03, 0, .03], .005, 4).rod([s * .03, 0, .03], [s * .03, 0, .07], .004, 4);
-  const mk = (geo, n) => { const o = new THREE.InstancedMesh(geo, W.mats.solid, n); o.frustumCulled = false; o.castShadow = true; o.layers.set(1); o.count = 0; W.scene.add(o); return o; }; body = mk(g.build(), NC);
-  const w = new Geo(); w.T(); w.col('#121316').mat(.6); const A = [0, 0, .09], B = [.13, .01, .1], C = [.3, 0, .03], Dd = [.27, 0, -.06], E = [.12, 0, -.1], F = [0, 0, -.08]; for (const f of [[A, B, E, F], [B, C, Dd, E]]) { w.quad(f[0], f[3], f[2], f[1]); w.quad(f[0], f[1], f[2], f[3]); } wing = mk(w.build(), NC * 2);
+  X = x; body = new Flock(W.scene, W.mats.solid, NC, 1);
   const b = new Geo(); b.T(); b.col('#d9a860').mat(.7).lathe(0, 0, [[0, -.02], [.04, -.015], [.045, .0], [.035, .02], [0, .026]], 10); b.col('#b8691f').lathe(0, 0, [[.046, -.004], [.05, .002], [.046, .008]], 10); bun = new THREE.Mesh(b.build(), W.mats.solid); bun.visible = false; bun.layers.set(1); W.scene.add(bun);
   for (let i = 0; i < NC; i++) crows.push({ x: 0, y: -50, z: 0, yaw: Math.random() * 6, st: 'off', t: Math.random() * 5, tx: 0, ty: 0, tz: 0, fl: 0, hop: 0 });
 }
@@ -60,7 +57,7 @@ function sea(dt, t, pl) {
 }
 export function step(dt, t, pl, inside) { if (!body) return; birds(dt, t, pl, X.night ?? 0); cattle(dt, t, pl); sea(dt, t, pl); }
 export function draw(dt, t, pl, cam) {
-  let n = 0; bun.visible = false; for (const c of crows) { if (c.st === 'off') continue; eu.set(c.pit || 0, c.yaw, 0, 'YXZ'); m4.compose(v3.set(c.x, c.y, c.z), qt.setFromEuler(eu), one); body.setMatrixAt(n, m4); const f = c.fl ? Math.sin(t * 22 + c.x) * .95 : -1.25; for (const s of [-1, 1]) { ml.makeRotationZ(s * f * (c.fl ? 1 : 1)); ml.setPosition(s * .045, .145, .03); if (s < 0) ml.scale(v3.set(-1, 1, 1)); mw.multiplyMatrices(m4, ml); wing.setMatrixAt(n * 2 + (s > 0 ? 0 : 1), mw); } if (c.has) { bun.visible = true; bun.position.set(c.x + Math.sin(c.yaw) * .3, c.y + .12, c.z + Math.cos(c.yaw) * .3); } n++; }
-  body.count = n; wing.count = n * 2; body.visible = wing.visible = n > 0; if (n) { body.instanceMatrix.needsUpdate = true; wing.instanceMatrix.needsUpdate = true; }
+  body.begin(); bun.visible = false; for (const c of crows) { if (c.st === 'off') continue; body.put(c.x, c.y, c.z, c.yaw, c.pit || 0, c.fl ? 1 : 0, t * 22 + c.x); if (c.has) { bun.visible = true; bun.position.set(c.x + Math.sin(c.yaw) * .3, c.y + .12, c.z + Math.cos(c.yaw) * .3); } }
+  body.end();
 }
 export const debug = () => ({ crows, cows, herd, waves, idleT, wave: () => { waveT = 0; } });

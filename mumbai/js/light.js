@@ -11,7 +11,7 @@ export const TIMES = [
 ];
 export const sun = new THREE.DirectionalLight(0xffffff, 4); scene.add(sun, sun.target); sun.castShadow = true; sun.shadow.bias = -.0004; sun.shadow.normalBias = .07; sun.shadow.camera.near = 1; sun.shadow.camera.far = 420;
 let RT, far, pm, envRT;
-export function shadows(size, R) { sun.shadow.mapSize.set(size, size); sun.shadow.map?.dispose(); sun.shadow.map = null; U.uNear.value.w = R; Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R }); sun.shadow.camera.updateProjectionMatrix(); }
+export function shadows(size, R) { sun.shadow.mapSize.set(size, size); sun.shadow.map?.dispose(); sun.shadow.map = null; U.uNear.value.w = R; sun.shadow.normalBias = Math.max(.05, 3.6 * R / size); /* two texels, or a low sun draws stripes */ Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R }); sun.shadow.camera.updateProjectionMatrix(); }
 export function initLight(r, q) {
   shadows(q.sh, q.sr);
   RT = new THREE.WebGLRenderTarget(q.far, q.far, { depthTexture: new THREE.DepthTexture(q.far, q.far, THREE.UnsignedIntType), generateMipmaps: false, format: THREE.RedFormat }); RT.depthTexture.minFilter = RT.depthTexture.magFilter = THREE.NearestFilter; far = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 2600); pm = new THREE.PMREMGenerator(r);
