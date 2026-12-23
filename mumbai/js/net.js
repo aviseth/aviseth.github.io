@@ -61,8 +61,8 @@ export const setup = h => { host = h; mine.l = CAST[Math.random() * CAST.length 
 const ang = (a, b, t) => { const d = Math.atan2(Math.sin(b - a), Math.cos(b - a)); return a + d * t; }, SEATS = { auto: [[.24, .84, -.72], [-.24, .84, -.72]], two: [[0, .95, -.5]], bus: [[-.6, 1.2, 1], [.6, 1.2, 0], [-.6, 1.2, -1], [.6, 1.2, -2]], car: [[-.38, .5, -.05], [-.38, .52, -.85], [.38, .52, -.85]] };
 export const seatsOf = c => c.K.seats || SEATS[c.k] || (D.isTwo(c) ? SEATS.two : c.k === 'cart' || c.k === 'cycle' ? [] : SEATS.car);
 export function step(dt, time, animate) {
+  { const pl = host.pl; if (state.emT > 0 && (state.emT -= dt) <= 0 || state.em && (pl.sp > .6 || pl.car)) { state.em = ''; state.emT = 0; if (!pl.car) pl.act = ''; } } // a gesture ends by itself, with company or alone
   if (!tr) { if (game) play(dt, host.pl); return; } const pl = host.pl, now = performance.now() / 1000, T = now - .2; sendT -= dt; if (sendT <= 0) { sendT = 1 / tr.max; tr.send(pack(pl)); }
-  if (state.emT > 0 && (state.emT -= dt) <= 0 || state.em && (pl.sp > .6 || pl.car)) { state.em = ''; state.emT = 0; if (!pl.car) pl.act = ''; }
   while (fresh.length) { const p = fresh.pop(); toast(`${p.n} is in the city`); draw(); }
   for (const p of [...peers.values()]) {
     if (now - p.seen > 12) { gone(p.id); continue; } const B = p.buf; if (!B.length) continue; let i = B.length - 1; while (i > 0 && B[i][0] > T) i--; const a = B[i], b = B[i + 1] || a, u = b === a ? 0 : clamp((T - a[0]) / Math.max(.001, b[0] - a[0]), 0, 1), far = hy(b[1] - a[1], b[3] - a[3]) > 25, k = far ? 1 : u;

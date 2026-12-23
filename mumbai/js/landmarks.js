@@ -1,6 +1,7 @@
 // Hand-modelled landmarks. Heights are the published ones where known (Gateway 26 m, Rajabai 85 m); plans are tightened to fit the squeezed map.
 import { THREE, mix } from './core.js';
 import { cell } from './tex.js';
+import * as Lane from './bandra.js';
 import * as M from './map.js';
 import { gateway } from './gateway.js';
 import * as Kala from './kala.js';
@@ -146,7 +147,7 @@ export function buildLandmarks() {
   for (const [n, h] of [['L2', 3], ['RG', 5]]) { const p = M.nodes[n], k = new Kit(p.x, p.z), R = p.ring; k.g.stone.col('#b5ab98', .5).lathe(0, 0, [[R, 0], [R, .5], [R - .4, .5], [R - .4, .35], [0, .35]], 24); k.post(0, 0, R, 1.2); if (n === 'RG') k.g.stone.col('#d6cbb2', .5).lathe(0, 0, [[2.6, .3], [2.4, 1.4], [1, 1.7], [.8, 3.6], [1.9, 4.2], [1.9, 4.5], [.5, 4.6], [.3, 6.6], [0, 7]], 12); else { for (let i = 0; i < 6; i++) bush(p.x + Math.sin(i * 1.05) * 2.6, p.z + Math.cos(i * 1.05) * 2.6, rng(i + 3), 3); tree(p.x, p.z, 'gul', 1, rng(4)); } k.lamp(0, 0, 14); }
   spots.marine = [M.at(edges.find(e => e.name === 'Marine Drive' && e.a.id === 'M2'), 40)[0] - 13, 262, 0]; spots.marine[0] = coast(262) + 4; spots.marine[2] = .55;
   for (const id of ['reading', 'gallery', 'neel', 'udhaar', 'kala']) { const p = M.place[id]; skin(p.x, p.z, 0, id === 'reading' ? 15 : 0, .5); Kala[id](new Kit(p.x, p.z, p.r, .15), { mass, turret, gable, paved, flood, land, spots }); skin(p.x, p.z, 0, 0); }
-  metro(); rail();
+  metro(); rail(); Lane.raise();
   for (const p of M.places) if (!spots[p.id]) spots[p.id] = [p.x, p.z, 0];
 }
 // Metro Line 1 viaduct over J.P. Road, two stations
@@ -165,4 +166,4 @@ function rail() { const X = M.RAIL; for (let z = -800; z < 60; z += 20) { const 
 }
 
 // after everything is standing, nudge each start point to open pavement
-export function settle(W) { for (const p of M.places) { if (['juhu', 'hill', 'haji', 'gateway', 'marine', 'sealink', 'oval', 'dadar'].includes(p.id)) continue; const s = spots[p.id], q = W.clearSpot(s[0], s[1], p.x, p.z); if (q) spots[p.id] = q; } }
+export function settle(W) { for (const p of M.places) { if (['juhu', 'hill', 'haji', 'gateway', 'marine', 'sealink', 'oval', 'dadar', 'cafes'].includes(p.id)) continue; const s = spots[p.id], q = W.clearSpot(s[0], s[1], p.x, p.z); if (q) spots[p.id] = q; } }

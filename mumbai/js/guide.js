@@ -21,6 +21,7 @@ const LIST = [
     ['roof', 'Khula Aasmaan', 'A rooftop lounge by Marine Drive, with a DJ and the whole city below.', door('roof')],
     ['karaoke', 'Gaana Gully Karaoke', 'Antakshari: five right answers in a row and they pay you.', door('karaoke')],
     ['bouncers', 'Dhinchak', 'A nightclub. First get past the two men at the door.', door('club')],
+    ['cafes', 'Bandra café lane', 'Old bungalows, string lights, a queue for brunch. Take any free chair and order.', go('cafes')],
     ['juhu', 'Juhu Chowpatty', 'Bhel, pav bhaji, and a kala khatta gola that stains your hand.', go('juhu')]],
   ['Get around', 'Press E next to almost anything that moves.',
     ['local', 'The Dadar local', 'Run in with the crowd, or hang from the door if you’re late.', tip('Walk through the station to platform 1. The next train is a minute away.', go('dadar'))],
