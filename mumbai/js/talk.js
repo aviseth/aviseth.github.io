@@ -1,5 +1,6 @@
 // What people say as you pass: speech bubbles over heads, two at most, picked by who is talking, where, at what hour and in what weather.
 // A line with | in it is a small exchange: the second half comes from whoever is standing with them.
+import { speak } from './mien.js';
 import * as M from './map.js';
 import * as S from './sim.js';
 import * as W from './world.js';
@@ -50,7 +51,7 @@ const label = b => { b.textContent = on ? 'Chatter on' : 'Chatter off'; b.setAtt
 // put words over a head. pr 0: overheard, 1: a reaction, 2: an answer to the player, which is shown even when chatter is off
 export function say(p, text, secs, pr = 0, who = '') {
   if (!p || X.inside || !on && pr < 2) return false; let s = slots.find(s => s.p === p) || slots.find(s => !s.p); if (!s) { s = slots.reduce((a, b) => b.pr < a.pr || b.pr === a.pr && b.t < a.t ? b : a); if (s.pr > pr || s.pr === pr && pr < 1) return false; }
-  s.p = p; s.T = s.t = secs || clamp(1.5 + text.length * .055, 2, 5); s.pr = pr; s.e.textContent = ''; if (who) { const b = document.createElement('b'); b.textContent = who; s.e.append(b); } s.e.append(text); s.e.hidden = false; s.w = 0; p.lineT = s.T * .8; return true; }
+  s.p = p; s.T = s.t = secs || clamp(1.5 + text.length * .055, 2, 5); s.pr = pr; s.e.textContent = ''; if (who) { const b = document.createElement('b'); b.textContent = who; s.e.append(b); } s.e.append(text); s.e.hidden = false; s.w = 0; speak(p, text, s.T * .8); return true; }
 const fresh = k => { const L = LINES[k]; for (let i = 0; i < 8; i++) { const l = pk(L); if (!said.includes(l)) { said.push(l); if (said.length > 70) said.shift(); return l; } } return null; };
 const inview = (p, cam) => { const e = cam.matrixWorld.elements, x = p.x - e[12], z = p.z - e[14], d = hy(x, z); return -(x * e[8] + z * e[10]) > d * .55; };
 const closeTo = (L, p, r) => L.some(k => spots[k] && hy(spots[k][0] - p.x, spots[k][1] - p.z) < r);

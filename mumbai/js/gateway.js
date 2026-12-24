@@ -4,7 +4,7 @@
 import { mix } from './core.js';
 import { cell } from './tex.js';
 import * as M from './map.js';
-import { Kit, pic, tree, bush, deck } from './world.js';
+import { Kit, pic, tree, bush, deck, hedge } from './world.js';
 const SC = .877, Q = Math.PI / 2, PI = Math.PI, U = .77, W2 = 22.8, D = 11.3, IN = 8.4, TX = 8.65, TZ = 10.6, CB = 14.8;
 const COL = '#ad8f62', TRIM = '#b99e70', DARK = '#6a5b45', CREAM = '#cfc3a6', DOME = '#c0a27a', PLAIN = 3 / 25.5;
 // weathering: every corner of a wall takes its tint and its grime from smooth noise in the building's own space, so big faces are mottled and never flat
@@ -162,6 +162,7 @@ function plaza(p, k, T, spots) {
   for (const s of [-1, 1]) {
     const x0 = 25.2, x1 = 37, z0 = -26, z1 = 0, cx = s * (x0 + x1) / 2, cz = (z0 + z1) / 2, hw = (x1 - x0) / 2, hd = (z1 - z0) / 2; p.at(); p.g.grass.col(G).mat(1).quad([cx - hw, .1, z1], [cx + hw, .1, z1], [cx + hw, .1, z0], [cx - hw, .1, z0], [0, 0, hw * 2, hd * 2]);
     for (const [x, z, l, r] of [[cx, z0, hw, 0], [cx, z1, hw, 0], [cx - hw, cz, hd, Q], [cx + hw, cz, hd, Q]]) { p.at(x, 0, z, r); p.g.stone.col('#b3a68c', .6).mat(.9).box(0, 0, 0, l * 2 + .3, .42, .32, 'd'); const n = Math.round(l * 2 / 3.2), w1 = l * 2 / n; p.g.alpha.col(G).mat(.6, .3); for (let i = 0; i < n; i++) pic(p.g.alpha, 'iron', 0, -l + w1 * (i + .5), .42, w1, .95); p.at(); p.solid(x, z, l + .1, .16, 1.4, r); }
+    for (const [x, z, l, r] of [[cx, z0 + .75, hw - .7, 0], [cx - hw + .75, cz, hd - .7, Q], [cx + hw - .75, cz, hd - .7, Q]]) hedge(p, x, z, l * 2, .78, .6, r);
     p.g.det.leaf.T(...world(p, 0, 0)); const R = M.rng(8 + s); for (const [a, b] of [[-3.6, -9.6], [3.6, -9.6], [-3.6, 9.6], [3.6, 9.6], [-4.4, 0], [4.4, 0]]) { const [X, Z] = p.w(cx + a, cz + b); bush(X, Z, R, 0, .8); } for (const [a, b] of [[-3.8, 6], [3.8, -6]]) { const [X, Z] = p.w(cx + a, cz + b); tree(X, Z, 'palm', .95, R); }
     p.at(cx, 0, cz); p.g.stone.col('#7d776c', .5).mat(.9).box(0, .1, 0, 4.4, .35, 4.4, 'd').box(0, .45, 0, 3.4, .35, 3.4, 'd'); p.g.stone.col('#8d8577', .5).box(0, .8, 0, 2.1, 2.7, 2.1, 'd'); p.g.stone.col('#a2998a', .5).mat(.9, 0, PLAIN).box(0, 3.5, 0, 2.6, .25, 2.6, '').box(0, .8, 0, 2.4, .3, 2.4, 'd'); p.g.solid.col('#a98a3f').mat(.35, .8).box(0, 1.9, -1.07, 1.1, .7, .05, 'b'); p.at(cx, 3.75, cz, PI); figure(p.g.solid, s); p.at(); p.solid(cx, cz, 2.2, 2.2, 6);
   }

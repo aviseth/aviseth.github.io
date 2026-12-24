@@ -1,8 +1,11 @@
 // Everything the phone says. No real people, brands or beliefs: Maa, the gang, the broker, OTPs, and a city full of strangers with opinions.
 export const WHO = {
   maa: { n: 'Maa', s: 'Last seen: always', c: '#b23f6a' }, gang: { n: 'Vada Pav Gang', s: 'Chintu, Pinky, Motu, you. 4 people, 900 forwards', c: '#a86e12' }, chintu: { n: 'Chintu', s: 'Hey there! Battery 2 percent', c: '#2f7d6b' },
+  kulk: { n: 'Mrs Kulkarni', s: 'Omkar’s mother. In capital letters', c: '#8a4a6a' }, sulu: { n: 'Sulu Maushi', s: 'Knows. Has always known', c: '#7a5a1c' },
   broker: { n: 'Lucky Bhai (Broker)', s: 'Sea facing. Station facing. Problem facing.', c: '#7a3a2a' }, uncle: { n: 'Mr Nakhre (Landlord)', s: 'Do not call between 1 and 4', c: '#4a5a63' }, kaka: { n: 'Baban Kaka', s: 'Dabba on time, always', c: '#2c6aa0' }, aunty: { n: 'Shanta Aunty', s: 'Shanti Niwas, first floor', c: '#6c3f86' },
   abhi: { n: 'Abhi Ke Abhi', s: 'Delivered before you order', c: '#c2452d' }, photo: { n: 'Prakash Photo', s: 'Ready in one minute', c: '#33525e' }, film: { n: 'Bindaas Casting', s: 'Extras wanted. Dancing optional', c: '#4d6b2b' },
+  doctor: { n: 'Doctor (Raghu’s)', s: 'Nagpur. Oranges only, so far', c: '#2f6b78' }, maushi: { n: 'Mangala Maushi', s: 'Building No. 7, since before you', c: '#2f6b38' }, sunny: { n: 'Sunny Sir', s: 'Skyline Dreams (Unlimited)', c: '#5b4a86' },
+  tazaa: { n: 'Rimjhim, Tazaa Khabar', s: 'Off the record is a place too', c: '#b02a68' }, badal: { n: 'Badal Behl', s: 'Typing. Slowly', c: '#4a3a2a' }, office: { n: 'Office Group (No Uncles)', s: 'Boss is in this group. Boss is reading', c: '#33525e' },
   otp: { n: 'VM-OTPOTP', s: 'Do not reply', c: '#33525e' }, bank: { n: 'Bharosa Bank', s: 'Your money, our mood', c: '#1f5f8a' }, spam: { n: 'JX-LAKHPT', s: 'Congratulations', c: '#5c4a1f' }
 };
 // ---- what people write when something has happened. {s} the road, {p} the area, {n} a name

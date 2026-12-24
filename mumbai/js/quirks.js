@@ -5,7 +5,7 @@ import { vadaPav } from './food.js';
 import { scene, city, chunk, mats, strip, stalls, near as wnear, decks as wdecks } from './world.js';
 import { crowd } from './sim.js';
 const { clamp, lerp, coast, coastE, holes, rng } = M, hy = Math.hypot;
-export const wx = { mode: 0, rain: 0, wet: 0, flood: 0, t: 0, next: 200 + Math.random() * 260, flash: 0, bolt: 9, soak: 0 }; // mode: 0 dry, 1 raining, 2 flooding fast
+export const wx = { mode: 0, rain: 0, wet: 0, flood: 0, t: 0, next: 200 + Math.random() * 260, flash: 0, bolt: 9, soak: 0, dark: 0 }; // mode: 0 dry, 1 raining, 2 flooding fast
 export const FLOOD = .44;
 let water, drops, splats, drips, DRIP, dripAt = [1e9, 0], pools, junk, brolly, furled, satchel; const m4 = new THREE.Matrix4(), v = new THREE.Vector3(), q = new THREE.Quaternion(), e = new THREE.Euler(), s1 = new THREE.Vector3(1, 1, 1);
 
@@ -30,6 +30,8 @@ export const holeAt = (x, z) => { const L = M.holeCell(x, z); return L && hy(x -
 // ---- what is overhead: one cell a metre, the height of the lowest roof, deck, awning or tree crown above the street (0 where the sky is open)
 export const CV = { w: LM[2] - LM[0], h: LM[3] - LM[1], d: null, tex: null, kerb: null };
 export const cover = (x, z) => { const i = Math.floor(x - LM[0]), j = Math.floor(z - LM[1]); return i < 0 || j < 0 || i >= CV.w || j >= CV.h ? 0 : CV.d[j * CV.w + i] * .25; };
+/** A ceiling put up after the city was built: rain stops at height H over this rectangle. */
+export function roofOver(cx, cz, hw, hd, c, s, H) { const w = CV.w, h = CV.h, v = Math.min(255, Math.round(H * 4)), R = Math.hypot(hw, hd) + 1; if (!CV.d) return; for (let j = Math.max(0, Math.floor(cz - R - LM[1])); j <= Math.min(h - 1, cz + R - LM[1]); j++) for (let i = Math.max(0, Math.floor(cx - R - LM[0])); i <= Math.min(w - 1, cx + R - LM[0]); i++) { const dx = i + .5 + LM[0] - cx, dz = j + .5 + LM[1] - cz; if (Math.abs(dx * c - dz * s) <= hw && Math.abs(dx * s + dz * c) <= hd && CV.d[j * w + i] < v) CV.d[j * w + i] = v; } CV.tex.needsUpdate = true; }
 function buildCover() {
   const w = CV.w, h = CV.h, d = CV.d = new Uint8Array(w * h), seen = new Set(), put = (i, j, v) => { if (i >= 0 && j >= 0 && i < w && j < h && d[j * w + i] < v) d[j * w + i] = v; }, code = H => Math.min(255, Math.round(H * 4));
   const rect = (cx, cz, hw, hd, c, sn, H, v0 = -hd, v1 = hd) => { const R = Math.hypot(hw, hd) + 1, v = code(H); for (let j = Math.floor(cz - R - LM[1]); j <= cz + R - LM[1]; j++) for (let i = Math.floor(cx - R - LM[0]); i <= cx + R - LM[0]; i++) { const dx = i + .5 + LM[0] - cx, dz = j + .5 + LM[1] - cz, u = dx * c - dz * sn, q = dx * sn + dz * c; if (Math.abs(u) <= hw && q >= v0 && q <= v1) put(i, j, v); } }, disc = (cx, cz, r, H) => { const v = code(H); for (let j = Math.floor(cz - r - LM[1]); j <= cz + r - LM[1]; j++) for (let i = Math.floor(cx - r - LM[0]); i <= cx + r - LM[0]; i++) if (Math.hypot(i + .5 + LM[0] - cx, j + .5 + LM[1] - cz) <= r) put(i, j, v); };

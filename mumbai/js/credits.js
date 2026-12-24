@@ -14,4 +14,4 @@ export const CREDITS = [
   {"kind": "cow", "model": "Boi Zebu/ bull Zebu", "by": "plinioranhel", "user": "plinioranhel", "licence": "CC BY 4.0", "url": "https://sketchfab.com/3d-models/edcd0d2bd8ba4294b49cb9092c21a30e", "changes": "plinth removed, levelled"},
   {"kind": "dog", "model": "Dog rigged", "by": "Nyilonelycompany", "user": "Nyilonelycompany", "licence": "CC BY 4.0", "url": "https://sketchfab.com/3d-models/c421cc55801544d1b40d30478fb9d88f", "changes": "coat made tintable"}
 ];
-// Made for this game: both BEST buses, the handcart, all car, bus and cycle tyres, bus wheels, cabins, plates and signs.
+// Made for this game: every tree, palm, shrub and blade of grass (js/trees.js; the leaf sheets tex/tree.webp and tex/treen.webp were drawn leaf by leaf), both BEST buses, the handcart, all car, bus and cycle tyres, bus wheels, cabins, plates and signs.

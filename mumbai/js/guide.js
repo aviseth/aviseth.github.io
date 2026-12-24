@@ -4,12 +4,13 @@ import * as Aq from './aqua.js';
 import * as Cf from './cafe.js';
 import * as Net from './net.js';
 import { spots } from './landmarks.js';
-const $ = i => document.getElementById(i), KEY = 'mumbai-guide', V = '3'; let X, F, open = false, then = null;
+import { fresh } from './purse.js';
+const $ = i => document.getElementById(i), KEY = 'mumbai-guide', V = '4'; let X, F, open = false, then = null;
 const at = (x, z, yaw, y) => X.api.put(x, y ?? W.height(x, z, 2), z, yaw), go = id => () => X.api.go(id), play = k => () => { X.api.go(k === 'derby' || k === 'baraat' ? 'azadm' : k === 'hang' ? 'dadar' : 'oval'); setTimeout(() => Net.open(k), 900); };
 const fest = i => () => { const q = F.Fest.go(i); at(q[0], q[1], q[2]); }, tip = (s, f) => () => { f(); setTimeout(() => X.toast(s, 7000), 1400); };
 const door = id => () => { const d = F.Places.door(id); d ? at(d.x + Math.sin(d.r) * 2.1, d.z + Math.cos(d.r) * 2.1, d.r + Math.PI) : F.Places.shots.find(s => s.id === id)?.go(); };
 const small = k => () => { const q = F.Do.spot(k); if (q) at(q[0], q[1], q[2]); };
-const stand = k => () => { const q = F.Jobs.debug().at[k]; if (q) at(q[0] + Math.sin(q[2]) * 1.6, q[1] + Math.cos(q[2]) * 1.6, q[2] + Math.PI); }, tale = () => { const s = F.Story.state(); s.on && !s.end ? X.toast('Kahani is on. The next step is in the top line and on your map.', 6000) : F.Story.start(); };
+const stand = k => () => { const q = F.Jobs.debug().at[k]; if (q) at(q[0] + Math.sin(q[2]) * 1.6, q[1] + Math.cos(q[2]) * 1.6, q[2] + Math.PI); }, told = id => () => F.Tales.start(id), tale = () => { const s = F.Story.state(); s.on && !s.end ? X.toast('Kahani is on. The next step is in the top line and on your map.', 6000) : F.Story.start(); };
 // id (also the picture), title, one line, what the button does
 const LIST = [
   ['Eat and drink', 'Walk in, pick from the menu, and it arrives.',
@@ -35,13 +36,19 @@ const LIST = [
     ['buggy', 'Horse buggy', 'Along the tide line at Juhu.', tip('The buggy goes up and down the wet sand. Press E when it is close.', go('juhu'))],
     ['sealink', 'Bandra-Worli Sea Link', 'Pay the toll and drive over the sea. Best at sunset.', tip('Take any car up the ramp. The toll booth is at the start.', go('sealink'))],
     ['drive', 'Drive anything', 'Autos, taxis, buses, bikes. E to get in, H to honk, V for the driver’s seat, and a radio.', go('flora')]],
+  ['Kahani', 'Four stories. Walk away from any of them and pick it up later on your phone.',
+    ['story', 'Naya in Mumbai', 'Arrive at CSMT with ₹500. Find a room, a job and some friends.', tale],
+    ['tiffin', 'Aakhri Local', 'The last train from Dadar, a stranger’s tiffin, and a note inside. Before six in the morning.', told('tiffin')],
+    ['seven', 'Building No. 7', 'A smooth builder, a stubborn aunty, and a vote that depends on what you find out.', told('seven')],
+    ['take', 'Do Take', 'Body double for a fading star. Take his fall, stop his jeep, keep his secret. Or do not.', told('take')]],
   ['Play', 'Alone or with friends.',
+    ['race', 'Race the rich kid', 'Marine Drive to Bandra over the Sea Link, at night. Beat him and drive his father’s car.', () => F.Race.meet()],
+    ['tail', 'Follow that taxi', 'Somebody’s phone is in it. Not too close, not too far.', () => { const s = spots.churchgate; X.api.go('churchgate'); setTimeout(() => { F.Race.debug.stand(X.pl); const f = F.Race.debug.fare; if (f?.vis) at(f.x + Math.sin(f.yaw) * 1.9, f.z + Math.cos(f.yaw) * 1.9, f.yaw + Math.PI); }, 700); }],
     ['cricket', 'Gully cricket', 'Six balls. Break a window and see who shouts.', play('cricket')],
     ['kites', 'Kite fights', 'From a terrace. Cut the other kite before it cuts yours.', () => { const s = F.Kite.spot(); at(s[0], s[1], s[2]); }],
     ['derby', 'Pothole derby', 'The maidan opens up. Last scooter upright wins.', play('derby')],
     ['hang', 'Footboard challenge', 'Keep your balance at the door of a moving train.', play('hang')],
     ['auto', 'Auto-wala for a day', 'Pick up fares and earn stars. Smooth driving pays.', tip('Get into any auto and look for people waving.', go('station'))],
-    ['story', 'Kahani, the story', 'Arrive at CSMT with ₹500. Find a room, a job and some friends.', tale],
     ['dabba', 'Dabbawala for a morning', 'Read the colour codes, take the cycle, be in Fort before 1 pm.', stand('dabba')],
     ['abhi', 'Abhi Ke Abhi', 'Three rush orders on a scooter, in the rain. Keep the soup in the bowl.', stand('abhi')],
     ['portrait', 'Photographer at the Gateway', 'Get the whole family in, and the Gateway straight.', stand('photo')],
@@ -63,15 +70,19 @@ const LIST = [
     ['kala', 'Kala Ghoda', 'The black horse, the art gallery, second-hand books to bargain for, and your portrait sketched.', go('kala')],
     ['star', 'Spot a star', 'A golden glow, bodyguards, and everyone filming. Ask for a selfie.', tip('Stars turn up every few minutes. Look for the glow and the crowd.', go('regal'))],
     ['film', 'Film shoot', 'Be an extra in a song. They pay in chai money.', () => { const s = F.Shoot.spot(); at(s[0], s[1], s[2]); }],
+    ['baarish', 'Baarish', 'A whole monsoon afternoon: floods, a dead taxi, chai from strangers, a paper boat, pakoras.', () => { X.api.go('flora'); setTimeout(() => F.Rain.start(), 900); }],
+    ['map', 'The city map', 'Press M. Pinch or scroll, tap a place, go there or pin it.', () => setTimeout(() => X.map?.(), 60)],
     ['rain', 'Monsoon', 'Press X. Streets flood, umbrellas open, potholes hide.', tip('Press X for rain and U for your umbrella.', go('marine'))],
     ['cops', 'The police', 'Ask the way, argue a fine, or get stopped for an offence nobody has heard of.', tip('Walk up to any policeman and press E.', go('churchgate'))],
+    ['chase', 'Police chase', 'Drive badly and the caps light up: a constable, a Bullet, a jeep, a nakabandi. Lose them, or have chai at the chowki.', tip('Bump, borrow, use the footpath. Change car or shirt to vanish. More has a switch to turn chases off.', go('eros'))],
+    ['izzat', 'Izzat, area by area', 'Help people and pay up, and each area greets you, charges you less and speaks up for you.', () => F.Phone.show(true, 'purse')],
     ['rage', 'Road rage', 'Hit someone’s car and they get out, and get you out too.', tip('You know what to do. Say sorry quickly.', go('flora'))],
     ['secret', 'Thirty secrets', 'Small Mumbai things, hidden all over. The map has hints.', go('csmt')],
     ['pass', 'Mumbai passport', 'Forty stamps to collect. Press J to open it.', () => F.Pass.show(true)],
     ['friends', 'Play together', 'Press P. No account needed, just a strange name.', () => Net.panel()]]];
 export const cards = LIST.flatMap(g => g.slice(2));
 export function init(x, mods) { X = x; F = mods; $('g-x').onclick = () => show(false); $('g-open').onclick = () => show(true, $('start').hidden ? null : () => $('play').click()); const h = $('g-hud'); if (h) h.onclick = () => show(true); addEventListener('keydown', e => { if (e.code === 'Escape' && open) { show(false); e.stopPropagation(); } }); }
-export const seen = () => { try { return localStorage.getItem(KEY) === V; } catch { return false; } };
+export const seen = () => { /* the first walk begins in the street, not in a catalogue */ if (fresh) return true; try { return localStorage.getItem(KEY) === V; } catch { return false; } };
 /** Opens the guide; f runs when it closes. */
 export function show(v, f) {
   open = v; const el = $('guide'); if (f) then = f; if (v && !$('g-list').childElementCount) draw(); el.hidden = !v; if (v) { document.exitPointerLock?.(); el.scrollTop = 0; $('g-x').textContent = then ? 'Start walking' : 'Back to the street'; $('g-x').focus({ preventScroll: true }); return; }
@@ -81,6 +92,6 @@ export const isOpen = () => open;
 function draw() {
   const L = $('g-list'), T = $('g-tabs'), mk = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s) e.textContent = s; return e; };
   LIST.forEach((g, i) => { const s = mk('section'), h = mk('h3', '', g[0]), b = mk('button', '', g[0]); s.id = 'g-' + i; b.onclick = () => s.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); T.append(b); const r = mk('div', 'g-row'); s.append(h, mk('p', '', g[1]), r); L.append(s);
-    for (const c of g.slice(2)) { const a = mk('button', 'g-card'), im = mk('img'); im.src = window.__u?.(`tex/guide/${c[0]}.webp`) ?? `tex/guide/${c[0]}.webp`; im.alt = ''; im.loading = 'lazy'; im.width = 480; im.height = 300; im.onerror = () => { im.style.display = 'none'; }; const t = mk('span', 'g-t'); t.append(mk('b', '', c[1]), mk('span', '', c[2])); a.append(im, t); a.onclick = () => { const f = c[3], w = then; then = null; show(false); w?.(); X.api.dip(() => { try { if (!['pass', 'friends'].includes(c[0])) X.api.out(); f(); } catch (e) { console.warn('guide', c[0], e.message); } }); }; r.append(a); } });
+    for (const c of g.slice(2)) { const a = mk('button', 'g-card'), im = mk('img'); im.src = window.__u?.(`tex/guide/${c[0]}.webp`) ?? `tex/guide/${c[0]}.webp`; im.alt = ''; im.loading = 'lazy'; im.width = 480; im.height = 300; im.onerror = () => { im.style.display = 'none'; }; const t = mk('span', 'g-t'); t.append(mk('b', '', c[1]), mk('span', '', c[2])); a.append(im, t); a.onclick = () => { const f = c[3], w = then; then = null; show(false); w?.(); X.api.dip(() => { try { if (!['pass', 'friends', 'map', 'tiffin', 'seven', 'take'].includes(c[0])) X.api.out(); f(); } catch (e) { console.warn('guide', c[0], e.message); } }); }; r.append(a); } });
 }
 export const debug = LIST;

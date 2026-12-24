@@ -62,9 +62,7 @@ export function step(dt, t, pl, inside) {
   chime -= dt; if (near < 16 && chime < 0) { chime = .7 + near * .16; X.sfx({ t: 'ting' }, .5 - near * .025); }
 }
 // hint circles for the three nearest things not yet found, each drawn a little off its mark
-export function map(x) {
-  if (!L.ok) return; const pl = X.pl, U = L.filter(o => !got[o.i] && o.pos).map(o => { const q = o.pos.room ? (o.pos.door === 'regal' && Cf.spotAt() ? [Cf.spotAt().x, Cf.spotAt().z] : spots[o.pos.door] || [M.place[o.pos.door].x, M.place[o.pos.door].z]) : [o.pos.x, o.pos.z]; return { o, x: q[0], z: q[1], d: hy(q[0] - pl.x, q[1] - pl.z) }; }).sort((a, b) => a.d - b.d).slice(0, 3);
-  x.save(); for (const u of U) { const a = u.o.i * 2.4, cx = u.x + Math.sin(a) * 16, cz = u.z + Math.cos(a) * 16; x.fillStyle = 'rgba(232,192,74,.3)'; x.strokeStyle = '#8a5a00'; x.lineWidth = 2; x.setLineDash([6, 4]); x.beginPath(); x.arc(cx, cz, 36, 0, 7); x.fill(); x.stroke(); x.setLineDash([]); x.fillStyle = '#5a3a00'; x.font = '800 30px "Baloo 2", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', cx, cz + 2); }
-  x.resetTransform(); const w = x.canvas.width, T = [`Secrets: ${count()} of ${TOTAL}`, ...U.map(u => `Look ${u.o.w}`)]; x.font = '700 40px Mukta, sans-serif'; x.textAlign = 'left'; x.textBaseline = 'top'; const bw = Math.min(w - 40, Math.max(...T.map(s => x.measureText(s).width)) + 36); x.fillStyle = 'rgba(9,28,35,.86)'; x.fillRect(20, 20, bw, 30 + T.length * 52); T.forEach((s, i) => { x.fillStyle = i ? '#f2ead6' : '#e8c04a'; x.fillText(s, 38, 36 + i * 52, bw - 30); }); x.restore();
+export function hints() {
+  if (!L.ok) return []; const pl = X.pl; return L.filter(o => !got[o.i] && o.pos).map(o => { const q = o.pos.room ? (o.pos.door === 'regal' && Cf.spotAt() ? [Cf.spotAt().x, Cf.spotAt().z] : spots[o.pos.door] || [M.place[o.pos.door].x, M.place[o.pos.door].z]) : [o.pos.x, o.pos.z], a = o.i * 2.4; return { i: o.i, w: o.w, x: q[0] + Math.sin(a) * 16, z: q[1] + Math.cos(a) * 16, d: hy(q[0] - pl.x, q[1] - pl.z) }; }).sort((a, b) => a.d - b.d).slice(0, 3);
 }
 export const debug = () => L, grant = i => { const o = L[i]; if (o && o.m && !got[o.i]) take(o); }, wipe = () => { got = got.map(() => false); save(); };
