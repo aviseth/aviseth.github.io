@@ -1,6 +1,8 @@
 {
-  "generatedAt": "2026-12-25T01:19:43.010Z",
-  "warnings": [],
+  "generatedAt": "2026-12-25T10:30:23.464Z",
+  "warnings": [
+    "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
+  ],
   "github": {
     "profile": {
       "login": "aviseth",
@@ -627,7 +629,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21918,
+        "repoStars": 21934,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -638,7 +640,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7798,
+        "repoStars": 7799,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -869,7 +871,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4617,
+        "repoStars": 4618,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -935,7 +937,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32445,
+        "repoStars": 32446,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -946,7 +948,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16615,
+        "repoStars": 16617,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -954,7 +956,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 59925
+      "reach": 59942
     },
     "totals": {
       "repos": 42,
@@ -975,9 +977,9 @@
       "releasedAt": "2026-08-24T09:08:03.721291Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 4,
-        "week": 60,
-        "month": 894
+        "day": 3,
+        "week": 45,
+        "month": 874
       }
     },
     {
@@ -990,9 +992,9 @@
       "releasedAt": "2026-08-24T09:08:02.370000Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 3,
+        "day": 0,
         "week": 9,
-        "month": 29
+        "month": 26
       }
     },
     {
@@ -1005,9 +1007,9 @@
       "releasedAt": "2026-08-24T10:53:31.889507Z",
       "releaseCount": 1,
       "downloads": {
-        "day": 1,
-        "week": 5,
-        "month": 14
+        "day": 2,
+        "week": 7,
+        "month": 16
       }
     }
   ],
@@ -1031,10 +1033,10 @@
   ],
   "scholar": {
     "id": "7vtdRCQAAAAJ",
-    "citations": 54,
+    "citations": 53,
     "hIndex": 2,
     "i10Index": 2,
-    "capturedAt": "2026-12-25",
-    "live": true
+    "capturedAt": "2026-08-24",
+    "live": false
   }
 }
