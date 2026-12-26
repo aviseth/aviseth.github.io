@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T01:10:33.273Z",
+  "generatedAt": "2026-12-26T09:57:27.430Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -629,7 +629,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21945,
+        "repoStars": 21951,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -640,7 +640,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7801,
+        "repoStars": 7802,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -673,7 +673,7 @@
         "number": 2188,
         "at": "2026-09-24T15:36:41Z",
         "state": "closed",
-        "repoStars": 3340,
+        "repoStars": 3339,
         "repoDescription": "Django application and library for importing and exporting data with admin integration."
       },
       {
@@ -915,7 +915,7 @@
         "number": 2184,
         "at": "2026-08-24T08:56:20Z",
         "state": "open",
-        "repoStars": 3340,
+        "repoStars": 3339,
         "repoDescription": "Django application and library for importing and exporting data with admin integration."
       },
       {
@@ -937,7 +937,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32449,
+        "repoStars": 32451,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -948,7 +948,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16618,
+        "repoStars": 16620,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -956,7 +956,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 59956
+      "reach": 59962
     },
     "totals": {
       "repos": 42,
@@ -979,7 +979,7 @@
       "downloads": {
         "day": 3,
         "week": 45,
-        "month": 874
+        "month": 867
       }
     },
     {
@@ -993,8 +993,8 @@
       "releaseCount": 2,
       "downloads": {
         "day": 0,
-        "week": 9,
-        "month": 26
+        "week": 8,
+        "month": 25
       }
     },
     {
@@ -1007,8 +1007,8 @@
       "releasedAt": "2026-08-24T10:53:31.889507Z",
       "releaseCount": 1,
       "downloads": {
-        "day": 2,
-        "week": 7,
+        "day": 0,
+        "week": 6,
         "month": 16
       }
     }
