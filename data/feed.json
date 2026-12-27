@@ -1,6 +1,8 @@
 {
-  "generatedAt": "2026-12-27T13:15:28.499Z",
-  "warnings": [],
+  "generatedAt": "2026-12-27T19:45:57.918Z",
+  "warnings": [
+    "Scholar scrape failed (unexpected markup) — using committed snapshot from 2026-08-24"
+  ],
   "github": {
     "profile": {
       "login": "aviseth",
@@ -627,7 +629,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21962,
+        "repoStars": 21967,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -638,7 +640,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7801,
+        "repoStars": 7800,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -682,7 +684,7 @@
         "number": 2237,
         "at": "2026-11-24T14:31:37Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1798,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -693,7 +695,7 @@
         "number": 2247,
         "at": "2026-11-24T14:28:44Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1798,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -704,7 +706,7 @@
         "number": 2239,
         "at": "2026-11-24T14:22:30Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1798,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -715,7 +717,7 @@
         "number": 2243,
         "at": "2026-11-24T14:19:26Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1798,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -726,7 +728,7 @@
         "number": 2244,
         "at": "2026-11-24T14:17:35Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1798,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -737,7 +739,7 @@
         "number": 2236,
         "at": "2026-08-28T13:49:43Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1798,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -748,7 +750,7 @@
         "number": 2240,
         "at": "2026-08-22T13:00:37Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1798,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -759,7 +761,7 @@
         "number": 2234,
         "at": "2026-08-08T11:33:43Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1798,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -770,7 +772,7 @@
         "number": 2235,
         "at": "2026-08-07T23:22:25Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1798,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -869,7 +871,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4625,
+        "repoStars": 4626,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -935,7 +937,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32459,
+        "repoStars": 32466,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -954,7 +956,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 59974
+      "reach": 59969
     },
     "totals": {
       "repos": 42,
@@ -1031,10 +1033,10 @@
   ],
   "scholar": {
     "id": "7vtdRCQAAAAJ",
-    "citations": 54,
+    "citations": 53,
     "hIndex": 2,
     "i10Index": 2,
-    "capturedAt": "2026-12-27",
-    "live": true
+    "capturedAt": "2026-08-24",
+    "live": false
   }
 }
