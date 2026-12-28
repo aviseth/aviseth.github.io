@@ -1,8 +1,6 @@
 {
-  "generatedAt": "2026-12-27T19:45:57.918Z",
-  "warnings": [
-    "Scholar scrape failed (unexpected markup) — using committed snapshot from 2026-08-24"
-  ],
+  "generatedAt": "2026-12-28T01:04:39.909Z",
+  "warnings": [],
   "github": {
     "profile": {
       "login": "aviseth",
@@ -629,7 +627,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 21967,
+        "repoStars": 21973,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -871,7 +869,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4626,
+        "repoStars": 4627,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -937,7 +935,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32466,
+        "repoStars": 32469,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -956,7 +954,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 59969
+      "reach": 59975
     },
     "totals": {
       "repos": 42,
@@ -1033,10 +1031,10 @@
   ],
   "scholar": {
     "id": "7vtdRCQAAAAJ",
-    "citations": 53,
+    "citations": 54,
     "hIndex": 2,
     "i10Index": 2,
-    "capturedAt": "2026-08-24",
-    "live": false
+    "capturedAt": "2026-12-28",
+    "live": true
   }
 }
