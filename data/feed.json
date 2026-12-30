@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T16:59:50.664Z",
+  "generatedAt": "2026-12-30T23:38:02.627Z",
   "warnings": [
-    "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
+    "Scholar scrape failed (unexpected markup) — using committed snapshot from 2026-08-24"
   ],
   "github": {
     "profile": {
@@ -673,7 +673,7 @@
         "number": 2188,
         "at": "2026-09-24T15:36:41Z",
         "state": "closed",
-        "repoStars": 3339,
+        "repoStars": 3338,
         "repoDescription": "Django application and library for importing and exporting data with admin integration."
       },
       {
@@ -783,7 +783,7 @@
         "number": 1489,
         "at": "2026-08-29T13:02:57Z",
         "state": "closed",
-        "repoStars": 1712,
+        "repoStars": 1714,
         "repoDescription": "Keep track of failed login attempts in Django-powered sites."
       },
       {
@@ -893,7 +893,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4237,
+        "repoStars": 4238,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -904,7 +904,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4237,
+        "repoStars": 4238,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -915,7 +915,7 @@
         "number": 2184,
         "at": "2026-08-24T08:56:20Z",
         "state": "open",
-        "repoStars": 3339,
+        "repoStars": 3338,
         "repoDescription": "Django application and library for importing and exporting data with admin integration."
       },
       {
@@ -937,7 +937,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32475,
+        "repoStars": 32478,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -948,7 +948,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16641,
+        "repoStars": 16643,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -956,7 +956,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 60046
+      "reach": 60047
     },
     "totals": {
       "repos": 42,
