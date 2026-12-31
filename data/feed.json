@@ -1,6 +1,8 @@
 {
-  "generatedAt": "2026-12-31T06:19:51.648Z",
-  "warnings": [],
+  "generatedAt": "2026-12-31T17:11:32.753Z",
+  "warnings": [
+    "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
+  ],
   "github": {
     "profile": {
       "login": "aviseth",
@@ -627,7 +629,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 22027,
+        "repoStars": 22028,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -638,7 +640,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7808,
+        "repoStars": 7810,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -781,7 +783,7 @@
         "number": 1489,
         "at": "2026-08-29T13:02:57Z",
         "state": "closed",
-        "repoStars": 1714,
+        "repoStars": 1713,
         "repoDescription": "Keep track of failed login attempts in Django-powered sites."
       },
       {
@@ -869,7 +871,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4633,
+        "repoStars": 4634,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -935,7 +937,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32480,
+        "repoStars": 32481,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -946,7 +948,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16644,
+        "repoStars": 16646,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -954,7 +956,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 60053
+      "reach": 60055
     },
     "totals": {
       "repos": 42,
@@ -1031,10 +1033,10 @@
   ],
   "scholar": {
     "id": "7vtdRCQAAAAJ",
-    "citations": 54,
+    "citations": 53,
     "hIndex": 2,
     "i10Index": 2,
-    "capturedAt": "2026-12-31",
-    "live": true
+    "capturedAt": "2026-08-24",
+    "live": false
   }
 }
