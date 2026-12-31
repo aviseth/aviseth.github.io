@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:11:32.753Z",
+  "generatedAt": "2026-12-31T23:36:41.262Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -612,12 +612,6 @@
         "at": "2026-12-03T13:00:30Z",
         "url": "https://github.com/Crispa-ai/claude-code-config",
         "kind": "pr-merged"
-      },
-      {
-        "repo": "claude-code-config",
-        "at": "2026-12-01T14:20:23Z",
-        "url": "https://github.com/Crispa-ai/claude-code-config",
-        "kind": "pr-opened"
       }
     ],
     "contributions": [
@@ -629,7 +623,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 22028,
+        "repoStars": 22030,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -937,7 +931,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32481,
+        "repoStars": 32486,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -956,7 +950,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 60055
+      "reach": 60057
     },
     "totals": {
       "repos": 42,
