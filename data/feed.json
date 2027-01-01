@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T17:23:43.854Z",
+  "generatedAt": "2027-01-01T23:36:38.244Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -623,7 +623,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 22033,
+        "repoStars": 22035,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -634,7 +634,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7810,
+        "repoStars": 7811,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -865,7 +865,7 @@
         "number": 2258,
         "at": "2026-08-14T09:12:26Z",
         "state": "open",
-        "repoStars": 4634,
+        "repoStars": 4633,
         "repoDescription": "AI observability platform for production LLM and agent systems."
       },
       {
@@ -931,7 +931,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32489,
+        "repoStars": 32490,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -942,7 +942,7 @@
         "number": 835,
         "at": "2025-03-30T16:32:24Z",
         "state": "closed",
-        "repoStars": 16648,
+        "repoStars": 16647,
         "repoDescription": "Automatic headphone equalization from frequency responses"
       }
     ],
@@ -950,7 +950,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 60061
+      "reach": 60064
     },
     "totals": {
       "repos": 42,
