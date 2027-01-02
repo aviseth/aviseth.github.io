@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T23:36:38.244Z",
+  "generatedAt": "2027-01-02T06:11:15.086Z",
   "warnings": [
     "Scholar scrape failed (403) — using committed snapshot from 2026-08-24"
   ],
@@ -623,7 +623,7 @@
         "number": 7465,
         "at": "2026-08-20T23:26:23Z",
         "state": "closed",
-        "repoStars": 22035,
+        "repoStars": 22040,
         "repoDescription": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
       },
       {
@@ -634,7 +634,7 @@
         "number": 1134,
         "at": "2026-08-24T20:26:14Z",
         "state": "closed",
-        "repoStars": 7811,
+        "repoStars": 7812,
         "repoDescription": "Task scheduling library for Python"
       },
       {
@@ -645,7 +645,7 @@
         "number": 1808,
         "at": "2026-10-01T14:03:17Z",
         "state": "closed",
-        "repoStars": 3354,
+        "repoStars": 3353,
         "repoDescription": "OAuth2 goodies for the Djangonauts!"
       },
       {
@@ -656,7 +656,7 @@
         "number": 1842,
         "at": "2026-10-01T13:20:24Z",
         "state": "closed",
-        "repoStars": 3354,
+        "repoStars": 3353,
         "repoDescription": "OAuth2 goodies for the Djangonauts!"
       },
       {
@@ -678,7 +678,7 @@
         "number": 2237,
         "at": "2026-11-24T14:31:37Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1800,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -689,7 +689,7 @@
         "number": 2247,
         "at": "2026-11-24T14:28:44Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1800,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -700,7 +700,7 @@
         "number": 2239,
         "at": "2026-11-24T14:22:30Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1800,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -711,7 +711,7 @@
         "number": 2243,
         "at": "2026-11-24T14:19:26Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1800,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -722,7 +722,7 @@
         "number": 2244,
         "at": "2026-11-24T14:17:35Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1800,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -733,7 +733,7 @@
         "number": 2236,
         "at": "2026-08-28T13:49:43Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1800,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -744,7 +744,7 @@
         "number": 2240,
         "at": "2026-08-22T13:00:37Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1800,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -755,7 +755,7 @@
         "number": 2234,
         "at": "2026-08-08T11:33:43Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1800,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -766,7 +766,7 @@
         "number": 2235,
         "at": "2026-08-07T23:22:25Z",
         "state": "closed",
-        "repoStars": 1799,
+        "repoStars": 1800,
         "repoDescription": "dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster."
       },
       {
@@ -810,7 +810,7 @@
         "number": 454,
         "at": "2026-09-06T19:14:59Z",
         "state": "closed",
-        "repoStars": 165,
+        "repoStars": 166,
         "repoDescription": "Conformance Tests for MCP"
       },
       {
@@ -821,7 +821,7 @@
         "number": 455,
         "at": "2026-09-06T17:59:05Z",
         "state": "closed",
-        "repoStars": 165,
+        "repoStars": 166,
         "repoDescription": "Conformance Tests for MCP"
       },
       {
@@ -887,7 +887,7 @@
         "number": 20462,
         "at": "2026-08-28T15:59:20Z",
         "state": "open",
-        "repoStars": 4238,
+        "repoStars": 4239,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -898,7 +898,7 @@
         "number": 20460,
         "at": "2026-08-28T15:59:10Z",
         "state": "open",
-        "repoStars": 4238,
+        "repoStars": 4239,
         "repoDescription": "The Python Package Index"
       },
       {
@@ -931,7 +931,7 @@
         "number": 3755,
         "at": "2026-09-23T23:45:59Z",
         "state": "closed",
-        "repoStars": 32490,
+        "repoStars": 32492,
         "repoDescription": "The official Python library for the OpenAI API"
       },
       {
@@ -950,7 +950,7 @@
       "total": 30,
       "merged": 22,
       "projects": 10,
-      "reach": 60064
+      "reach": 60079
     },
     "totals": {
       "repos": 42,
@@ -971,9 +971,9 @@
       "releasedAt": "2026-08-24T09:08:03.721291Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 5,
-        "week": 30,
-        "month": 751
+        "day": 7,
+        "week": 34,
+        "month": 725
       }
     },
     {
@@ -986,7 +986,7 @@
       "releasedAt": "2026-08-24T09:08:02.370000Z",
       "releaseCount": 2,
       "downloads": {
-        "day": 1,
+        "day": 0,
         "week": 4,
         "month": 21
       }
